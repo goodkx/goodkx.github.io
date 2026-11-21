@@ -62,7 +62,17 @@
     { t: "文章 · 摸鱼日历开发笔记", d: "倒计时的边界问题", u: "blog.html#/post/fish-notes", k: "摸鱼 日历 开发 边界 打卡 倒计时" },
     { t: "文章 · 用 AI 学习前端", d: "三步工作法 · 不做伸手党", u: "blog.html#/post/ai-learn", k: "ai 学习 前端 结对 方法 prompt" },
     { t: "文章 · 十四件工具的共同原则", d: "本地优先 · 零依赖", u: "blog.html#/post/toolbox-principles", k: "工具 原则 隐私 本地 零依赖" },
-    { t: "切换主题", d: "右下角 🎨 按钮，4 套风格", u: "", k: "主题 theme 换肤 深色 浅色 紫夜 暖纸 墨金" },
+    { t: "成就柜", d: "16 枚徽章 · 解锁进度", u: "achievements.html", k: "成就 achievements 徽章 勋章 收集" },
+    { t: "典藏版 · 全新布局", d: "OS 线框风的另一套 skin", u: "os/", k: "典藏版 os 全新布局 新版 skin" },
+    { t: "新设计预览 v2", d: "下一版首页草稿", u: "v2/index.html", k: "v2 预览 新设计 draft" },
+    { t: "命令 · 换到晨光 · 浅色", d: "立即切换主题", u: "", c: "paper", k: "晨光 paper 浅色 主题 theme" },
+    { t: "命令 · 换到蓝红白 · 浅色", d: "立即切换主题", u: "", c: "tricolor", k: "蓝红白 tricolor 主题 theme 浅色" },
+    { t: "命令 · 换到墨黑 · 深色", d: "立即切换主题", u: "", c: "deepseek", k: "墨黑 deepseek 深色 主题 theme" },
+    { t: "命令 · 换到深空绿 · 终端", d: "立即切换主题", u: "", c: "legacy", k: "深空绿 legacy 终端 主题 theme" },
+    { t: "命令 · 数字雨 开", d: "终端雨背景", u: "", c: "rain-on", k: "数字雨 rain 开 启动 背景" },
+    { t: "命令 · 数字雨 关", d: "回到默认氛围", u: "", c: "rain-off", k: "数字雨 rain 关 闭 背景" },
+    { t: "命令 · 回到顶部", d: "平滑滚动", u: "", c: "top", k: "顶部 回到 top scroll" },
+    { t: "切换主题", d: "打开右下角 🎨 面板", u: "", k: "主题 theme 换肤 面板" },
   ];
 
   let sel = 0;
@@ -137,7 +147,7 @@
       results.innerHTML = cur
         .map((it, i) => {
           const href = it.u || "#";
-          const themeAttr = it.u ? "" : ' data-theme-open="1"';
+          const themeAttr = it.u ? "" : (it.c ? ' data-cmd="' + it.c + '"' : ' data-theme-open="1"');
           return (
             `<a href="${href}" class="${i === 0 ? "sel" : ""}" data-i="${i}"${themeAttr}>` +
             `<span class="st">${highlight(it.t, q)}</span><span class="sd">${it.d}</span></a>`
@@ -162,8 +172,20 @@
       const it = cur[sel];
       if (!it) return;
       close();
+      if (it.c) {
+        runCmd(it.c);
+        return;
+      }
       if (it.u) location.href = it.u;
       else openTheme();
+    }
+
+    function runCmd(c) {
+      if (c === "rain-on") { if (window.siteBg) window.siteBg("rain"); if (window.ACH) ACH.unlock("rain"); return; }
+      if (c === "rain-off") { if (window.siteBg) window.siteBg(""); return; }
+      if (c === "top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      /* 其余 = 主题 id */
+      if (window.__setTheme) window.__setTheme(c);
     }
 
     input.addEventListener("input", () => render(input.value));
@@ -174,6 +196,13 @@
     });
 
     results.addEventListener("click", (e) => {
+      const cmdA = e.target.closest("a[data-cmd]");
+      if (cmdA) {
+        e.preventDefault();
+        close();
+        runCmd(cmdA.dataset.cmd);
+        return;
+      }
       const a = e.target.closest("a");
       if (a && a.dataset.themeOpen !== undefined) {
         e.preventDefault();

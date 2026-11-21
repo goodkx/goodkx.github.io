@@ -50,6 +50,7 @@
     if (window.ACH) ACH.unlock("theme");
     document.dispatchEvent(new CustomEvent("themechange"));
   }
+  window.__setTheme = apply; /* 供 Ctrl+K 命令面板直接切主题 */
 
   document.addEventListener("DOMContentLoaded", () => {
     const btn = document.createElement("button");
