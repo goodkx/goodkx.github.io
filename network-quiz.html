@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087e72">
+<title>计算机网络 · 期末刷题</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f3f6f8;--card:#fff;--ink:#192b38;--soft:#5d6e7c;--faint:#738492;--line:#e3e9ed;--wash:#f4f7f9;--teal:#00796d;--hover:#00695f;--tint:#e3f6f0;--border:#a1d5c8;--red:#c24742;--rose:#feeeec;--gold:#b57a14;--shadow:0 3px 10px #20384c04,0 1px 3px #20384c04}
+html.dark{color-scheme:dark;--bg:#111b23;--card:#1b2832;--ink:#e6eef2;--soft:#b3c2cc;--faint:#9eafba;--line:#33434e;--wash:#24343f;--teal:#61d6bd;--hover:#94e9da;--tint:#183e3a;--border:#3b786a;--red:#ff968e;--rose:#492e33;--gold:#ffcb6a;--shadow:none}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;border:none;background:none;padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+button:disabled{cursor:default;opacity:.42}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #45bdae88;outline-offset:3px}
+button:not(:disabled):hover{color:var(--teal)}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+.frame{width:min(1192px,calc(100% - 64px));margin:auto}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.bar,.row,.between,.brand,nav,.tools,.switch,.mode,.numbers,.legend,.footer,.tabs{display:flex;align-items:center}
+.between,.footer{justify-content:space-between;gap:12px}
+.bar{height:78px;gap:64px}
+.brand{gap:12px;font-size:21px;font-weight:750;white-space:nowrap;letter-spacing:.3px}
+.mark{height:38px;width:38px;background:#008979;border-radius:11px;position:relative;transform:rotate(-4deg);box-shadow:inset 0 -3px #006b6040}
+.mark:before,.mark:after{content:"";position:absolute;top:10px;width:10px;height:18px;background:#fff;border-radius:2px 2px 0 0}
+.mark:before{left:8px;transform:skewY(12deg)}
+.mark:after{right:8px;transform:skewY(-12deg);background:#baf7e4}
+nav{gap:33px;height:100%}
+nav button{height:100%;position:relative;font-weight:500;font-size:15px;color:var(--soft)}
+nav button.on{color:var(--teal);font-weight:700}
+nav button.on:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--teal);border-radius:4px}
+.badge{background:var(--wash);color:var(--soft);font:600 12px/21px "Segoe UI",sans-serif;min-width:21px;border-radius:7px;padding:0 6px}
+.on .badge{background:var(--tint);color:var(--teal)}
+.tools{margin-left:auto;gap:20px;color:var(--soft);font-size:14px}
+.icon{font-family:"Segoe Fluent Icons","Segoe MDL2 Assets",sans-serif;font-weight:400;font-style:normal;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.round{height:36px;width:36px;background:var(--wash);border-radius:50%}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;padding:30px 0 40px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.filters{padding:17px 23px;gap:14px;display:flex;align-items:center;font-size:14px;margin-bottom:18px;flex-wrap:wrap}
+.select{position:relative}
+select{appearance:none;padding:0 32px 0 13px;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:500;max-width:100%}
+.select:after{content:"";position:absolute;right:14px;top:43%;height:6px;width:6px;border-right:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft);transform:translateY(-50%) rotate(45deg);pointer-events:none}
+.mode{background:var(--wash);padding:4px;border-radius:10px;margin-left:auto}
+.mode button{height:31px;font-size:14px;padding:0 13px;gap:6px;border-radius:7px;color:var(--soft)}
+.mode .icon{font-size:15px}
+.mode .on{color:var(--teal);background:var(--card);box-shadow:0 1px 4px #21394d14;font-weight:600}
+.switch{gap:8px;cursor:pointer;color:var(--soft);white-space:nowrap}
+.switch input{appearance:none;width:34px;height:20px;background:#bdc9cf;border-radius:12px;margin:0;cursor:pointer;position:relative}
+.switch input:before{content:"";position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #20384c22;transition:transform .18s}
+.switch input:checked{background:#008979}
+.switch input:checked:before{transform:translateX(14px)}
+.filters .switch{margin-left:6px}
+.study{padding:31px 34px 26px}
+.meta{flex-wrap:wrap;gap:12px;color:var(--soft);font-size:14px}
+.kind{font-weight:650;color:var(--teal);background:var(--tint);border-radius:7px;padding:4px 11px;font-size:13px}
+#favorite{margin-left:auto;color:var(--soft);font-size:14px}
+#favorite.saved{color:var(--gold)}
+#favorite .icon{font-size:20px}
+h1{font-size:23px;line-height:1.65;letter-spacing:.15px;font-weight:650;margin:24px 0 25px;overflow-wrap:anywhere}
+#num{color:var(--teal);margin-right:8px;font-family:"Segoe UI",sans-serif}
+#hint{font-weight:400;font-size:13px;color:var(--soft);display:block;margin-top:6px}
+#answers{display:grid;gap:13px}
+.option{width:100%;border:1px solid var(--line);border-radius:12px;padding:15px 19px;display:flex;gap:16px;min-height:68px;align-items:center;text-align:left;white-space:normal;justify-content:flex-start;font-size:16px;line-height:1.72;overflow-wrap:anywhere}
+.letter{background:var(--wash);width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--soft);font:600 16px "Segoe UI",sans-serif}
+.multi .letter{border-radius:9px}
+.option .icon{margin-left:auto;font-size:20px}
+.option[aria-disabled=true]{cursor:default}
+@media(hover:hover){.option:not([aria-disabled=true]):hover{border-color:var(--border);background:var(--wash);color:var(--ink)}}
+.option.picked,.option.right{border-color:var(--border);background:var(--tint)}
+.option.picked .letter,.option.right .letter{background:#008979;color:white}
+.option.right .icon{color:var(--teal)}
+.option.wrong{border-color:#eea7a0;background:var(--rose)}
+.option.wrong .letter{background:#d05951;color:#fff}
+.option.wrong .icon{color:var(--red)}
+.option[aria-disabled=true]:hover{color:var(--ink)}
+.result{padding:17px 20px;background:var(--tint);color:var(--teal);border-radius:12px;margin-top:20px;font-size:15px;line-height:1.8}
+.result.bad{background:var(--rose);color:var(--red)}
+.result .row{gap:12px;flex-wrap:wrap}
+#yourAnswer{font-size:14px;color:var(--soft)}
+#retry{margin-left:auto;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#explanation{color:var(--ink);font-size:14px;margin-top:8px;overflow-wrap:anywhere}
+.footer{border-top:1px solid var(--line);margin-top:30px;padding-top:24px}
+.btn{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 21px;font-size:15px;font-weight:550}
+.btn .icon{font-size:14px}
+.primary,.primary:not(:disabled):hover{background:#007f71;color:#fff;border-color:transparent}
+.primary:not(:disabled):hover{background:#00665c}
+#reveal,#bottomLine{font-size:14px;color:var(--soft)}
+#reveal:hover{color:var(--teal)}
+#bottomLine{padding:18px 4px;gap:15px}
+#position{font-size:16px;color:var(--ink);font-weight:650}
+#total{color:var(--faint)}
+aside{display:grid;gap:18px}
+.summary,.map{padding:23px 24px}
+h2{font-size:17px;font-weight:650}
+#reset{font-size:13px;color:var(--faint)}
+#reset .icon{font-size:14px}
+.stats{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--tint),var(--card));border:1px solid var(--line);border-radius:13px;padding:17px 18px;margin-top:18px}
+.stats span{color:var(--soft);font-size:13px}
+.big{font-size:31px;font-weight:700;line-height:1.2;margin-bottom:4px;letter-spacing:-.8px;color:var(--teal)}
+.big small{font-size:19px;margin-left:2px}
+.plane{position:absolute;top:14px;right:20px;width:91px;height:72px;transform:rotate(8deg)}
+.plane i{position:absolute;inset:0;clip-path:polygon(3% 49%,100% 0,65% 92%,42% 67%);background:#5cc3ad}
+.plane i:nth-child(2){background:#007d70;clip-path:polygon(41% 63%,100% 0,50% 72%,35% 94%)}
+.plane i:nth-child(3){background:#24a28d;clip-path:polygon(100% 0,65% 92%,44% 68%)}
+.plane:after{content:"";position:absolute;width:66px;height:40px;right:69px;top:30px;border-bottom:2px dashed #70bbaa;border-radius:50%;transform:rotate(7deg)}
+.numbers{margin:19px 0 14px;justify-content:space-between;font-size:13px;color:var(--soft);text-align:center}
+.numbers b{display:block;font:650 23px/1.4 "Segoe UI",sans-serif;color:var(--ink)}
+.numbers div{flex:1}
+.numbers div+div{border-left:1px solid var(--line)}
+#good{color:var(--teal)}
+#bad{color:var(--red)}
+.track{display:flex;height:6px;background:var(--wash);border-radius:4px;overflow:hidden}
+.track i{background:#18a88e}
+.track #wrongBar{background:#e77a6e}
+.mapTitle{gap:8px}
+.mapTitle button{width:26px;height:28px;border-radius:7px;border:1px solid var(--line)}
+.mapTitle .icon{font-size:13px}
+.mapTitle span{font-size:13px;color:var(--soft);min-width:49px;text-align:center}
+#grid{margin:20px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+#grid button{height:37px;border-radius:8px;background:var(--wash);color:var(--soft);font:500 14px "Segoe UI",sans-serif;border:1px solid transparent}
+#grid .good{color:var(--teal);background:var(--tint)}
+#grid .bad{color:var(--red);background:var(--rose)}
+#grid button.current,#grid button:hover{border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 .5px var(--teal);font-weight:650}
+.legend{color:var(--soft);font-size:12px;justify-content:space-between}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend span:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--wash);border:1px solid var(--line)}
+.legend .ok:before{background:#b3e8d8;border-color:#b3e8d8}
+.legend .err:before{background:#f7c1bc;border-color:#f7c1bc}
+.legend .now:before{border-color:var(--teal);background:transparent}
+#jump{font-size:14px;color:var(--teal);width:100%;margin-top:20px;background:var(--tint);border-radius:9px;min-height:40px}
+#empty{text-align:center;padding:70px 20px}
+#empty p{color:var(--soft);margin:15px 0 24px}
+dialog{width:min(430px,92vw);border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:25px;box-shadow:0 20px 80px #15263222}
+dialog::backdrop{background:#15263266}
+dialog h2{font-size:20px}
+#dialogBody{margin:18px 0 22px;line-height:1.9}
+#dialogBody p{margin:8px 0}
+#dialogActions{justify-content:flex-end;gap:10px}
+kbd{display:inline-flex;min-width:30px;justify-content:center;border:1px solid var(--line);background:var(--wash);border-radius:6px;padding:0 6px;font:14px/25px "Segoe UI",sans-serif}
+#storageAlert{font-size:14px;color:var(--red);margin:12px auto 0}
+@media(max-width:1050px){
+.frame{width:calc(100% - 36px)}
+.bar{gap:35px}main{gap:16px;grid-template-columns:minmax(0,1fr) 300px}.filters{gap:10px;padding:15px}.mode button{padding:0 9px}.study{padding:24px}.summary,.map{padding:19px}nav{gap:22px}.tools{gap:12px}.mode .icon{display:none}
+}
+@media(max-width:900px){
+main{grid-template-columns:1fr;max-width:740px;padding-top:18px}aside{grid-template-columns:1fr 1fr}#keys{display:none}.bar{gap:23px}.brand{font-size:19px}nav{gap:16px}nav button{font-size:14px}
+}
+@media(max-width:675px){
+.frame{width:calc(100% - 26px)}.bar{height:auto;flex-wrap:wrap;gap:0;padding-top:12px}.brand{font-size:18px;gap:9px}.mark{zoom:.84}nav{order:3;width:100%;height:50px;justify-content:space-around;gap:8px}.tools{gap:8px}
+main{padding:13px 0 24px;gap:0}.filters{padding:13px;gap:12px;display:grid;grid-template-columns:1fr auto;margin-bottom:12px}.select select{width:100%;font-size:13px}.filters .switch{margin:0;justify-content:flex-end;font-size:13px}.mode{margin:0;justify-self:start}.mode button{padding:0 13px;font-size:13px}
+.study{padding:19px 16px}.panel{border-radius:14px}.meta{font-size:13px;gap:8px}h1{font-size:19px;margin:18px 0}.option{font-size:15px;padding:12px;gap:11px;min-height:58px}.letter{height:30px;width:30px;font-size:15px}#answers{gap:10px}
+.btn{font-size:14px;padding:0 13px;min-height:42px}.footer{gap:6px;margin-top:20px;padding-top:17px}#reveal{font-size:13px}#reveal .icon,.btn .icon{display:none}#bottomLine{padding:13px 2px;font-size:13px}
+aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margin-top:12px}.numbers{margin:12px 0}.result{padding:12px}.result .row{gap:6px}.icon{font-family:"Segoe Fluent Icons","Segoe MDL2 Assets",sans-serif}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="frame bar">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>计算机网络</div>
+  <nav aria-label="学习范围">
+   <button data-scope="all" class="on">刷题练习</button>
+   <button data-scope="wrong">错题本 <span id="errors" class="badge">0</span></button>
+   <button data-scope="saved">我的收藏 <span id="stars" class="badge">0</span></button>
+  </nav>
+  <div class="tools">
+   <button id="keys"><i class="icon" aria-hidden="true">&#xe765;</i> 快捷键</button>
+   <button id="theme" class="round" aria-label="切换夜间模式" title="切换夜间模式"><i class="icon" aria-hidden="true">&#xe708;</i></button>
+  </div>
+ </div>
+</header>
+<p id="storageAlert" class="frame" hidden>当前浏览器禁止本地存储，学习记录只保留到关闭网页为止。</p>
+<main class="frame">
+ <div>
+  <div class="panel filters">
+   <label class="select"><select id="chapter" aria-label="选择章节"><option value="all">全部章节</option></select></label>
+   <label class="select"><select id="kind" aria-label="选择题型"><option value="all">全部题型</option><option value="single">单选题</option><option value="multi">多选题</option><option value="judge">判断题</option></select></label>
+   <div class="mode"><button id="order"><i class="icon" aria-hidden="true">&#xe8fd;</i>顺序</button><button id="random"><i class="icon" aria-hidden="true">&#xe8b1;</i>随机</button></div>
+   <label class="switch"><input type="checkbox" id="learn">背题模式</label>
+  </div>
+  <section class="panel study" id="question">
+   <div class="row meta"><span id="type" class="kind"></span><span id="chapterLabel"></span>
+    <button id="favorite" aria-pressed="false"></button>
+   </div>
+   <h1 id="heading"><span id="num"></span><span id="title"></span><span id="hint" hidden>选出所有符合题意的选项后提交</span></h1>
+   <div id="answers" role="group" aria-labelledby="heading"></div>
+   <div id="result" class="result" role="status" hidden>
+    <div class="row"><strong id="feedback"></strong><span id="yourAnswer"></span><button id="retry">重做本题</button></div>
+    <p id="explanation"></p>
+   </div>
+   <div class="footer">
+    <button class="btn" id="prev"><i class="icon" aria-hidden="true">&#xe76b;</i>上一题</button>
+    <button id="reveal"><i class="icon" aria-hidden="true">&#xe7b3;</i>查看答案</button>
+    <button class="btn primary" id="next"></button>
+   </div>
+  </section>
+  <section class="panel" id="empty" hidden><h2 id="emptyTitle"></h2><p id="emptyHint"></p><button id="backAll" class="btn primary">返回全部练习</button></section>
+  <div class="between" id="bottomLine">
+   <div><span id="position"></span><span id="total"></span></div>
+   <label class="switch"><input type="checkbox" id="auto">答对后自动下一题</label>
+  </div>
+ </div>
+ <aside>
+  <section class="panel summary">
+   <div class="between"><h2>学习进度</h2><button id="reset"><i class="icon" aria-hidden="true">&#xe72c;</i>重置</button></div>
+   <div class="stats"><div class="big"><b id="rate">0</b><small>%</small></div><span>已答题正确率</span>
+    <div class="plane" aria-hidden="true"><i></i><i></i><i></i></div>
+   </div>
+   <div class="numbers"><div><b id="good">0</b>答对</div><div><b id="bad">0</b>答错</div><div><b id="left">0</b>未答</div></div>
+   <div class="track"><i id="correctBar"></i><i id="wrongBar"></i></div>
+  </section>
+  <section class="panel map">
+   <div class="between"><h2>答题卡</h2>
+    <div class="row mapTitle"><button id="mapPrev" aria-label="上一页题号"><i class="icon" aria-hidden="true">&#xe76b;</i></button><span id="range"></span><button id="mapNext" aria-label="下一页题号"><i class="icon" aria-hidden="true">&#xe76c;</i></button></div>
+   </div>
+   <div id="grid"></div>
+   <div class="legend"><span class="now">当前</span><span class="ok">答对</span><span class="err">答错</span><span>未答</span></div>
+   <button id="jump">跳到下一道未答题</button>
+  </section>
+ </aside>
+</main>
+<dialog id="dialog"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><div class="row" id="dialogActions"></div></dialog>
+<script>
+const bank = [{"kind":"single","chapter":1,"title":"计算机网络的定义是什么？","options":["将地理位置分散的、具有独立功能的多个计算机系统通过通信设备和线路连接起来，以功能完善的网络软件实现网络中资源共享和信息传递的系统。","仅仅是将多台计算机连接在一起的系统。","只是指局域网。","只是指因特网。"],"key":"A","note":""},{"kind":"single","chapter":1,"title":"下列哪项不是计算机网络的基本功能？","options":["数据通信","资源共享","分布式处理","实时天气预报"],"key":"D","note":""},{"kind":"single","chapter":1,"title":"OSI参考模型从低到高分为几层？","options":["4层","5层","6层","7层"],"key":"D","note":""},{"kind":"single","chapter":1,"title":"TCP/IP协议栈中，IP协议位于哪一层？","options":["网络层","运输层","数据链路层","物理层"],"key":"A","note":""},{"kind":"single","chapter":1,"title":"下列哪项不是计算机网络性能指标？","options":["带宽","时延","抖动","节点颜色"],"key":"D","note":""},{"kind":"single","chapter":1,"title":"计算机网络发展的初期阶段是？","options":["互联网阶段","局域网阶段","面向终端的计算机网络阶段","计算机-计算机网络阶段"],"key":"C","note":""},{"kind":"single","chapter":1,"title":"计算机网络的主要功能不包括以下哪一项？","options":["资源共享","数据通信","分布式处理","个人娱乐"],"key":"D","note":""},{"kind":"single","chapter":1,"title":"下列关于分组交换的说法，描述正确的是。","options":["分组交换通信前需要建立一条专用物理通路","分组交换采用存储转发，每个分组独立选择路由","分组交换的分组首部可以省略，只保留数据部分","分组交换适合传输很长的实时流式音频，时延固定"],"key":"B","note":""},{"kind":"single","chapter":1,"title":"在五层协议体系结构中，负责进程之间通信的是。","options":["网络层","数据链路层","运输层","应用层"],"key":"C","note":""},{"kind":"single","chapter":2,"title":"物理层的主要任务是什么？","options":["提供数据传输服务","实现路由选择","提供差错控制","实现流量控制"],"key":"A","note":""},{"kind":"single","chapter":2,"title":"下列哪项不属于物理层的传输介质？","options":["双绞线","光纤","路由器","无线电波"],"key":"C","note":""},{"kind":"single","chapter":2,"title":"曼彻斯特编码的特点是什么？","options":["每个比特都分为高电平和低电平两个半比特","每个比特都分为正电平和负电平两个半比特","每个比特都包含比特边界的明确标识，如上升沿和下降沿","每个比特都保持同一电平不变"],"key":"C","note":"曼彻斯特编码有多种变体，但通常包含比特边界的明确标识"},{"kind":"single","chapter":2,"title":"下列哪项不是物理层接口的特性？","options":["机械特性","电气特性","功能特性（逻辑特性的一种表述）","网络层特性"],"key":"D","note":""},{"kind":"single","chapter":2,"title":"下列哪项不属于物理层的数据传输速率单位？","options":["bps（比特每秒）","Kbps（千比特每秒）","Mbps（兆比特每秒）","pps（包每秒）"],"key":"D","note":""},{"kind":"single","chapter":2,"title":"物理层传输的比特流是由什么构成的？（　）","options":["0和1的序列","字符集","数据包","帧"],"key":"A","note":""},{"kind":"single","chapter":2,"title":"下列哪个不是物理层要解决的主要问题？（　）","options":["机械特性","电气特性","功能特性","网络层协议"],"key":"D","note":""},{"kind":"single","chapter":2,"title":"物理层要解决的核心问题是。（　）","options":["透明地传输比特流","差错检测与纠错","路由选择","进程间数据交付"],"key":"A","note":""},{"kind":"single","chapter":2,"title":"已知某信号码元有4种离散状态，则每个码元携带的比特数是。（　）","options":["1 bit","2 bit","3 bit","4 bit"],"key":"B","note":""},{"kind":"single","chapter":2,"title":"奈奎斯特准则给出的是。（　）","options":["信道受噪声限制时的极限信息传输速率","无噪声理想低通信道的最高码元传输速率","双绞线的最大传输距离","信道的传播时延计算公式"],"key":"B","note":""},{"kind":"single","chapter":2,"title":"时分复用TDM的特点是。（　）","options":["所有用户在同一时间占用相同频带","用户在不同时间占用同样的频带宽度","根据用户需求动态分配时隙","适合模拟信号多路复用"],"key":"D","note":""},{"kind":"single","chapter":3,"title":"数据链路层的主要功能是什么？","options":["提供可靠的端到端数据传输","负责数据的物理传输","负责数据的分段和重组","控制相邻节点之间的数据传输"],"key":"D","note":""},{"kind":"single","chapter":3,"title":"在数据链路层，帧的头部和尾部通常包含哪些信息？","options":["仅包含源地址和目的地址","包含控制信息和数据校验信息","仅包含数据校验信息","包含网络层协议信息"],"key":"B","note":""},{"kind":"single","chapter":3,"title":"PPP（点对点协议）主要用于哪种类型的连接？","options":["局域网连接","广域网连接","无线网络连接","因特网连接（作为整体，而非具体连接类型）"],"key":"B","note":""},{"kind":"single","chapter":3,"title":"HDLC（高级数据链路控制）协议属于哪一类协议？","options":["面向字符的协议","面向比特的协议","网络层协议","运输层协议"],"key":"B","note":""},{"kind":"single","chapter":3,"title":"在数据链路层，透明传输是指什么？","options":["数据在传输过程中不被任何节点修改","数据在传输过程中不被任何节点看到","数据在传输过程中能够穿越不同的网络层","数据在传输过程中能够穿越不同的数据链路层协议"],"key":"A","note":"透明传输通常指数据在传输过程中不被节点修改或解释"},{"kind":"single","chapter":3,"title":"下列哪项不是数据链路层流量控制的方法？","options":["停止-等待协议","滑动窗口协议","后退N帧协议","快速重传机制（通常用于运输层）"],"key":"D","note":""},{"kind":"single","chapter":3,"title":"下列哪项不是数据链路层帧的类型？","options":["以太网帧","PPP帧","IP数据报（属于网络层）","HDLC帧"],"key":"C","note":""},{"kind":"single","chapter":3,"title":"差错控制中的CRC（循环冗余校验）是如何工作的？","options":["通过在数据末尾添加冗余码来检测错误。","通过在数据开头添加校验和来检测错误。","通过在数据中间插入校验位来检测错误。","通过重传丢失的数据包来纠正错误。"],"key":"A","note":""},{"kind":"single","chapter":3,"title":"数据链路层传输的协议数据单元是？","options":["比特","分组","帧","报文段"],"key":"C","note":""},{"kind":"single","chapter":3,"title":"以太网CSMA/CD中，一旦检测到冲突，发送方执行的操作是？","options":["立刻继续发送","切换到无冲突模式","等待接收方反馈后再重传","立即停止发送，发送干扰信号，等待随机时间重传"],"key":"D","note":""},{"kind":"single","chapter":3,"title":"CRC循环冗余校验的作用是？","options":["自动纠正出错比特","检测差错，不能纠错","保证数据一定不会出错","实现流量控制"],"key":"B","note":""},{"kind":"single","chapter":3,"title":"以太网CSMA/CD中的争用期，等于？","options":["信号在信道上往返的传播时延","单个方向的传播时延","帧的发送时延","信道的排队时延"],"key":"A","note":""},{"kind":"single","chapter":4,"title":"网络层的主要功能是什么？","options":["提供数据传输服务，确保数据的完整性和顺序性。","实现路径选择和转发数据包。","提供差错控制和流量控制功能。","管理物理层的传输介质。"],"key":"B","note":""},{"kind":"single","chapter":4,"title":"IP地址是什么？","options":["数据链路层的地址，用于唯一标识网络中的每个设备。","网络层的地址，用于唯一标识网络中的每个设备。","运输层的地址，用于标识应用程序。","应用层的地址，用于标识服务。"],"key":"B","note":""},{"kind":"single","chapter":4,"title":"下列哪项不是IPv4地址的类型？","options":["单播地址","广播地址","组播地址","任意播地址（Anycast，但在IPv4中不常见，通常视为IPv6特性）"],"key":"D","note":"D选项在IPv6中更常见，但考虑到题目可能意在考察IPv4的基本知识，且“任意播地址”不是IPv4的标准分类，因此。在严格区分IPv4和IPv6的情境下"},{"kind":"single","chapter":4,"title":"ICMP协议的主要功能是什么？","options":["提供数据传输服务。","实现网络层的差错报告和查询功能。","提供流量控制功能。","管理路由表。"],"key":"B","note":""},{"kind":"single","chapter":4,"title":"下列哪项不是路由选择算法的类型？","options":["静态路由","动态路由（如距离矢量路由和链路状态路由）","广播路由（不是标准的路由选择算法类型）","分层路由（可能指某种特定场景下的路由策略，但不是基本类型）"],"key":"C","note":"和D均可视为非标准或特定情境下的分类，但C更直接地不符合路由选择算法的基本类型"},{"kind":"single","chapter":4,"title":"在OSPF（开放最短路径优先）协议中，路由器之间通过什么类型的消息进行通信？","options":["Hello消息","数据库描述消息","链路状态请求消息","以上都是"],"key":"D","note":""},{"kind":"single","chapter":4,"title":"下列哪项不是IP数据报头部中的字段？","options":["版本号","头部校验和","总长度","源端口和目的端口（这是运输层TCP或UDP头部中的字段）"],"key":"D","note":""},{"kind":"single","chapter":4,"title":"IPv6地址的长度是多少位？","options":["32位","64位","128位","256位"],"key":"C","note":""},{"kind":"single","chapter":4,"title":"在CIDR（无类别域间路由）中，如何表示一个网络的前缀？","options":["使用点分十进制表示法","使用斜杠记法（/前缀长度）","使用二进制表示法","使用十六进制表示法"],"key":"B","note":""},{"kind":"single","chapter":4,"title":"下列哪项不是NAT（网络地址转换）的作用？","options":["节省全球唯一的IP地址","实现不同网络之间的互操作性","提供网络安全（如隐藏内部网络结构）","加速数据包传输（NAT本身不直接加速数据传输）"],"key":"D","note":""},{"kind":"single","chapter":4,"title":"路由选择协议位于（　）","options":["物理层","数据链路层","网络层","应用层"],"key":"C","note":""},{"kind":"single","chapter":4,"title":"OSPF属于下列哪种类型的协议？( )","options":["内部路由协议","外部路由协议","混合路由协议","边界路由协议"],"key":"A","note":""},{"kind":"single","chapter":4,"title":"路由器转发IP分组时，依据的是。（　）","options":["目的IP地址","源IP地址","源MAC地址","目的MAC地址"],"key":"A","note":""},{"kind":"single","chapter":4,"title":"RIP协议基于下面哪一种路由算法。（　）","options":["链路状态算法","距离矢量算法","洪泛算法","固定路由算法"],"key":"B","note":""},{"kind":"single","chapter":4,"title":"IPv4地址的长度是。（　）","options":["16bit","48bit","32bit","128bit"],"key":"C","note":""},{"kind":"single","chapter":4,"title":"ARP协议的作用是。（　）","options":["根据IP地址查找对应的MAC地址","根据MAC地址查找对应的IP地址","根据IP地址查找端口号","根据域名查找IP地址"],"key":"A","note":""},{"kind":"single","chapter":5,"title":"运输层在协议栈中的地位是（　）。","options":["最低层","最高层","面向通信部分的最高层，同时也是用户功能的最低层","无法确定"],"key":"C","note":""},{"kind":"single","chapter":5,"title":"运输层的通信和网络层的通信的重要区别在于（　）。","options":["运输层提供逻辑通信，网络层提供物理通信","运输层提供主机间通信，网络层提供进程间通信","运输层提供进程间逻辑通信，网络层提供主机间逻辑通信","运输层提供可靠通信，网络层提供不可靠通信"],"key":"C","note":""},{"kind":"single","chapter":5,"title":"以下哪个协议是面向连接的？（　）","options":["UDP","IP","TCP","以上都不是"],"key":"C","note":""},{"kind":"single","chapter":5,"title":"接收方收到有差错的UDP用户数据报时应如何处理？（　）","options":["重传","丢弃","纠正错误","请求发送方重新发送"],"key":"B","note":""},{"kind":"single","chapter":5,"title":"以下哪个应用程序可能更愿意采用不可靠的UDP而不是可靠的TCP？（　）","options":["文件传输","网页浏览","视频播放平台","电子邮件"],"key":"C","note":""},{"kind":"single","chapter":5,"title":"UDP是面向（　）的，而TCP是面向（　）的。","options":["报文，字节流","字节流，报文","报文，报文","字节流，字节流"],"key":"A","note":""},{"kind":"single","chapter":5,"title":"在TCP/IP体系中，端口的作用是（　）。","options":["标识不同的主机","标识不同的应用进程","标识不同的网络层协议","标识不同的运输层协议"],"key":"B","note":""},{"kind":"single","chapter":5,"title":"运输层中伪首部的作用是（　）。","options":["用于计算运输层数据报校验和","用于标识数据报的来源","用于标识数据报的目的地","用于控制数据报的传输过程"],"key":"A","note":""},{"kind":"single","chapter":5,"title":"以下哪个选项不是运输层的功能？（　）","options":["差错检测","流量控制","路由选择","提供可靠传输服务"],"key":"C","note":"路由选择是网络层的功能"},{"kind":"single","chapter":5,"title":"主机A和主机B建立TCP连接，传输数据无差错、无丢失。A收到B发来的TCP段：序号为1000，确认序号为1500，有效载荷200字节。则A立刻回复给B的TCP段的序号、确认序号分别是。（　）","options":["1500，1199","1500，1200","1501，1199","1501，1200"],"key":"B","note":""},{"kind":"single","chapter":5,"title":"主机X、主机Y之间TCP连接正常传输，无丢包差错。X收到Y的TCP段：序号是3000，确认序号是4200，有效载荷150字节。X马上发给Y的TCP段序号和确认序号是。（　）","options":["4200，3149","4201，3150","4201，3149","4200，3150"],"key":"D","note":""},{"kind":"single","chapter":6,"title":"以下哪个选项描述了因特网的域名结构？","options":["由点隔开的标号序列组成，各标号代表不同级别的域名","由点隔开的数字序列组成，各数字代表不同级别的域名","由连字符隔开的标号序列组成，各标号代表不同级别的域名","由连字符隔开的数字序列组成，各数字代表不同级别的域名"],"key":"A","note":""},{"kind":"single","chapter":6,"title":"域名系统（DNS）的主要功能是什么？","options":["将IP地址解析为域名","将域名解析为IP地址","提供网络层的路由选择","提供数据链路层的帧传输"],"key":"B","note":""},{"kind":"single","chapter":6,"title":"在域名系统中，当一个本地域名服务器不能立即回答某个主机的查询时，它会怎么做？","options":["向该主机发送错误信息","向根域名服务器发送查询请求","直接向授权域名服务器发送查询请求","忽略该查询"],"key":"B","note":""},{"kind":"single","chapter":6,"title":"以下哪个协议是文件传送协议？","options":["HTTP","FTP","SMTP","POP3"],"key":"B","note":""},{"kind":"single","chapter":6,"title":"TFTP与FTP的主要区别是什么？","options":["TFTP使用TCP，而FTP使用UDP","TFTP支持交互，而FTP不支持","TFTP没有列目录的功能，而FTP有","TFTP提供可靠传输，而FTP不提供"],"key":"C","note":"TFTP使用UDP，且不支持交互和列目录功能，但题目中询问的是主要区别，列目录功能的缺失是TFTP相较于FTP的一个显著特点"},{"kind":"single","chapter":6,"title":"以下哪个选项描述了远程登录协议TELNET的主要特点？","options":["提供文件传输服务","提供电子邮件服务","允许用户远程登录到另一台主机上","提供网络虚拟终端功能（但非其主要特点的直接描述）"],"key":"C","note":"虽然NVT是TELNET的一个重要概念，但题目要求的是描述其主要特点，远程登录是TELNET最直接和显著的功能"},{"kind":"single","chapter":6,"title":"URL的主要作用是什么？","options":["标识网络中的设备","标识网络中的服务","标识万维网上的文档","标识网络中的进程"],"key":"C","note":""},{"kind":"single","chapter":6,"title":"HTTP是哪个层次的协议？","options":["物理层","数据链路层","网络层","应用层"],"key":"D","note":""},{"kind":"single","chapter":6,"title":"CGI的主要功能是什么？","options":["提供动态文档创建的标准","提供网络层的路由选择","提供数据链路层的帧传输","提供文件传输服务"],"key":"A","note":""},{"kind":"single","chapter":6,"title":"以下哪个选项不是应用层协议的功能？","options":["提供文件传输服务（如FTP）","提供电子邮件服务（如SMTP）","提供网络层的路由选择（这是网络层的功能）","提供远程登录服务（如TELNET）"],"key":"C","note":""},{"kind":"single","chapter":6,"title":"DNS的主要作用是？","options":["传输网页","发送邮件","域名和IP地址相互解析","文件传输"],"key":"C","note":""},{"kind":"single","chapter":6,"title":"用于邮件发送的协议是？","options":["SMTP","POP3","IMAP","DNS"],"key":"A","note":""},{"kind":"single","chapter":9,"title":"无线局域网（WLAN）主要由哪些部分组成？","options":["无线网卡、无线接入点、计算机和相关设备","仅有无线网卡和计算机","仅有无线接入点和计算机","仅有计算机和相关设备"],"key":"A","note":""},{"kind":"single","chapter":9,"title":"IEEE 802.11系列标准主要定义了哪种网络的技术？","options":["有线局域网","无线局域网","广域网","城域网"],"key":"B","note":""},{"kind":"single","chapter":9,"title":"在无线局域网中，SSID的主要作用是什么？","options":["标识不同的网络","提供网络层的路由选择","提供数据链路层的帧传输","标识网络中的设备"],"key":"A","note":""},{"kind":"single","chapter":9,"title":"以下哪个选项描述了无线局域网中AP（接入点）的主要功能？","options":["提供网络层的路由选择","提供数据链路层的帧传输","作为无线网络与有线网络之间的桥梁","标识网络中的进程"],"key":"C","note":""},{"kind":"single","chapter":9,"title":"无线局域网中，DCF和PCF分别代表什么？","options":["分布式协调功能和点协调功能","集中式协调功能和分布式协调功能","点对点协调功能和广播协调功能","数据协调功能和协议协调功能"],"key":"A","note":""},{"kind":"single","chapter":9,"title":"在无线局域网中，为什么不能使用CSMA/CD协议而必须使用CSMA/CA协议？","options":["因为CSMA/CD协议太复杂","因为无线信道信号强度随传播距离动态变化，无法准确检测冲突","因为CSMA/CA协议传输速度更快","因为CSMA/CD协议不适用于无线网络架构"],"key":"B","note":""},{"kind":"single","chapter":9,"title":"以下哪个选项描述了无线局域网中BSS（基本服务集）的概念？","options":["一群计算机设定相同的BSS名称，即可自成一个Group","无线网络中的物理层标准","无线网络中的传输层协议","无线网络中的网络层协议"],"key":"A","note":""},{"kind":"single","chapter":9,"title":"在无线局域网中，建立关联（association）的作用是什么？","options":["允许网络中的设备自由移动而不影响通信","表示一个移动站加入了选定的AP所属子网，并建立了虚拟线路","提供网络层的路由选择功能","提供数据链路层的帧传输功能"],"key":"B","note":""},{"kind":"single","chapter":9,"title":"以下哪个选项不是无线网络的接入方式？","options":["固定接入","移动接入","光纤接入（此为有线接入方式）","游牧接入"],"key":"C","note":""},{"kind":"single","chapter":9,"title":"IEEE 802.11系列标准主要定义了哪种网络的技术？","options":["有线局域网","城域网","广域网","无线局域网"],"key":"D","note":""},{"kind":"single","chapter":9,"title":"在无线局域网中，为什么不能使用CSMA/CD协议而必须使用CSMA/CA协议？","options":["因为CSMA/CD协议太复杂","因为无线信道信号强度随传播距离动态变化，无法准确检测冲突","因为CSMA/CA协议传输速度更快","因为CSMA/CD协议不适用于无线网络架构"],"key":"B","note":""},{"kind":"multi","chapter":1,"title":"计算机网络的类别按照作用范围分类包括（　）。","options":["广域网WAN","城域网MAN","局域网LAN","个人区域网PAN"],"key":"ABCD","note":""},{"kind":"multi","chapter":1,"title":"计算机网络按照网络使用者分类包括（　）。","options":["公用网","专用网","高速网","内部网"],"key":"AB","note":"此题选项中“高速网”和“内部网”并不属于按网络使用者分类的范畴，因此正确答案仅为A和B。"},{"kind":"multi","chapter":1,"title":"以下属于网络连接设备的有（　）。","options":["集线器","中继器","交换机","服务器","路由器"],"key":"ABCE","note":"服务器通常不被视为纯粹的网络连接设备，而是提供网络服务或应用程序的计算机。"},{"kind":"multi","chapter":1,"title":"计算机网络的性能指标包括（　）。","options":["速率","带宽","吞吐量","时延"],"key":"ABCD","note":"这些都是评估计算机网络性能的重要指标。"},{"kind":"multi","chapter":1,"title":"分组交换的主要特点包括（　）。","options":["采用存储转发技术","动态复用传输线路","比电路交换电路利用率高","比报文交换传输时延大"],"key":"ABC","note":"分组交换的传输时延通常比报文交换小，因此D选项错误。"},{"kind":"multi","chapter":1,"title":"以下哪些属于TCP/IP体系结构的层次（　）。","options":["应用层","运输层","网际层","数据链路层","网络接口层"],"key":"ABCE","note":"TCP/IP体系结构通常包括应用层、运输层、网际层和网络接口层，而不包括数据链路层。数据链路层是OSI七层模型中的一层。"},{"kind":"multi","chapter":1,"title":"计算机网络的分类方式有（　）。","options":["按拓扑结构","按传输介质","按作用范围","按交换方式"],"key":"ABCD","note":""},{"kind":"multi","chapter":1,"title":"计算机网络的拓扑结构主要有（　）。","options":["总线型","星型","环型","树型"],"key":"ABCD","note":""},{"kind":"multi","chapter":1,"title":"以下哪些设备属于计算机网络中的通信设备？（　）","options":["网卡","路由器","交换机","集线器"],"key":"ABCD","note":""},{"kind":"multi","chapter":1,"title":"计算机网络协议的三要素包括（　）。","options":["语法","语义","同步","数据流"],"key":"ABC","note":"数据流不是协议的三要素之一，而是描述数据传输特性的一个方面。"},{"kind":"multi","chapter":1,"title":"计算机网络中的资源共享包括（　）。","options":["硬件资源共享","软件资源共享","数据资源共享","打印机共享"],"key":"ABCD","note":"打印机共享可以视为硬件资源共享的一种具体形式，但在此问题中单独列出也无妨。"},{"kind":"multi","chapter":1,"title":"以下哪些因素会影响计算机网络的性能？（　）","options":["网络拓扑结构","传输介质","网络协议","网络设备性能"],"key":"ABCD","note":""},{"kind":"multi","chapter":1,"title":"下面属于计算机网络性能指标的有。（　）","options":["时延","带宽","信道利用率","安全性"],"key":"ABC","note":""},{"kind":"multi","chapter":1,"title":"关于互联网边缘部分与核心部分，说法正确的有。（　）","options":["边缘部分由所有连接在互联网上的主机（端系统）组成","核心部分主要由路由器构成，负责分组转发","客户/服务器方式、P2P方式是边缘部分主机的通信方式","路由器属于端系统，运行应用程序"],"key":"ABC","note":""},{"kind":"multi","chapter":1,"title":"下列关于电路交换、报文交换、分组交换的叙述，正确的有。（　）","options":["电路交换在通信期间独占信道，传输时延小","报文交换不需要预先建立连接，采用存储转发","分组交换会把长报文拆成较短分组，降低重传代价","电路交换适合突发式数据传输，信道利用率高"],"key":"ABC","note":""},{"kind":"multi","chapter":1,"title":"关于分层、协议、服务，正确的有。（　）","options":["协议是对等层实体之间的规则","服务是下层向上层提供的功能","服务访问点SAP是上层访问下层服务的接口","分层可以让各层之间功能耦合，修改一层必须改动所有其他层"],"key":"ABC","note":""},{"kind":"multi","chapter":2,"title":"以下哪些因素会影响数据传输速率？（　）","options":["信道带宽","噪声","传输距离","传输媒体的衰减"],"key":"ABD","note":"信道带宽、噪声和传输媒体的衰减都会影响数据传输速率。信道带宽越大，理论上可以传输的数据速率越高；噪声会增加传输错误，降低有效数据传输速率；传输媒体的衰减也会限制数据传输速率。传输距离主要影响信号的衰减和传输时延，但通常不直接作为数据传输速率的决定因素（C项虽有影响，但不如其他选项直接）。"},{"kind":"multi","chapter":2,"title":"物理层中，以下哪些属于机械特性？（　）","options":["接口的形状和尺寸","插头的数目和排列","针脚（或插孔）的数目和排列","电压范围"],"key":"ABC","note":"机械特性包括接口的形状和尺寸（A项）、插头的数目和排列（B项）、针脚（或插孔）的数目和排列（C项）等。电压范围属于电气特性（D项错误）。"},{"kind":"multi","chapter":2,"title":"以下哪些传输媒体属于有线媒体？（　）","options":["双绞线","同轴电缆","光纤","无线电波"],"key":"ABC","note":"双绞线（A项）、同轴电缆（B项）和光纤（C项）都是有线传输媒体。无线电波（D项）属于无线传输媒体。"},{"kind":"multi","chapter":2,"title":"物理层中，以下哪些属于功能特性？（　）","options":["规定信号的传输方向","规定比特流的同步方式","规定电压范围","规定数据传输速率"],"key":"AB","note":"功能特性包括规定信号的传输方向（A项）和比特流的同步方式（B项）等。规定电压范围属于电气特性（C项错误），规定数据传输速率虽然与物理层有关，但通常不作为功能特性的主要内容（D项虽相关，但不如A、B项直接）。"},{"kind":"multi","chapter":2,"title":"以下哪些传输方式属于物理层？（　）","options":["串行传输","并行传输","单工传输","全双工传输"],"key":"ABCD","note":"串行传输（A项）、并行传输（B项）、单工传输（C项）和全双工传输（D项）都是物理层中常见的传输方式。"},{"kind":"multi","chapter":2,"title":"以下哪些因素会影响光纤的传输性能？（　）","options":["光纤的衰减","光纤的色散","光纤的带宽","光纤的长度"],"key":"ABD","note":"光纤的衰减（A项）、色散（B项）和长度（D项）都会直接影响光纤的传输性能。光纤的带宽虽然与传输性能有关，但通常指的是信号的最高传输速率，而不是直接影响传输性能的因素（C项虽相关，但不如其他选项直接）。"},{"kind":"multi","chapter":2,"title":"以下哪些属于物理层的同步方法？（　）","options":["位同步","字符同步","群同步","帧同步"],"key":"AC","note":"位同步（A项）和群同步（C项）是物理层中常见的同步方法。字符同步（B项）通常属于数据链路层的功能，而帧同步（D项）则通常属于数据链路层或更高层次的功能。"},{"kind":"multi","chapter":2,"title":"以下哪些物理层标准用于以太网？（　）","options":["10BASE-T","100BASE-TX","1000BASE-T","FDDI"],"key":"ABC","note":"10BASE-T（A项）、100BASE-TX（B项）和1000BASE-T（C项）都是用于以太网的物理层标准。而FDDI（D项）是光纤分布式数据接口的缩写，虽然也是一种网络标准，但它不属于以太网的物理层标准。"},{"kind":"multi","chapter":2,"title":"下列属于信道复用技术的是。（　）","options":["频分复用FDM","时分复用TDM","波分复用WDM","码分复用CDM"],"key":"ABCD","note":""},{"kind":"multi","chapter":2,"title":"关于香农公式C=W*log2(1+S/N)，描述正确的有。（　）","options":["W是信道带宽（Hz）","S/N是信号平均功率与噪声平均功率之比","香农公式给出有噪声信道的信息速率上限","增大信噪比可以无限提高信道极限速率"],"key":"ABC","note":""},{"kind":"multi","chapter":2,"title":"关于波特率和比特率，说法正确的有。（　）","options":["波特率是单位时间内码元的个数，单位波特Baud","比特率是单位时间传输比特数，单位bit/s","一个码元携带n比特时，比特率=波特率*n","波特率一定大于比特率"],"key":"ABC","note":""},{"kind":"multi","chapter":2,"title":"关于香农公式C=W*log2(1+S/N)，下列说法正确的有。（　）","options":["C是信道的极限信息传输速率，单位为bit/s","W代表信道的带宽，单位是赫兹（Hz）","当信噪比S/N趋近于无穷大时，极限速率也可以无限增大","香农公式表明：只要信息传输速率低于极限速率，就一定存在办法实现无差错传输"],"key":"ABD","note":""},{"kind":"multi","chapter":3,"title":"数据链路层与物理层的区别主要体现在哪些方面？","options":["数据链路层包含必要的通信协议","物理层仅指物理线路的连接","数据链路层提供可靠的数据传输（在某些情况下，数据链路层可以通过协议实现可靠传输，但这并非其与物理层的本质区别）","物理层负责数据的比特流传输"],"key":"ABD","note":""},{"kind":"multi","chapter":3,"title":"数据链路层的主要功能包括哪些？","options":["封装成帧","透明传输","差错检测","路由选择（路由选择是网络层的功能）"],"key":"ABC","note":""},{"kind":"multi","chapter":3,"title":"以下哪些选项描述了数据链路层中封装成帧的作用？","options":["确定帧的界限","提供数据的可靠传输","隐藏数据传输的细节（这是透明传输的作用）","在数据前后添加首部和尾部"],"key":"AD","note":""},{"kind":"multi","chapter":3,"title":"网络适配器（网卡）在数据链路层中的作用包括哪些？","options":["进行数据串行/并行转换","对数据进行缓存","实现以太网协议","负责网络层的路由选择"],"key":"ABC","note":""},{"kind":"multi","chapter":3,"title":"数据链路层进行透明传输时，需要解决哪些问题？","options":["确保数据中的比特组合不被误认为是控制信息","隐藏数据传输的细节","提供数据的差错检测","保证数据的顺序传输"],"key":"AB","note":""},{"kind":"multi","chapter":3,"title":"CRC校验在数据链路层中的作用包括哪些？","options":["检测数据传输中的错误","纠正数据传输中的错误（CRC只能检测错误，不能纠正错误）","提供数据的可靠传输（需要配合重传机制才能实现可靠传输）","确定帧的界限"],"key":"A","note":""},{"kind":"multi","chapter":3,"title":"PPP协议的主要特点有哪些？","options":["封装成帧","透明性","差错检测","面向连接（PPP协议是无连接的）"],"key":"ABC","note":""},{"kind":"multi","chapter":3,"title":"在数据链路层中，流量控制的作用是什么？","options":["防止数据丢失","防止缓冲区溢出","确保数据的顺序传输","提高网络的传输效率"],"key":"AB","note":""},{"kind":"multi","chapter":3,"title":"当数据链路层出现差错时，可能采取的措施包括哪些？","options":["丢弃有差错的帧","通知发送方重传","纠正有差错的帧（数据链路层通常只检测差错，不纠正差错）","记录差错信息以便后续分析"],"key":"A","note":"B选项在数据链路层具有重传机制时可能采取，但并非所有数据链路层协议都实现重传，因此严格来说不是必须选项；C选项不是数据链路层的常见措施；D选项虽然可能进行，但通常不是数据链路层处理差错的直接措施"},{"kind":"multi","chapter":3,"title":"以下哪些因素会影响数据链路层的传输性能？","options":["物理线路的质量","使用的通信协议","网络拓扑结构（主要影响网络层的性能）","发送方和接收方的处理能力"],"key":"ABD","note":""},{"kind":"multi","chapter":3,"title":"在以太网中，CSMA/CD协议的主要作用是什么？","options":["防止数据在传输过程中发生冲突","检测数据传输中的冲突","纠正数据传输中的冲突（CSMA/CD只能检测冲突，不能纠正冲突）","确保数据的可靠传输（CSMA/CD协议不能确保数据的可靠传输）"],"key":"AB","note":""},{"kind":"multi","chapter":3,"title":"属于数据链路层三个基本问题的是？","options":["封装成帧","透明传输","差错检测","路由选择"],"key":"ABC","note":""},{"kind":"multi","chapter":3,"title":"关于CSMA/CD，说法正确的有？","options":["适用于总线型以太网","边发边监听，检测冲突","可以同时一边发送一边接收，全双工链路也需要CSMA/CD","发送前先监听信道"],"key":"ABD","note":""},{"kind":"multi","chapter":3,"title":"以太网MAC地址，下面说法正确的有。","options":["MAC地址共48bit","MAC地址是硬件地址，固化在网卡ROM","MAC地址是逻辑地址，可动态分配","广播MAC地址是FF-FF-FF-FF-FF-FF"],"key":"ABD","note":""},{"kind":"multi","chapter":3,"title":"下面关于以太网交换机的描述正确的有？","options":["交换机工作在数据链路层","交换机根据MAC地址转发帧","交换机可以隔离冲突域","交换机可以隔离广播域"],"key":"ABC","note":""},{"kind":"multi","chapter":4,"title":"网络层向上提供的服务包括哪些？","options":["虚电路服务","数据报服务","电路交换服务","报文交换服务"],"key":"AB","note":""},{"kind":"multi","chapter":4,"title":"关于虚电路服务的描述，哪些是正确的？","options":["面向连接","无连接","提供可靠的传输和正确的投递顺序","路由器结构复杂且昂贵"],"key":"ACD","note":""},{"kind":"multi","chapter":4,"title":"数据报服务的特点包括哪些？","options":["面向连接","无连接","提供尽最大努力的交付","主机负责端到端的可靠性"],"key":"BCD","note":""},{"kind":"multi","chapter":4,"title":"网络互连的实际意义有哪些？","options":["实现更大范围内的通信","隐藏互连物理网络的细节","缩小用户共享资源范围","使互连后的网络像一个单一的大网络"],"key":"ABD","note":""},{"kind":"multi","chapter":4,"title":"进行网络互连时，需要解决的共同问题包括哪些？","options":["不同的寻址方案","不同的最大分组长度","相同的网络接入机制","不同的差错恢复方法"],"key":"ABD","note":""},{"kind":"multi","chapter":4,"title":"以下哪些设备属于网络层的中继系统？","options":["转发器","网桥","路由器","网关（用于网络层以上的协议转换）"],"key":"C","note":"转发器是物理层中继系统，网桥是数据链路层中继系统，网关通常用于网络层以上的协议转换，而路由器是网络层中继系统。"},{"kind":"multi","chapter":4,"title":"IP协议的主要作用是什么？","options":["实现网络互连","提供可靠的数据传输","映射IP地址到物理地址","报告差错情况和提供异常情况报告"],"key":"A","note":"B选项是TCP协议的特点，C选项是ARP协议的作用，D选项是ICMP协议的作用。"},{"kind":"multi","chapter":4,"title":"关于IP地址的描述，哪些是正确的？","options":["IP地址由网络号和主机号组成","IP地址是标识一个主机（或路由器）的接口","IP地址是物理地址","IP地址的长度是固定的"],"key":"AB","note":"C选项错误，IP地址是逻辑地址，不是物理地址；D选项错误，IPv4地址长度是32位，但IPv6地址长度是128位。"},{"kind":"multi","chapter":4,"title":"以下哪些是关于子网掩码的正确描述？","options":["子网掩码用于区分IP地址中的网络号和主机号","子网掩码的长度与IP地址相同","子网掩码可以是任意的二进制数","子网掩码决定了网络的规模"],"key":"ABD","note":"C选项错误，子网掩码不能是任意的二进制数，它必须遵循一定的规则，即网络号部分全为1，主机号部分全为0。"},{"kind":"multi","chapter":4,"title":"以下哪些协议属于网络层协议？","options":["IP","ARP","ICMP","TCP/UDP"],"key":"ABC","note":"D选项中的TCP/UDP属于传输层协议。"},{"kind":"multi","chapter":4,"title":"以下哪些是关于网络层路由选择的正确描述？","options":["路由选择是网络层的核心功能之一","路由选择仅根据目的IP地址进行","路由选择可能涉及多个网络和路由器","路由表是实现路由选择的关键数据结构"],"key":"ACD","note":"B选项错误，路由选择不仅根据目的IP地址进行，还可能涉及其他因素，如路由策略、链路质量等。"},{"kind":"multi","chapter":4,"title":"以下哪些是关于网络层流量控制的正确描述？","options":["流量控制是网络层的核心功能之一","流量控制主要发生在发送方和接收方之间","流量控制可以通过窗口机制实现","网络层的流量控制与传输层的流量控制无关"],"key":"BC","note":"A选项错误，流量控制不是网络层的核心功能，而是传输层的功能之一；D选项错误，网络层的流量控制与传输层的流量控制是相关的，因为两者都涉及数据的传输和接收。"},{"kind":"multi","chapter":4,"title":"下面关于IP地址与MAC地址说法正确的有？","options":["IP地址是逻辑地址，MAC地址是硬件地址","IP地址放在IP首部，MAC地址放在帧首部","IP地址在使用NAT传输过程中可以变化，MAC地址每经过一段链路都会改变","路由器转发时会修改源、目的IP地址"],"key":"ABC","note":""},{"kind":"multi","chapter":4,"title":"关于CIDR无分类编址，说法正确的有？","options":["取消了A、B、C类地址划分","使用“网络前缀/前缀长度”表示网络","支持路由聚合（路由汇总）","子网掩码中的1必须是连续的"],"key":"ABCD","note":""},{"kind":"multi","chapter":4,"title":"路由器的功能包含？","options":["隔离广播域","基于MAC地址转发帧","维护路由信息","根据路由表转发分组"],"key":"ACD","note":""},{"kind":"multi","chapter":4,"title":"关于NAT网络地址转换，正确的有？","options":["NAT可以实现多个内网主机共用少量公网IP访问互联网","NAT转换时修改IP首部中的源IP地址","NAT可以从根本上解决IPv4地址耗尽问题","NAT会对传输层端口号进行转换（NAPT）"],"key":"ABD","note":""},{"kind":"multi","chapter":5,"title":"运输层在协议栈中的地位和作用是什么？","options":["它是面向通信部分的最高层","它是用户功能中的最低层","它向应用层提供服务","它负责数据链路层的通信"],"key":"ABC","note":""},{"kind":"multi","chapter":5,"title":"运输层的通信和网络层的通信有什么重要区别？","options":["运输层提供端到端的逻辑通信","网络层提供主机之间的逻辑通信","运输层负责数据的差错检测","网络层负责数据的路由选择"],"key":"ABCD","note":""},{"kind":"multi","chapter":5,"title":"下列哪些协议是运输层协议？","options":["TCP","UDP","IP","ICMP"],"key":"AB","note":""},{"kind":"multi","chapter":5,"title":"TCP协议的特点包括哪些？","options":["面向连接","可靠传输","无连接","尽最大努力交付"],"key":"AB","note":""},{"kind":"multi","chapter":5,"title":"UDP协议的特点包括哪些？","options":["面向连接","可靠传输","无连接","尽最大努力交付"],"key":"CD","note":""},{"kind":"multi","chapter":5,"title":"当应用程序使用面向连接的TCP和无连接的IP时，这种传输在哪些层次是面向连接的？","options":["运输层","网络层","数据链路层","物理层"],"key":"A","note":""},{"kind":"multi","chapter":5,"title":"下列哪些情况适合使用UDP协议？","options":["实时数据传输，如音频和视频流","需要可靠传输的数据","网络出现拥塞时，不希望放慢发送速度的应用","对数据丢失敏感的应用"],"key":"AC","note":""},{"kind":"multi","chapter":5,"title":"运输层的复用和分用功能是指什么？","options":["多个应用进程可以使用同一个运输层协议传输数据","接收方的运输层能够正确交付数据给目的应用进程","网络层提供数据报或虚电路服务","运输层对数据进行差错检测"],"key":"AB","note":""},{"kind":"multi","chapter":5,"title":"下列哪些字段是UDP首部中包含的？","options":["源端口号","目的端口号","校验和","序列号"],"key":"ABC","note":""},{"kind":"multi","chapter":5,"title":"TCP协议通过哪些机制实现可靠传输？","options":["序列号","确认应答","超时重传","滑动窗口"],"key":"ABCD","note":""},{"kind":"multi","chapter":5,"title":"在运输层，端口的作用是什么？","options":["标识应用进程","实现数据链路层的通信","使不同操作系统的计算机的应用进程能够互相通信","负责数据的路由选择"],"key":"AC","note":""},{"kind":"multi","chapter":5,"title":"下列哪些因素会影响TCP连接的吞吐量？","options":["链路的数据率","端到端时延","发送窗口大小","网络层的协议类型"],"key":"ABC","note":""},{"kind":"multi","chapter":5,"title":"下列关于端口号说法正确的有？","options":["端口号是16比特","熟知端口号范围0~1023","端口号是全局唯一的主机地址","端口号用来标识主机中的应用进程"],"key":"ABD","note":""},{"kind":"multi","chapter":5,"title":"TCP报文段首部包含的字段有？","options":["源端口、目的端口","序号、确认号","窗口字段、校验和","生存时间TTL"],"key":"ABC","note":""},{"kind":"multi","chapter":6,"title":"应用层协议？","options":["HTTP","FTP","SMTP","TCP"],"key":"ABC","note":""},{"kind":"multi","chapter":6,"title":"域名系统的主要功能包括哪些？","options":["将域名解析为IP地址","将IP地址解析为域名","提供邮件服务","提供文件传输服务"],"key":"AB","note":""},{"kind":"multi","chapter":6,"title":"在域名系统中，有哪些类型的域名服务器？","options":["本地域名服务器","根域名服务器","顶级域名服务器","权限域名服务器（或授权域名服务器）"],"key":"ABD","note":"顶级域名服务器通常是由根域名服务器来管辖和指引的，但它本身并不直接作为一类域名服务器在DNS层次结构中独立存在，因此在此处可能不是直接选项，但考虑到题目可能是在询问与域名解析相关的服务器类型，且“顶级域名”在域名结构中是一个重要概念，但在此多项选择题中，我们更侧重于域名服务器的类型，所以选择A、B、D。然而，若题目明确询问域名结构的组成部分，则顶级域名会是一个重要选项。"},{"kind":"multi","chapter":6,"title":"FTP的主要工作过程包括哪些？","options":["打开熟知端口等待客户进程连接","启动从属进程处理客户请求","使用控制连接传送文件","使用数据连接传送文件"],"key":"ABD","note":"控制连接不用来传送文件，而是用来发送传送请求等控制信息。"},{"kind":"multi","chapter":6,"title":"以下哪些属于万维网的技术组成部分？","options":["URL","HTTP","HTML","FTP"],"key":"ABC","note":""},{"kind":"multi","chapter":6,"title":"CGI的主要功能包括哪些？","options":["创建动态文档","提供文件传输服务","处理输入数据并传递给应用程序","显示网页内容"],"key":"AC","note":"CGI不提供文件传输服务，也不直接显示网页内容，而是处理动态文档的创建和数据传递。"},{"kind":"multi","chapter":6,"title":"以下哪些是关于电子邮件系统的正确说法？","options":["电子邮件系统使用SMTP协议发送邮件","电子邮件系统使用POP3协议接收邮件","电子邮件系统使用HTTP协议进行通信","电子邮件地址由用户名和域名组成"],"key":"ABD","note":"HTTP是万维网使用的协议，而不是电子邮件系统的主要协议。"},{"kind":"multi","chapter":6,"title":"在远程登录TELNET中，以下哪些是正确的？","options":["用户可以通过TELNET登录到远程主机","TELNET使用UDP协议进行通信","TELNET定义了网络虚拟终端NVT","TELNET提供文件传输服务"],"key":"AC","note":"TELNET使用TCP协议进行通信，而不是UDP；它也不提供文件传输服务。"},{"kind":"multi","chapter":6,"title":"以下哪些是关于域名的正确说法？","options":["域名由标号序列组成，各标号之间用点隔开","域名中的顶级域名代表国家代码","域名可以唯一标识网络上的主机","域名和IP地址是一一对应的"],"key":"ACD","note":"顶级域名并不总是代表国家代码，它还可以表示其他类型的组织或用途，如.com表示商业组织，.org表示非盈利组织等。"},{"kind":"multi","chapter":6,"title":"在文件传送协议中，FTP与TFTP的主要区别包括哪些？","options":["FTP使用TCP协议，而TFTP使用UDP协议","FTP提供交互功能，而TFTP不提供","FTP有庞大的命令集，而TFTP没有","FTP支持文件传输，而TFTP不支持"],"key":"ABC","note":"TFTP也支持文件传输，但功能相对简单，没有FTP那么复杂和强大。"},{"kind":"multi","chapter":6,"title":"以下哪些是关于超文本和超媒体的正确说法？","options":["超文本可以包含指向其他文档的链接","超媒体是超文本和多媒体的结合","超文本只能包含文本信息，不能包含图片或视频","超媒体只能用于网页制作"],"key":"AB","note":"超文本也可以包含图片、视频等多媒体信息；超媒体不仅可以用于网页制作，还可以用于其他多种信息展示和交互场景。"},{"kind":"multi","chapter":6,"title":"搜索引擎的主要功能包括哪些？","options":["自动从互联网上搜集信息","对搜集到的信息进行整理","提供给用户进行查阅","创建和编辑网页内容"],"key":"ABC","note":"搜索引擎不直接创建和编辑网页内容，而是搜集和整理已有的网页信息供用户查阅。"},{"kind":"multi","chapter":6,"title":"下面属于邮件读取协议的是？","options":["SMTP","POP3","IMAP","MIME"],"key":"BC","note":""},{"kind":"multi","chapter":6,"title":"关于HTTP/1.1，说法正确的有？","options":["默认使用持续连接","是无状态协议","Cookie可以用来记录用户状态","HTTP报文分为请求报文和响应报文"],"key":"ABCD","note":""},{"kind":"multi","chapter":9,"title":"无线局域网（WLAN）主要由哪些部分组成？","options":["无线网卡","无线接入点（AP）","计算机","有线网络基础设施"],"key":"ABC","note":"无线局域网由无线网卡、无线接入点（AP）、计算机和有关设备组成，采用单元结构，将整个系统分成许多单元，每个单元称为一个基本服务组。有线网络基础设施虽然可能存在于无线局域网的环境中，但它不是无线局域网本身的组成部分。"},{"kind":"multi","chapter":9,"title":"以下哪些协议属于无线局域网的物理层协议？","options":["802.11a","蓝牙","HomeRF","以太网"],"key":"ABC","note":"无线局域网的物理层主要有802.11家族谱（如802.11a、802.11b、802.11g等）、蓝牙以及家庭网络的HomeRF等协议。以太网是有线局域网的一种协议，不属于无线局域网的物理层协议。"},{"kind":"multi","chapter":9,"title":"无线局域网中的MAC协议有哪些特点？","options":["使用CSMA/CA协议","提供分布式协调功能（DCF）","提供点协调功能（PCF）","使用CSMA/CD协议"],"key":"ABC","note":"无线局域网的MAC协议使用CSMA/CA协议来避免冲突，并提供分布式协调功能（DCF）和可选的点协调功能（PCF）。CSMA/CD协议是有线局域网中以太网使用的冲突检测协议，不适用于无线局域网。"},{"kind":"multi","chapter":9,"title":"以下哪些是关于服务集标识符（SSID）的正确说法？","options":["SSID是AP的唯一ID码","SSID用来区分不同的网络","SSID通常由AP广播出来","SSID的长度固定为32个字符"],"key":"ABC","note":"SSID（Service Set Identifier）是AP的唯一ID码，用来区分不同的网络。它通常由AP广播出来，以便无线终端能够发现并选择加入相应的网络。SSID的长度最多可以有32个字符，但并非固定长度。"},{"kind":"multi","chapter":9,"title":"无线局域网中的关联（association）过程涉及哪些步骤？","options":["移动站选择一个接入点AP","移动站与选定的AP建立关联","移动站通过关联的AP加入子网","移动站直接与其他站点通信，无需通过AP"],"key":"ABC","note":"在无线局域网中，关联过程是指一个移动站选择一个接入点AP，并与此接入点建立关联，从而加入选定的AP所属子网。建立关联后，移动站只能通过关联的AP与其他站点通信。因此，选项D是错误的。"},{"kind":"judge","chapter":1,"title":"计算机网络是将地理位置分散的计算机系统通过通信设备和线路连接起来形成的系统。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":1,"title":"计算机网络的目的是实现资源共享和数据通信。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":1,"title":"OSI参考模型将计算机网络分为物理层、数据链路层、网络层、传输层、会话层、表示层和应用层七层。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":1,"title":"TCP/IP协议栈包括应用层、传输层、网络层和数据链路层。","options":["正确","错误"],"key":"B","note":""},{"kind":"judge","chapter":1,"title":"计算机网络中的带宽是指网络的最大传输速率。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":1,"title":"时延是指数据从发送方传输到接收方所需的时间。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":1,"title":"电路交换是一种面向连接的交换方式。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":1,"title":"分组交换是一种面向无连接的交换方式。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":1,"title":"计算机网络中的拓扑结构描述了网络中各个节点之间的连接方式和布局。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":1,"title":"计算机网络中的协议是网络中各节点之间通信时必须遵守的规则和约定。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":1,"title":"信道利用率越高越好，信道利用率达到100%时，信道总时延最小。","options":["正确","错误"],"key":"B","note":""},{"kind":"judge","chapter":1,"title":"计算机网络提供的两个核心功能是连通性和资源共享。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层是计算机网络体系结构中的最底层。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层负责传输比特流，不涉及数据链路层及以上的数据处理。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层的主要任务包括确定传输媒体、传输信号的特性和传输速率等。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"比特是物理层传输的基本单位。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层协议规定了传输媒体的电气、机械、功能和过程特性。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层中的传输媒体只包括双绞线、同轴电缆和光纤。","options":["正确","错误"],"key":"B","note":"还包括无线传输媒体，如电磁波"},{"kind":"judge","chapter":2,"title":"物理层中的中继器是一种简单的信号放大设备，可以扩展网络距离。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"集线器（Hub）工作在物理层，主要功能是信号的再生和转发。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层中的差错控制是由数据链路层负责的，物理层只负责比特流的透明传输。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层的接口特性包括机械特性、电气特性、功能特性和规程特性。","options":["正确","错误"],"key":"A","note":"这里的“规程特性”有时也被称为“过程特性”"},{"kind":"judge","chapter":2,"title":"物理层是计算机网络体系结构的最低层。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层的主要任务是传输比特流。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层协议规定了数据链路层的接口特性。","options":["正确","错误"],"key":"B","note":"应为物理层协议规定了物理层与数据链路层之间的接口特性，但更准确地说是规定了物理传输介质、信号、速率等物理特性"},{"kind":"judge","chapter":2,"title":"集线器（Hub）工作在物理层。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层传输的原始比特流是面向连接的。","options":["正确","错误"],"key":"B","note":"物理层传输的是原始比特流，它本身并不关心连接与否，这是更高层协议如数据链路层或传输层的功能"},{"kind":"judge","chapter":2,"title":"物理层的数据传输单位是帧。","options":["正确","错误"],"key":"B","note":"物理层的数据传输单位是比特或比特组合，帧是数据链路层的传输单位"},{"kind":"judge","chapter":2,"title":"物理层需要解决传输媒体的机械、电气、功能和规程等特性。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层的传输媒体可以是双绞线、同轴电缆或光纤等。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"物理层的数据传输速率越高，通信质量就越好。","options":["正确","错误"],"key":"B","note":"数据传输速率高并不意味着通信质量就一定好，还取决于误码率、传输延迟等多个因素"},{"kind":"judge","chapter":2,"title":"物理层的差错控制是通过重传机制来实现的。","options":["正确","错误"],"key":"B","note":"物理层通常不提供差错控制功能，差错控制是数据链路层或更高层协议的功能"},{"kind":"judge","chapter":2,"title":"奈奎斯特速率和香农公式都适用于有噪声的信道。","options":["正确","错误"],"key":"B","note":""},{"kind":"judge","chapter":2,"title":"波分复用WDM本质上就是光的频分复用。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":2,"title":"光纤通信中，多模光纤适合远距离传输，单模光纤适合近距离短距离传输。","options":["正确","错误"],"key":"B","note":""},{"kind":"judge","chapter":2,"title":"曼彻斯特编码的缺点是它所占的频带宽度比原始的基带信号增加了一倍。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"数据链路层负责在相邻节点间的线路上无差错地传送以帧为单位的数据。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"数据链路层协议主要解决的是通信子网中节点之间的数据传输控制问题。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"数据链路层提供的服务是面向连接的，这意味着在数据传输之前必须先建立连接。","options":["正确","错误"],"key":"B","note":"数据链路层既提供面向连接的服务（如PPP、HDLC），也提供无连接的服务（如以太网帧的传输）"},{"kind":"judge","chapter":3,"title":"数据链路层的主要功能包括帧同步、差错控制、流量控制和链路管理等。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"在数据链路层，数据被组织成比特流进行传输。","options":["正确","错误"],"key":"B","note":"在数据链路层，数据被组织成帧进行传输"},{"kind":"judge","chapter":3,"title":"差错控制是数据链路层必须提供的服务之一，它可以通过重传机制来实现。","options":["正确","错误"],"key":"A","note":"但需要注意，并非所有数据链路层协议都实现重传机制，有些可能只进行简单的错误检测而不进行重传"},{"kind":"judge","chapter":3,"title":"流量控制是指控制数据从发送方流向接收方的速率，以防止接收方因处理不过来而丢失数据。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"在数据链路层中，滑动窗口协议是一种常用的流量控制方法。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"链路管理包括链路的建立、维护和释放等功能，是数据链路层的重要任务之一。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"帧中继是一种面向无连接的数据链路层协议，它简化了X.25协议中的某些功能。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"以太网帧的头部包含了源MAC地址和目的MAC地址，用于实现数据的点对点传输。","options":["正确","错误"],"key":"A","note":"但需要注意，以太网实际上是一种广播网络，帧的头部包含MAC地址是为了实现帧的转发和过滤，而不是真正的点对点传输"},{"kind":"judge","chapter":3,"title":"数据链路层协议与物理层协议是紧密相关的，因为数据链路层协议的实现需要依赖于物理层提供的传输服务。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"交换机自学习算法中，交换表保存的是IP地址和端口的映射关系。","options":["正确","错误"],"key":"B","note":""},{"kind":"judge","chapter":3,"title":"在CSMA/CD中，退避算法的等待时间是从离散的整数集合中随机选取一个数，乘以争用期。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"如果交换机从它的某个端口接收到广播帧，那么它会向除该端口外的所有端口转发。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":3,"title":"零比特填充的目的是实现透明传输，防止数据中出现和帧标志一样的比特串。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"网络层的主要功能是实现异构网络之间的互连和通信。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"IP地址是网络中每个节点的唯一标识，用于在网络层进行路由和转发。","options":["正确","错误"],"key":"A","note":"但需要注意，IP地址在私有网络中可能不是全局唯一的，但在整个互联网中是唯一的"},{"kind":"judge","chapter":4,"title":"网络层提供的服务是无连接的，这意味着发送方和接收方在数据传输之前不需要建立连接。","options":["正确","错误"],"key":"A","note":"但需要注意，网络层也存在面向连接的服务，如X.25和ATM的网络层，但IP网络层是无连接的"},{"kind":"judge","chapter":4,"title":"路由器是网络层的核心设备，它根据目的IP地址进行路由选择和数据转发。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"网络层协议主要解决的是数据包在不同网络之间的传输问题，包括路由和拥塞控制。","options":["正确","错误"],"key":"A","note":"但需要注意，拥塞控制通常也涉及传输层"},{"kind":"judge","chapter":4,"title":"IP协议是无状态的，它不对数据包之间的任何关系进行跟踪。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"子网划分是通过在IP地址中引入子网掩码来实现的，它提高了IP地址的利用率和灵活性。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"CIDR（无类别域间路由）是一种用于更有效地分配IP地址和路由表优化的技术。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"ARP（地址解析协议）用于将IP地址解析为对应的MAC地址，实现网络层和数据链路层之间的地址映射。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"ICMP（互联网控制消息协议）是IP协议的一个补充，用于发送错误报告和其他需要注意的信息。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"NAT（网络地址转换）是一种用于解决IPv4地址耗尽问题的技术，它允许一个私有网络中的多个设备共享一个公共IP地址。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"IGMP（互联网组管理协议）用于管理多播组成员，允许路由器了解哪些主机希望接收多播数据包。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"同一局域网内主机通信时，IP分组经过路由器转发。","options":["正确","错误"],"key":"B","note":""},{"kind":"judge","chapter":4,"title":"子网掩码中，值为1的部分对应网络前缀，0对应主机号。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"直接交付时，目的主机和源主机在同一个网络，分组不需要经过路由器。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":4,"title":"广播地址255.255.255.255是受限广播地址，仅在本局域网内有效。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"运输层的主要功能是为应用进程之间提供端到端的通信服务。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"TCP（传输控制协议）是一种面向连接的、可靠的、基于字节流的运输层协议。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"UDP（用户数据报协议）是一种无连接的、不可靠的、基于报文的运输层协议。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"运输层的端口号用于区分不同的应用进程，每个应用进程在发送或接收数据时都会使用特定的端口号。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"TCP的三次握手过程用于建立连接，而四次挥手过程用于释放连接。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"TCP的流量控制是通过滑动窗口机制来实现的，它允许发送方在接收方准备好接收更多数据之前，发送有限数量的数据。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"TCP的拥塞控制机制包括慢开始、拥塞避免、快重传和快恢复等，旨在防止网络因过多数据传输而陷入拥塞状态。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"UDP协议不保证数据的可靠传输，也不进行差错控制，因此它适用于对实时性要求较高而对可靠性要求不高的应用场景。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"TCP和UDP协议都使用IP协议作为下层协议，通过IP地址和端口号来实现数据传输。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"多路复用和多路分解是运输层的重要功能，它们允许一台主机上的多个应用进程同时与另一台主机上的多个应用进程进行通信。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"TCP确认号是期望收到对方下一个报文段数据的第一个字节的序号。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":5,"title":"TCP的MSS指整个TCP报文段的最大长度（包含TCP首部）。","options":["正确","错误"],"key":"B","note":""},{"kind":"judge","chapter":6,"title":"域名系统（DNS）的主要功能是将域名解析为IP地址。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"在FTP（文件传输协议）中，控制连接用于传输文件数据。","options":["正确","错误"],"key":"B","note":"实际用于传输文件的是数据连接"},{"kind":"judge","chapter":6,"title":"HTTP（超文本传输协议）是一个应用层协议，它使用TCP连接进行可靠的传送。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"SMTP（简单邮件传输协议）负责将电子邮件从用户的邮件客户端发送到邮件服务器。","options":["正确","错误"],"key":"A","note":"但更准确的描述是SMTP用于在电子邮件服务器之间发送和接收电子邮件"},{"kind":"judge","chapter":6,"title":"Telnet协议允许用户远程登录到另一台计算机，并在该计算机上执行命令。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"HTTPS是HTTP的安全版本，它通过SSL协议提供数据加密和完整性校验。","options":["正确","错误"],"key":"A","note":"但需要注意，现在更常用的是TLS协议，HTTPS是HTTP与TLS的结合"},{"kind":"judge","chapter":6,"title":"CGI（通用网关接口）是一种标准，它定义了动态文档应该如何创建，以及如何将输入数据提供给应用程序。","options":["正确","错误"],"key":"A","note":"CGI还定义了输出结果应如何使用"},{"kind":"judge","chapter":6,"title":"在万维网（WWW）中，URL用于唯一标识网上的每一个资源。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"DHCP（动态主机配置协议）用于为网络中的主机动态分配IP地址和其他相关配置信息。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"SNMP（简单网络管理协议）是一种用于网络管理的协议，它提供了对网络设备进行远程监控和管理的功能。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"应用层是计算机网络中最靠近用户的一层，直接为用户提供网络服务。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"DNS（域名系统）用于将域名解析为IP地址，实现用户友好的网络访问。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"HTTP（超文本传输协议）是一种用于在Web上传输超文本数据的协议，它使用TCP作为传输层协议。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"FTP（文件传输协议）提供在计算机网络上传输文件的服务，支持文件的上传和下载。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"SMTP（简单邮件传输协议）用于在电子邮件服务器之间发送和接收电子邮件。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"POP3（邮局协议第3版）和IMAP（互联网邮件访问协议）都是用于从邮件服务器读取邮件的客户端协议。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"Telnet协议用于在远程计算机上执行命令，它允许用户以文本方式远程登录到另一台计算机。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"SNMP（简单网络管理协议）是一种用于网络管理的协议，它提供了对网络设备进行监控、配置和故障排除的功能。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"DHCP（动态主机配置协议）用于自动为网络中的主机分配IP地址和其他相关配置信息。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":6,"title":"HTTPS（超文本传输安全协议）是HTTP的安全版本，它通过SSL/TLS协议在HTTP和TCP之间提供数据加密和完整性校验。","options":["正确","错误"],"key":"A","note":"但需要注意，SSL/TLS现在通常被单独提及，而HTTPS则是HTTP与TLS的结合"},{"kind":"judge","chapter":6,"title":"SMTP协议可以直接把邮件送到接收方的用户主机上。","options":["正确","错误"],"key":"B","note":""},{"kind":"judge","chapter":6,"title":"HTTP是无状态协议，本身不会记住用户的访问信息。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"无线网络中，基站（BS）是连接无线网络与有线网络的桥梁。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"在移动通信网络中，移动台（MS）是用户所使用的终端设备，如手机。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"Wi-Fi是一种基于IEEE 802.11标准的无线网络技术，它主要用于实现短距离内的无线连接。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"蓝牙技术主要用于实现设备之间的短距离无线通信，其传输速度较慢，但功耗较低。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"在CDMA（码分多址）系统中，多个用户可以同时使用相同的频率和时隙，通过不同的编码来区分彼此。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"移动通信网络中的切换是指移动台在从一个基站的服务区移动到另一个基站的服务区时，保持通信连接不断的过程。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"在无线网络中，信道是传输信息的媒介，它可以是无线电波、红外线等。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"移动IP技术允许移动节点在网络中移动时，保持其IP地址不变，从而实现无缝的网络连接。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"无线局域网（WLAN）通常使用有线局域网（LAN）作为基础设施，通过无线接入点（AP）将无线设备连接到有线网络。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"在无线网络中，由于存在多径传播、阴影效应和干扰等问题，因此其数据传输的可靠性通常低于有线网络。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"Wi-Fi是一种基于IEEE 802.11标准的无线网络技术，它主要用于实现短距离内的无线连接。","options":["正确","错误"],"key":"A","note":""},{"kind":"judge","chapter":9,"title":"蓝牙技术主要用于实现设备之间的短距离无线通信，其传输速度较慢，但功耗较低。","options":["正确","错误"],"key":"A","note":""}];
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const icons = {star:'\ue734',solid:'\ue735',arrow:'\ue76c',sun:'\ue706',moon:'\ue708',check:'\ue73e',cross:'\ue711'};
+const fallbackIcons = {'\ue765':'⌨','\ue708':'☾','\ue706':'☀','\ue8fd':'☰','\ue8b1':'⇄','\ue734':'☆','\ue735':'★','\ue76b':'‹','\ue76c':'›','\ue7b3':'◉','\ue72c':'↻','\ue73e':'✓','\ue711':'×'};
+const windowsIcons = /Windows/.test(navigator.userAgent);
+function icon(symbol) {
+    const glyph = windowsIcons ? symbol : fallbackIcons[symbol];
+    return '<i class="icon" aria-hidden="true">' + glyph + '</i>';
+}
+if (!windowsIcons) {
+    document.querySelectorAll('.icon').forEach(item => {
+        item.textContent = fallbackIcons[item.textContent] || '';
+        item.style.fontFamily = 'sans-serif';
+    });
+}
+const chapterNames = {1:'概述',2:'物理层',3:'数据链路层',4:'网络层',5:'运输层',6:'应用层',9:'无线网络'};
+const kindNames = {single:'单选题',multi:'多选题',judge:'判断题'};
+const storageKey = 'network-final-288-v1';
+const letters = 'ABCDE';
+const pageSize = 30;
+const ids = bank.map((question,index) => index);
+let state = {
+    records:{}, saved:[], wrong:[], chapter:'all', kind:'all', shuffle:false,
+    order:ids.slice(), current:0, learn:false, auto:false, dark:false
+};
+try {
+    const restored = JSON.parse(localStorage.getItem(storageKey));
+    if (restored) Object.assign(state,restored);
+} catch {
+    $('storageAlert').hidden = false;
+}
+function save() {
+    try {
+        localStorage.setItem(storageKey,JSON.stringify(state));
+    } catch {
+        $('storageAlert').hidden = false;
+    }
+}
+let scope = 'all';
+let list = [];
+let index = 0;
+let page = 0;
+let picked = [];
+let revealed = false;
+let retrying = false;
+let timer;
+let reviewIds = [];
+let reviewed = new Set();
+let multiDrafts = {};
+let currentId = () => list[index];
+const current = () => bank[currentId()];
+const chapterText = chapter => '第' + chapter + '章 · ' + chapterNames[chapter];
+for (const number of Object.keys(chapterNames)) {
+    $('chapter').add(new Option(chapterText(number),number));
+}
+$('chapter').value = state.chapter;
+$('kind').value = state.kind;
+$('learn').checked = state.learn;
+$('auto').checked = state.auto;
+function applyTheme() {
+    document.documentElement.classList.toggle('dark',state.dark);
+    $('theme').innerHTML = icon(state.dark ? icons.sun : icons.moon);
+    $('theme').title = state.dark ? '切换日间模式' : '切换夜间模式';
+    $('theme').setAttribute('aria-label',$('theme').title);
+}
+function stopAuto() {
+    clearTimeout(timer);
+}
+function updateHeader() {
+    $('errors').textContent = state.wrong.length;
+    $('stars').textContent = state.saved.length;
+    document.querySelectorAll('[data-scope]').forEach(button => {
+        const active = button.dataset.scope === scope;
+        button.classList.toggle('on',active);
+        button.setAttribute('aria-pressed',String(active));
+    });
+    for (const id of ['order','random']) {
+        const active = state.shuffle === (id === 'random');
+        $(id).classList.toggle('on',active);
+        $(id).setAttribute('aria-pressed',String(active));
+    }
+}
+function shuffleOrder() {
+    state.order = ids.slice();
+    for (let i = ids.length - 1; i > 0; i--) {
+        const other = Math.floor(Math.random() * (i + 1));
+        [state.order[i],state.order[other]] = [state.order[other],state.order[i]];
+    }
+}
+function rebuild(preferred) {
+    const chapter = $('chapter').value;
+    const kind = $('kind').value;
+    if (scope === 'all') {
+        state.chapter = chapter;
+        state.kind = kind;
+    }
+    const source = scope === 'wrong' ? reviewIds : scope === 'saved' ? state.saved : ids;
+    list = (state.shuffle ? state.order : ids).filter(id => {
+        const question = bank[id];
+        return source.includes(id) && (chapter === 'all' || question.chapter === Number(chapter))
+            && (kind === 'all' || question.kind === kind);
+    });
+    const target = list.indexOf(preferred);
+    const firstBlank = list.findIndex(id => !recordFor(id));
+    goTo(target >= 0 ? target : Math.max(0,firstBlank),false);
+}
+function setScope(value) {
+    scope = value;
+    if (scope === 'wrong') {
+        reviewIds = state.wrong.slice();
+        reviewed.clear();
+    }
+    $('chapter').value = scope === 'all' ? state.chapter : 'all';
+    $('kind').value = scope === 'all' ? state.kind : 'all';
+    rebuild(scope === 'all' ? state.current : undefined);
+    window.scrollTo(0,0);
+}
+function recordFor(id) {
+    if (scope === 'wrong' && !reviewed.has(id)) return null;
+    return state.records[id];
+}
+function goTo(target,scroll = true) {
+    stopAuto();
+    index = Math.max(0,Math.min(target,list.length-1));
+    page = Math.floor(index / pageSize);
+    picked = (multiDrafts[currentId()] || []).slice();
+    revealed = false;
+    retrying = false;
+    if (scope === 'all' && list.length) state.current = currentId();
+    save();
+    render();
+    if (scroll && (window.scrollY > 145 || window.innerWidth <= 675)) {
+        const top = $('question').getBoundingClientRect().top + window.scrollY - 12;
+        window.scrollTo(0,Math.max(0,top));
+    }
+}
+function render() {
+    updateHeader();
+    $('question').hidden = !list.length;
+    $('empty').hidden = !!list.length;
+    $('bottomLine').hidden = !list.length;
+    if (!list.length) {
+        const filtered = $('kind').value !== 'all' || $('chapter').value !== 'all';
+        $('emptyTitle').textContent = filtered ? '这个范围内没有题目' : scope === 'saved' ? '还没有收藏题目' : '目前没有错题';
+        $('emptyHint').textContent = filtered ? '选择其他章节或题型，继续练习。' : scope === 'saved' ? '点击题目右上角的星标，就能在这里复习。' : '答错的题会自动加入这里，重做答对后移出。';
+        $('backAll').textContent = filtered ? '清除筛选' : '返回全部练习';
+    } else {
+        const question = current();
+        $('type').textContent = kindNames[question.kind];
+        $('chapterLabel').textContent = chapterText(question.chapter);
+        $('num').textContent = (index + 1) + '.';
+        $('title').textContent = question.title;
+        $('position').textContent = String(index+1);
+        $('total').textContent = ' / ' + list.length + ' 题';
+        renderFavorite();
+        renderAnswers();
+    }
+    renderStats();
+    renderGrid();
+}
+function renderFavorite() {
+    const isSaved = state.saved.includes(currentId());
+    $('favorite').classList.toggle('saved',isSaved);
+    $('favorite').setAttribute('aria-pressed',String(isSaved));
+    $('favorite').innerHTML = icon(isSaved ? icons.solid : icons.star) + (isSaved ? '已收藏' : '收藏');
+}
+function renderAnswers() {
+    const question = current();
+    const record = retrying ? null : recordFor(currentId());
+    const show = Boolean(record || revealed || state.learn);
+    const multi = question.kind === 'multi';
+    const marks = record && !state.learn ? record.answer : picked.join('');
+    $('hint').hidden = !multi || show;
+    $('answers').classList.toggle('multi',multi);
+    $('answers').replaceChildren();
+    question.options.forEach((text,i) => {
+        const letter = letters[i];
+        const button = document.createElement('button');
+        button.className = 'option';
+        button.setAttribute('aria-pressed',String(marks.includes(letter)));
+        button.setAttribute('aria-disabled',String(show));
+        const label = document.createElement('span');
+        label.className = 'letter';
+        label.textContent = letter;
+        const body = document.createElement('span');
+        body.textContent = text;
+        button.append(label,body);
+        if (show && question.key.includes(letter)) {
+            button.classList.add('right');
+            button.insertAdjacentHTML('beforeend',icon(icons.check));
+        } else if (marks.includes(letter)) {
+            button.classList.add(show ? 'wrong' : 'picked');
+            button.insertAdjacentHTML('beforeend',icon(show ? icons.cross : icons.check));
+        }
+        button.onclick = () => choose(i);
+        $('answers').append(button);
+    });
+    $('result').hidden = !show;
+    if (show) {
+        const graded = record && !state.learn;
+        const prefix = graded ? (record.correct ? '回答正确' : '回答错误') + '　' : '';
+        $('result').classList.toggle('bad',Boolean(graded && !record.correct));
+        $('feedback').textContent = prefix + '正确答案  ' + formatAnswer(question,question.key);
+        $('yourAnswer').textContent = graded && !record.correct ? '你的答案  ' + formatAnswer(question,record.answer) : '';
+        $('explanation').hidden = !question.note;
+        $('explanation').textContent = question.note ? '题库解析　' + question.note : '';
+        $('retry').hidden = state.learn;
+    }
+    $('prev').disabled = index === 0;
+    $('reveal').hidden = show;
+    const submit = multi && !show && picked.length;
+    $('next').innerHTML = submit ? '提交答案' : index === list.length-1 ? '查看小结' : '下一题' + icon(icons.arrow);
+    $('auto').disabled = state.learn;
+}
+function formatAnswer(question,answer) {
+    if (question.kind === 'judge') return answer === 'A' ? '正确' : '错误';
+    return answer.split('').join('、');
+}
+function choose(i) {
+    if (!list.length || !$('result').hidden || i < 0 || i >= current().options.length) return;
+    const letter = letters[i];
+    if (current().kind !== 'multi') {
+        grade(letter);
+        return;
+    }
+    picked = picked.includes(letter) ? picked.filter(value => value !== letter) : [...picked,letter].sort();
+    multiDrafts[currentId()] = picked.slice();
+    renderAnswers();
+}
+function grade(answer) {
+    const id = currentId();
+    const correct = answer === current().key;
+    state.records[id] = {answer,correct};
+    if (scope === 'wrong') reviewed.add(id);
+    if (correct) state.wrong = state.wrong.filter(value => value !== id);
+    else if (!state.wrong.includes(id)) state.wrong.push(id);
+    delete multiDrafts[id];
+    picked = [];
+    retrying = false;
+    save();
+    render();
+    if (!state.auto || !correct) {
+        $('result').scrollIntoView({block:'nearest'});
+    }
+    if (state.auto && correct && index < list.length-1) {
+        timer = setTimeout(() => goTo(index+1),900);
+    }
+}
+function retry() {
+    stopAuto();
+    revealed = false;
+    retrying = true;
+    picked = [];
+    delete multiDrafts[currentId()];
+    renderAnswers();
+}
+function getStats() {
+    let good = 0, bad = 0;
+    for (const id of list) {
+        const record = recordFor(id);
+        if (record) record.correct ? good++ : bad++;
+    }
+    const left = list.length - good - bad;
+    const rate = good + bad ? Math.round(100 * good / (good + bad)) : 0;
+    return {good,bad,left,rate};
+}
+function renderStats() {
+    const stats = getStats();
+    for (const field of ['good','bad','left','rate']) $(field).textContent = stats[field];
+    const size = list.length || 1;
+    $('correctBar').style.width = stats.good / size * 100 + '%';
+    $('wrongBar').style.width = stats.bad / size * 100 + '%';
+    $('jump').disabled = !list.length;
+    $('jump').textContent = stats.left ? '跳到下一道未答题' : '查看本组小结';
+    $('reset').disabled = !list.some(id => state.records[id]);
+}
+function renderGrid() {
+    const pages = Math.ceil(list.length/pageSize);
+    $('mapPrev').disabled = page <= 0;
+    $('mapNext').disabled = page >= pages-1;
+    $('range').textContent = (pages ? page+1 : 0) + ' / ' + pages;
+    $('grid').replaceChildren();
+    for (let i = page*pageSize; i < Math.min((page+1)*pageSize,list.length); i++) {
+        const item = document.createElement('button');
+        const record = recordFor(list[i]);
+        if (record) item.classList.add(record.correct ? 'good' : 'bad');
+        if (i === index) {
+            item.classList.add('current');
+            item.setAttribute('aria-current','true');
+        }
+        item.textContent = i+1;
+        item.title = bank[list[i]].title;
+        item.setAttribute('aria-label','第'+(i+1)+'题，'+(record ? record.correct ? '答对' : '答错' : '未答'));
+        item.onclick = () => goTo(i);
+        $('grid').append(item);
+    }
+}
+function dialog(title,html,actions) {
+    stopAuto();
+    $('dialogTitle').textContent = title;
+    $('dialogBody').innerHTML = html;
+    $('dialogActions').replaceChildren();
+    actions.forEach(([label,action],i) => {
+        const button = document.createElement('button');
+        button.className = 'btn' + (i === actions.length - 1 ? ' primary' : '');
+        button.textContent = label;
+        button.onclick = () => {
+            $('dialog').close();
+            if (action) action();
+        };
+        $('dialogActions').append(button);
+    });
+    $('dialog').showModal();
+}
+function summary() {
+    const {good,bad,left,rate} = getStats();
+    const actions = [['关闭']];
+    if (bad || state.wrong.some(id => list.includes(id))) actions.push(['重练错题',() => setScope('wrong')]);
+    if (left) actions.push(['继续未答',jump]);
+    else actions.push(['回到首题',() => goTo(0)]);
+    dialog('本组练习小结','<p>共 ' + list.length + ' 题，已答 ' + (good+bad) + ' 题，未答 ' + left +
+        ' 题。</p><p>答对 ' + good + ' 题，答错 ' + bad + ' 题，正确率 ' + rate + '%。</p>',actions);
+}
+function jump() {
+    for (let offset=1; offset<=list.length; offset++) {
+        const target = (index+offset)%list.length;
+        if (!recordFor(list[target])) return goTo(target);
+    }
+    summary();
+}
+function next() {
+    if (!list.length) return;
+    if ($('result').hidden && current().kind === 'multi' && picked.length) {
+        grade(picked.join(''));
+    } else if (index < list.length - 1) {
+        goTo(index + 1);
+    } else {
+        summary();
+    }
+}
+function previous() {
+    if (index > 0) goTo(index-1);
+}
+function reveal() {
+    if (list.length && $('result').hidden) {
+        revealed = true;
+        picked = [];
+        delete multiDrafts[currentId()];
+        renderAnswers();
+        $('result').scrollIntoView({block:'nearest'});
+    }
+}
+function toggleFavorite() {
+    if (!list.length) return;
+    const id = currentId();
+    if (state.saved.includes(id)) state.saved = state.saved.filter(other => other !== id);
+    else state.saved.push(id);
+    save();
+    if (scope === 'saved') rebuild(list[index+1] ?? list[index-1]);
+    else {
+        updateHeader();
+        renderFavorite();
+    }
+}
+function showKeys() {
+    dialog('键盘快捷键',[
+        ['A – E / 1 – 5','选择或取消选项'],['Enter','提交多选或下一题'],
+        ['← / →','上一题或下一题'],['空格','查看答案'],['F','收藏或取消收藏'],['R','重做本题']
+    ].map(([key,action]) => '<p class="between"><span>' + action + '</span><kbd>' + key + '</kbd></p>').join(''),[['知道了']]);
+}
+$('keys').onclick = showKeys;
+$('theme').onclick = () => {
+    state.dark = !state.dark;
+    applyTheme();
+    save();
+};
+$('prev').onclick = previous;
+$('next').onclick = next;
+$('jump').onclick = jump;
+$('retry').onclick = retry;
+$('reveal').onclick = reveal;
+$('favorite').onclick = toggleFavorite;
+$('mapPrev').onclick = () => {stopAuto();page--;renderGrid();};
+$('mapNext').onclick = () => {stopAuto();page++;renderGrid();};
+$('chapter').onchange = $('kind').onchange = event => {
+    event.target.blur();
+    rebuild();
+};
+$('order').onclick = () => {state.shuffle = false;rebuild();};
+$('random').onclick = () => {state.shuffle = true;shuffleOrder();rebuild();};
+$('random').title = '每次点击重新打乱题目';
+$('learn').onchange = () => {
+    state.learn = $('learn').checked;
+    $('learn').blur();
+    goTo(index,false);
+};
+$('auto').onchange = () => {
+    stopAuto();
+    state.auto = $('auto').checked;
+    $('auto').blur();
+    save();
+};
+$('backAll').onclick = () => {
+    if ($('chapter').value !== 'all' || $('kind').value !== 'all') {
+        $('chapter').value = $('kind').value = 'all';
+        rebuild();
+    } else setScope('all');
+};
+$('reset').onclick = () => {
+    dialog('重置本组进度？','清除当前范围内 ' + list.length + ' 道题的作答记录，保留错题和收藏。',[
+        ['取消'],['确认重置',() => {
+            for (const id of list) {
+                delete state.records[id];
+                delete multiDrafts[id];
+                reviewed.delete(id);
+            }
+            goTo(0);
+        }]
+    ]);
+};
+document.querySelectorAll('[data-scope]').forEach(button => {
+    button.onclick = () => setScope(button.dataset.scope);
+});
+document.addEventListener('keydown',event => {
+    if (event.repeat || event.altKey || event.metaKey || event.ctrlKey || $('dialog').open || !list.length) return;
+    const tag = event.target.tagName;
+    if (tag === 'SELECT' || tag === 'INPUT') return;
+    const key = event.key.toUpperCase();
+    if (tag === 'BUTTON' && /^[1-5A-E]$/.test(key)) event.target.blur();
+    if (tag === 'BUTTON' && (key === 'ENTER' || key === ' ') && event.target.matches(':focus-visible')) return;
+    if (/^[1-5]$/.test(key)) choose(Number(key)-1);
+    else if (/^[A-E]$/.test(key)) choose(letters.indexOf(key));
+    else if (key === 'ARROWLEFT') previous();
+    else if (key === 'ARROWRIGHT') index < list.length-1 ? goTo(index+1) : summary();
+    else if (key === 'ENTER') next();
+    else if (key === ' ') reveal();
+    else if (key === 'F') toggleFavorite();
+    else if (key === 'R' && !state.learn && !$('result').hidden) retry();
+    else return;
+    event.preventDefault();
+});
+applyTheme();
+rebuild(state.current);
+
+</script>
+</body>
+</html>
