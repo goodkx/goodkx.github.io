@@ -31,6 +31,7 @@
     { t: "工具 · Markdown 预览", d: "实时渲染成网页", u: "tools.html#md", k: "markdown md 预览 渲染" },
     { t: "工具 · 摸鱼日历 & 签到", d: "距周末/下班/春节 + 连续打卡", u: "tools.html#fish", k: "摸鱼 日历 打卡 下班 周末 春节" },
     { t: "工具 · 网速测试", d: "延迟 / 下载 / 上传", u: "tools.html#speed", k: "网速 测速 speed 带宽 wifi" },
+    { t: "马原刷题", d: "2026 期末 · 300 道题，含材料分析、论述题和错题复习", u: "mayuan-quiz.html", k: "马克思主义基本原理 马原 哲学 政治 期末 题库 刷题 背题 mayuan quiz 2026" },
     { t: "计算机网络刷题", d: "期末题库 · 288 道单选、多选和判断题", u: "network-quiz.html", k: "计网 计算机网络 期末 考试 题库 刷题 背题 复习 错题本 network quiz" },
     { t: "考研大纲 · 政治（101）", d: "马原 / 毛中特 / 史纲 / 思修", u: "kaoyan.html#politics", k: "考研 政治 马原" },
     { t: "考研大纲 · 英语（201/204）", d: "题型分值与复习要点", u: "kaoyan.html#english", k: "考研 英语 单词 阅读 作文" },
