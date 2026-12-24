@@ -155,6 +155,12 @@ main{padding:13px 0 24px;gap:0}.filters{padding:13px;gap:12px;display:grid;grid-
 .btn{font-size:14px;padding:0 13px;min-height:42px}.footer{gap:6px;margin-top:20px;padding-top:17px}#reveal{font-size:13px}#reveal .icon,.btn .icon{display:none}#bottomLine{padding:13px 2px;font-size:13px}
 aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margin-top:12px}.numbers{margin:12px 0}.result{padding:12px}.result .row{gap:6px}.icon{font-family:"Segoe Fluent Icons","Segoe MDL2 Assets",sans-serif}
 }
+
+.co-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap;color:var(--teal);background:var(--tint);padding:6px 12px;border-radius:10px;font-size:14px;font-weight:650}
+.co-link:hover,.co-link:focus-visible{box-shadow:0 0 0 2px var(--border)}
+@media(max-width:850px){.co-link{padding:6px 9px;font-size:13px}.co-link svg{display:none}}
+@media(max-width:675px){.co-link svg{display:block}}
+@media(max-width:355px){.co-link svg{display:none}.co-link{padding:6px}}
 </style>
 </head>
 <body>
@@ -167,6 +173,7 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
    <button data-scope="saved">我的收藏 <span id="stars" class="badge">0</span></button>
   </nav>
   <div class="tools">
+   <a href="co-review.html" class="co-link" title="计算机组成原理 · 期末速记与录音"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>计组速记</a>
    <button id="keys"><i class="icon" aria-hidden="true">&#xe765;</i> 快捷键</button>
    <button id="theme" class="round" aria-label="切换夜间模式" title="切换夜间模式"><i class="icon" aria-hidden="true">&#xe708;</i></button>
   </div>
