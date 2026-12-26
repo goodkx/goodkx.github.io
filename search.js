@@ -31,6 +31,8 @@
     { t: "工具 · Markdown 预览", d: "实时渲染成网页", u: "tools.html#md", k: "markdown md 预览 渲染" },
     { t: "工具 · 摸鱼日历 & 签到", d: "距周末/下班/春节 + 连续打卡", u: "tools.html#fish", k: "摸鱼 日历 打卡 下班 周末 春节" },
     { t: "工具 · 网速测试", d: "延迟 / 下载 / 上传", u: "tools.html#speed", k: "网速 测速 speed 带宽 wifi" },
+    { t: "期末四科自测", d: "12 题摸底 · 薄弱考点与错题", u: "final-review.html", k: "计组 计网 马原 MySQL 四科 期末 自测 刷题" },
+    { t: "MySQL 上机模拟", d: "三套模拟 60 题 · 下载 DataGrip 练习包", u: "mysql-lab.html", k: "数据库 SQL 模拟 过程 触发器 datagrip 上机" },
     { t: "MySQL 数据库刷题", d: "期末复习 · 22 道单选题，5 个专题，含解析", u: "mysql-quiz.html", k: "数据库 mysql sql 关系模型 查询 视图 范式 授权 练习 期末 刷题 题库" },
     { t: "马原刷题", d: "2026 期末 · 300 道题，含材料分析、论述题和错题复习", u: "mayuan-quiz.html", k: "马克思主义基本原理 马原 哲学 政治 期末 题库 刷题 背题 mayuan quiz 2026" },
     { t: "计算机网络刷题", d: "期末题库 · 288 道单选、多选和判断题", u: "network-quiz.html", k: "计网 计算机网络 期末 考试 题库 刷题 背题 复习 错题本 network quiz" },
