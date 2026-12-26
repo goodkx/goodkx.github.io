@@ -31,6 +31,7 @@
     { t: "工具 · Markdown 预览", d: "实时渲染成网页", u: "tools.html#md", k: "markdown md 预览 渲染" },
     { t: "工具 · 摸鱼日历 & 签到", d: "距周末/下班/春节 + 连续打卡", u: "tools.html#fish", k: "摸鱼 日历 打卡 下班 周末 春节" },
     { t: "工具 · 网速测试", d: "延迟 / 下载 / 上传", u: "tools.html#speed", k: "网速 测速 speed 带宽 wifi" },
+    { t: "期末模拟考", d: "纸笔模拟、速记卡、错题和五套限时上机", u: "exam.html", k: "计网 计组 马原 数据库 MySQL SQL 填空 模板 模拟考试 期末 试卷" },
     { t: "期末四科自测", d: "12 题摸底 · 薄弱考点与错题", u: "final-review.html", k: "计组 计网 马原 MySQL 四科 期末 自测 刷题" },
     { t: "MySQL 上机模拟", d: "三套模拟、两套综合练习 · 下载 DataGrip 练习包", u: "mysql-lab.html", k: "数据库 SQL 模拟 综合练习 E-R 过程 触发器 datagrip 上机" },
     { t: "MySQL 数据库刷题", d: "期末复习 · 41 道单选题，6 个专题，含解析", u: "mysql-quiz.html", k: "数据库 mysql sql 关系模型 查询 视图 范式 授权 练习 期末 刷题 题库" },
