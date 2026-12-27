@@ -16,14 +16,49 @@ if(offline)document.querySelectorAll('.online').forEach(a=>a.hidden=true);
 const url={net:'network-quiz.html',ma:'mayuan-quiz.html',co:'co-review.html',sql:'mysql-lab.html'};
 const button=(id,t,css='')=>'<button id="'+id+'" class="'+css+'">'+t+'</button>',on=(id,fn)=>{if($(id))$(id).onclick=fn},all=(sel,fn)=>v.querySelectorAll(sel).forEach(fn);
 function read(key){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
-const key='final-room-v1',st={runs:{},stats:{},...read(key)};
-function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch{$('notice').textContent='无法保存进度，关闭窗口会丢失本次记录。'}}
-function seed(id){if(db[id])st.stats[db[id].ref||id]??={bad:1,weak:true}}
+// Keep the old aggregate as a read-only fallback so existing answers and stats are preserved.
+const key='final-room-v1',legacy=read(key),st={runs:{},stats:{...legacy.stats}};
+const runKey=s=>key+':run:'+s,statKey=k=>key+':stat:'+k;
+const snapshots=new WeakMap(),pendingStats=new WeakMap(),unsaved=new WeakSet();
+function warnStorage(){$('notice').textContent='无法保存进度，关闭窗口会丢失本次记录。'}
+function rawRun(s){
+ try{return localStorage.getItem(runKey(s))??(legacy.runs?.[s]?JSON.stringify(legacy.runs[s]):null)}
+ catch{return undefined}
+}
+function loadRun(s){
+ const raw=rawRun(s),old=st.runs[s];
+ if(raw===undefined||old&&(unsaved.has(old)||snapshots.get(old)===raw))return old;
+ if(raw===null){delete st.runs[s];return undefined}
+ try{const x=JSON.parse(raw);snapshots.set(x,raw);return st.runs[s]=x}catch{return old}
+}
+function getStat(k){
+ try{const raw=localStorage.getItem(statKey(k));if(raw!==null)return st.stats[k]=JSON.parse(raw)}catch{}
+ return st.stats[k]
+}
+function putStat(k,value){
+ st.stats[k]=value;
+ try{localStorage.setItem(statKey(k),JSON.stringify(value))}catch{warnStorage()}
+}
+function save(x=r,expected=snapshots.get(x)){
+ const s=db[x.ids[0]].s,latest=rawRun(s);
+ // Different subjects use different keys; an older tab cannot replace another subject.
+ // Detect edits or a replacement of the same subject before saving stale state.
+ if(latest!==undefined&&latest!==expected){
+  $('notice').textContent='该科目已在另一个标签页更新，为避免覆盖，已停止保存旧答卷。请继续最新答卷。';
+  unsaved.delete(x);pendingStats.delete(x);return false
+ }
+ st.runs[s]=x;
+ try{const raw=JSON.stringify(x);localStorage.setItem(runKey(s),raw);snapshots.set(x,raw);unsaved.delete(x)}
+ catch{unsaved.add(x);snapshots.set(x,expected);warnStorage()}
+ const marks=pendingStats.get(x);
+ if(marks){for(let [k,value] of marks)putStat(k,value);pendingStats.delete(x)}
+ return true
+}
+function seed(id){if(db[id]){const k=db[id].ref||id;if(getStat(k)==null)putStat(k,{bad:1,weak:true})}}
 for(let [s,k] of [['network','network-final-288-v1'],['mayuan','mayuan-2026-v1']])for(let i of read(k).wrong||[])seed(s+i);
 for(let [id,status] of Object.entries(read('exam-review-v1')))if(status===false)seed(id);
 for(let [id,status] of Object.entries(read('sql60-v1').mark||{}))if(status===-1)seed('sql'+id);
-save();
-const stat=q=>st.stats[q.ref||q.id]||{bad:0},weak=s=>bank.filter(q=>q.s===s&&(!q.ref||q.ref===q.id)&&stat(q).weak).sort((a,b)=>stat(b).bad-stat(a).bad);
+const stat=q=>getStat(q.ref||q.id)||{bad:0},weak=s=>bank.filter(q=>q.s===s&&(!q.ref||q.ref===q.id)&&stat(q).weak).sort((a,b)=>stat(b).bad-stat(a).bad);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let sub='net',mode='exam',r=null,screen='';
 const paper=()=>sub!=='sql',pool=()=>bank.filter(q=>q.s===sub),isSQL=q=>q.s==='sql'&&!q.key&&!['E-R 图','关系模式'].includes(q.k),modes=()=>paper()?{exam:['限时模拟','交卷后统一批改'],card:['速记卡','先回忆，再翻面'],write:['闭卷默写','隐藏选项，写出要点']}:{exam:['限时上机','按原卷顺序作答'],fill:['SQL 填空','补齐语法关键词'],write:['独立默写','从空白编辑区开始']};
@@ -41,8 +76,9 @@ const tpl=[
 function home(s=sub,m='exam'){
  sub=s;mode=m;r=null;screen='home';window.scrollTo(0,0);
  try{history.replaceState(null,'','#'+sub)}catch{}
- let a=pool(),last=st.runs[sub],bad=weak(sub),sql=!paper();
- if(last&&!last.done&&last.end&&Date.now()>=last.end)grade(last,true);
+ let a=pool(),last=loadRun(sub),sql=!paper();
+ if(last&&!last.done&&last.end&&Date.now()>=last.end&&!grade(last,true))last=loadRun(sub);
+ let bad=weak(sub);
  v.innerHTML='<div class="subjects">'+Object.entries(subjects).map(([k,t])=>'<button data-s="'+k+'" class="'+(k===sub?'dark':'')+'"><b>'+t+'</b><small>'+(k==='sql'?'上机 · 5 套卷':'纸笔 · '+bank.filter(q=>q.s===k).length+' 题')+'</small></button>').join('')+'</div>'+
  '<div class="cols gap"><div><section class="hero"><div class="badge">'+(sql?'上机考试　/　DataGrip':'纸笔考试　/　闭卷练习')+'</div><h1>'+subjects[sub]+'</h1><p>'+tip[sub]+'</p></section>'+
  (last?'<section class="panel gap spread"><div><b>'+esc(last.label)+'</b><br><small>'+(last.done?score(last):'已作答 '+answered(last)+' / '+last.ids.length+(last.end?' · 计时继续中':''))+'</small></div>'+button('resume',last.done?'查看批改':'继续作答','active')+'</section>':'')+
@@ -67,25 +103,26 @@ function home(s=sub,m='exam'){
  if(!(sql&&mode==='exam')){let byType={};list=shuffle(list);if(sub==='ma'&&mode==='exam'&&list.some(q=>q.key)){let count={};list=list.filter(q=>q.key||(count[q.k]=(count[q.k]||0)+1)<=Math.max(1,Math.ceil(n/20))||false);if(list.length<n)list=shuffle(chosen())}for(let q of list)(byType[q.k]??=[]).push(q);list=[];while(list.length<n)for(let arr of Object.values(byType))if(arr.length&&list.length<n)list.push(arr.pop());if(mode==='exam')list.sort((a,b)=>Number(!a.key)-Number(!b.key)||a.k.localeCompare(b.k,'zh'))}
  begin(list,mode,(sql?papers[+$('topic').value]+' · ':'')+modes()[mode][0],+$('mins')?.value||0)};
  $('wrong').disabled=!bad.length;on('wrong',()=>begin(bad,'retry','高频错题',0));
- on('resume',()=>{r=last;r.done?summary():show()})
+ on('resume',()=>{r=loadRun(sub);if(!r)return home(sub,mode);r.done?summary():show()})
 }
 
 const now=()=>Date.now(),answered=x=>x.ids.filter(id=>has(x,id)).length,has=(x,id)=>!!(x.external[id]||(String(x.answers[id]||'').trim()&&!(x.m==='fill'&&x.answers[id].includes('___')))||x.m==='card'&&x.points[id]!=null);
 function begin(list,m,label,mins){
  if(!list.length)return;
- const prev=st.runs[sub];
+ const prev=loadRun(sub);
  if(prev&&!confirm('每科保留最近一份答卷。开始后将替换'+(prev.done?'上次批改':'未完成的练习')+'，累计错题保留。继续吗？'))return;
  r={m,label,ids:list.map(q=>q.id),answers:{},points:{},external:{},flags:{},idx:0,started:now(),end:mins?now()+mins*60000:0,done:false,prior:{}};
- st.runs[sub]=r;save();show()
+ if(!save(r,prev?snapshots.get(prev):null))return home(sub,mode);show()
 }
 function score(x){const vals=Object.values(x.points);return '掌握 '+vals.filter(Boolean).length+' / '+x.ids.length+' 题'+(vals.length<x.ids.length?' · 待自评 '+(x.ids.length-vals.length)+' 题':'')}
 function setMark(x,id,ok){
  const k=db[id].ref||id,prior=x.prior[k]??={...stat(db[id])};
  x.points[id]=ok;
- st.stats[k]={bad:prior.bad+Number(!ok),weak:!ok};
+ let marks=pendingStats.get(x);if(!marks)pendingStats.set(x,marks=new Map());
+ marks.set(k,{bad:prior.bad+Number(!ok),weak:!ok});
 }
 function grade(x,auto){
- if(x.done)return;
+ if(x.done)return true;
  x.done=true;x.auto=auto;x.finish=auto?x.end:now();
  for(let id of x.ids){
   if(x.points[id]!=null)continue;
@@ -93,14 +130,18 @@ function grade(x,auto){
   if(!has(x,id))setMark(x,id,false);
   else if(q.key&&x.m!=='write'&&x.m!=='card')setMark(x,id,x.answers[id]===q.key);
  }
- save()
+ return save(x)
 }
 function finish(auto=false){
  if(!auto&&(r.m!=='card'||answered(r)<r.ids.length)&&!confirm('还有 '+(r.ids.length-answered(r))+' 题未作答。交卷后不可再修改答案，确认交卷？'))return;
- grade(r,auto||!!(r.end&&now()>=r.end));summary()
+ if(!grade(r,auto||!!(r.end&&now()>=r.end)))return home(sub,mode);summary()
 }
 function tick(){
- for(let [s,x] of Object.entries(st.runs))if(x!==r&&!x.done&&x.end&&now()>=x.end){grade(x,true);if(s===sub&&screen==='home')home(sub,mode)}
+ for(let s of Object.keys(subjects)){
+  if(r&&s===sub)continue;
+  let x=loadRun(s);
+  if(x&&!x.done&&x.end&&now()>=x.end){grade(x,true);if(s===sub&&screen==='home')home(sub,mode)}
+ }
  if(screen!=='run'||!r||r.done||!r.end)return;
  let sec=Math.ceil((r.end-now())/1000);
  if(sec<=0){finish(true);return}
@@ -143,10 +184,10 @@ function show(){
  '<aside class="panel"><div class="spread"><h2>答题卡</h2><b id="answered"></b></div><div class="rail"><i id="progress"></i></div><small>绿色已答'+(card?'':' · 橙线存疑')+' · 点击跳题</small><div class="grid" id="grid">'+r.ids.map((id,i)=>button('n'+i,i+1)).join('')+'</div><div class="buttons">'+button('blank','首道未答')+(!card?button('doubt','查看存疑'):'')+'</div>'+
  (!sql&&!card?'<div class="buttons">'+button('printBtn','打印空白试卷')+'</div>':'')+
  '<p class="muted line">'+(r.end?'离开页面仍计时，到时自动交卷。':'本轮不计时。')+'进度自动保存在本机。</p><div id="status" role="status" class="muted"></div></aside></div>';
- function move(i){if(i<0||i>=r.ids.length)return;r.idx=i;save();show()}
+ function move(i){if(i<0||i>=r.ids.length)return;r.idx=i;if(!save())return home(sub,mode);show()}
  const jump=fn=>{let ix=r.ids.findIndex(fn);if(ix<0)$('status').textContent='没有符合条件的题目。';else move(ix)};
  function paint(){all('[data-o]',b=>{let sel=(r.answers[id]||'').includes(b.dataset.o);b.classList.toggle('active',sel);b.setAttribute('aria-pressed',sel)})}
- function update(){save();drawMap();paint()}
+ function update(){if(!save())return home(sub,mode);drawMap();paint()}
  function allow(){tick();return screen==='run'}
  all('[data-o]',b=>b.onclick=()=>{
  if(!allow())return;let old=r.answers[id]||'',x=b.dataset.o;
@@ -155,7 +196,7 @@ function show(){
  if($('answer'))$('answer').oninput=()=>{if(!allow())return;let t=$('answer').value;r.answers[id]=t;update()};
  if($('external'))$('external').onchange=()=>{if(!allow())return;r.external[id]=$('external').checked;update()};
  on('turn',()=>{$('flip').innerHTML=solution(q,r)+'<div class="buttons">'+button('miss','再记一次','bad')+button('good','记住了','primary')+'</div>';
- function cardMark(ok){setMark(r,id,ok);save();let j=r.ids.findIndex((t,i)=>i>r.idx&&r.points[t]==null);if(j===-1)j=r.ids.findIndex(t=>r.points[t]==null);if(j===-1)finish();else move(j)}
+ function cardMark(ok){setMark(r,id,ok);if(!save())return home(sub,mode);let j=r.ids.findIndex((t,i)=>i>r.idx&&r.points[t]==null);if(j===-1)j=r.ids.findIndex(t=>r.points[t]==null);if(j===-1)finish();else move(j)}
  on('miss',()=>cardMark(false));on('good',()=>cardMark(true))});
  on('prev',()=>move(r.idx-1));$('prev').disabled=!r.idx;
  on('next',()=>{if(!last)move(r.idx+1);else if(card)finish();else{$('status').textContent='未作答 '+(r.ids.length-answered(r))+' 题，存疑 '+r.ids.filter(id=>r.flags[id]).length+' 题。核对后点击交卷。';$('grid').scrollIntoView({block:'center'})}});
@@ -185,7 +226,7 @@ function summary(filter='all'){
  }).join('')||'<p class="hint">这个分类中没有题目。</p>';
  function paint(id){let ok=r.points[id],m=$('mark'+id);m.className=ok==null?'muted':ok?'tag':'tag bad';m.textContent=ok==null?'待自评':ok?'已掌握':'需复习';
  if($('yes'+id)){$('yes'+id).className=ok===true?'active':'';$('no'+id).className=ok===false?'bad':''}}
- ids.forEach(id=>{paint(id);function mark(ok){setMark(r,id,ok);save();stats();paint(id);if(filter!=='all')rows(filter)}
+ ids.forEach(id=>{paint(id);function mark(ok){setMark(r,id,ok);if(!save())return home(sub,mode);stats();paint(id);if(filter!=='all')rows(filter)}
  on('yes'+id,()=>mark(true));on('no'+id,()=>mark(false))})
  }
  stats();rows(filter);on('writeSet',()=>begin(r.ids.map(id=>db[id]),'write','同组独立默写',0));for(let id of ['all','pending','failed'])on(id,()=>rows(id));on('back',()=>home());on('retry',()=>begin(wrong().map(id=>db[id]),'retry','本轮错题',0))
