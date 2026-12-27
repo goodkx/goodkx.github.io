@@ -194,15 +194,13 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
    <button data-scope="saved">我的收藏 <span id="stars" class="badge">0</span></button>
   </nav>
   <div class="tools">
-   <a class="subject-link" href="network-quiz.html" aria-label="计网刷题">计网<span class="link-tail">刷题</span></a>
-   <a class="subject-link" href="mayuan-quiz.html" aria-label="马原刷题">马原<span class="link-tail">刷题</span></a>
-   <a href="co-review.html" class="co-link" aria-label="计组速记" title="计算机组成原理 · 期末速记与录音"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg><span>计组<span class="link-tail">速记</span></span></a>
+   <a class="subject-link" href="final-review.html">← 四科首页</a>
    <button id="keys"><i class="icon" aria-hidden="true">&#xe765;</i> 快捷键</button>
    <button id="theme" class="round" aria-label="切换夜间模式" title="切换夜间模式"><i class="icon" aria-hidden="true">&#xe708;</i></button>
   </div>
  </div>
 </header>
-<div class="frame exam-links"><a href="exam.html#sql">限时上机 →</a><a href="final-review.html">四科自测 →</a><a href="mysql-lab.html">MySQL 上机模拟 · 5 套 →</a></div>
+<div class="frame exam-links"><a href="final-review.html#quick/sql">专题自测</a><a href="exam.html#sql">限时上机</a><a href="mysql-lab.html">上机练习 · 5 套</a></div>
 <p id="storageAlert" class="frame" hidden>当前浏览器禁止本地存储，学习记录只保留到关闭网页为止。</p>
 <main class="frame">
  <div>
@@ -363,6 +361,9 @@ function rebuild(preferred) {
 }
 function setScope(value) {
     scope = value;
+    if ((location.hash==='#wrong'||location.hash==='#saved')&&location.hash.slice(1)!==scope) {
+        try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+    }
     if (scope === 'wrong') {
         reviewIds = state.wrong.slice();
         reviewed.clear();
@@ -705,7 +706,13 @@ document.addEventListener('keydown',event => {
     event.preventDefault();
 });
 applyTheme();
-rebuild(state.current);
+function enterScope(){
+    const requested=location.hash.slice(1);
+    if (requested==='wrong'||requested==='saved') setScope(requested);
+    else setScope('all');
+}
+window.addEventListener('hashchange',enterScope);
+enterScope();
 
 </script>
 </body>
