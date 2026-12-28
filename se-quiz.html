@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087e72">
+<title>软件工程 · 期末刷题</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f3f6f8;--card:#fff;--ink:#192b38;--soft:#5d6e7c;--faint:#738492;--line:#e3e9ed;--wash:#f4f7f9;--teal:#00796d;--hover:#00695f;--tint:#e3f6f0;--border:#a1d5c8;--red:#c24742;--rose:#feeeec;--gold:#b57a14;--shadow:0 3px 10px #20384c04,0 1px 3px #20384c04}
+html.dark{color-scheme:dark;--bg:#111b23;--card:#1b2832;--ink:#e6eef2;--soft:#b3c2cc;--faint:#9eafba;--line:#33434e;--wash:#24343f;--teal:#61d6bd;--hover:#94e9da;--tint:#183e3a;--border:#3b786a;--red:#ff968e;--rose:#492e33;--gold:#ffcb6a;--shadow:none}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;border:none;background:none;padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+button:disabled{cursor:default;opacity:.42}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #45bdae88;outline-offset:3px}
+button:not(:disabled):hover{color:var(--teal)}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+.frame{width:min(1192px,calc(100% - 64px));margin:auto}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.bar,.row,.between,.brand,nav,.tools,.switch,.mode,.numbers,.legend,.footer,.tabs{display:flex;align-items:center}
+.between,.footer{justify-content:space-between;gap:12px}
+.bar{height:78px;gap:64px}
+.brand{gap:12px;font-size:21px;font-weight:750;white-space:nowrap;letter-spacing:.3px}
+.mark{height:38px;width:38px;background:#008979;border-radius:11px;position:relative;transform:rotate(-4deg);box-shadow:inset 0 -3px #006b6040}
+.mark:before,.mark:after{content:"";position:absolute;top:10px;width:10px;height:18px;background:#fff;border-radius:2px 2px 0 0}
+.mark:before{left:8px;transform:skewY(12deg)}
+.mark:after{right:8px;transform:skewY(-12deg);background:#baf7e4}
+nav{gap:33px;height:100%}
+nav button{height:100%;position:relative;font-weight:500;font-size:15px;color:var(--soft)}
+nav button.on{color:var(--teal);font-weight:700}
+nav button.on:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--teal);border-radius:4px}
+.badge{background:var(--wash);color:var(--soft);font:600 12px/21px "Segoe UI",sans-serif;min-width:21px;border-radius:7px;padding:0 6px}
+.on .badge{background:var(--tint);color:var(--teal)}
+.tools{margin-left:auto;gap:20px;color:var(--soft);font-size:14px}
+.icon{font-family:"Segoe Fluent Icons","Segoe MDL2 Assets",sans-serif;font-weight:400;font-style:normal;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.round{height:36px;width:36px;background:var(--wash);border-radius:50%}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;padding:30px 0 40px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.filters{padding:17px 23px;gap:14px;display:flex;align-items:center;font-size:14px;margin-bottom:18px;flex-wrap:wrap}
+.select{position:relative}
+select{appearance:none;padding:0 32px 0 13px;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:500;max-width:100%}
+.select:after{content:"";position:absolute;right:14px;top:43%;height:6px;width:6px;border-right:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft);transform:translateY(-50%) rotate(45deg);pointer-events:none}
+.mode{background:var(--wash);padding:4px;border-radius:10px;margin-left:auto}
+.mode button{height:31px;font-size:14px;padding:0 13px;gap:6px;border-radius:7px;color:var(--soft)}
+.mode .icon{font-size:15px}
+.mode .on{color:var(--teal);background:var(--card);box-shadow:0 1px 4px #21394d14;font-weight:600}
+.switch{gap:8px;cursor:pointer;color:var(--soft);white-space:nowrap}
+.switch input{appearance:none;width:34px;height:20px;background:#bdc9cf;border-radius:12px;margin:0;cursor:pointer;position:relative}
+.switch input:before{content:"";position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #20384c22;transition:transform .18s}
+.switch input:checked{background:#008979}
+.switch input:checked:before{transform:translateX(14px)}
+.filters .switch{margin-left:6px}
+.study{padding:31px 34px 26px}
+.meta{flex-wrap:wrap;gap:12px;color:var(--soft);font-size:14px}
+.kind{font-weight:650;color:var(--teal);background:var(--tint);border-radius:7px;padding:4px 11px;font-size:13px}
+#favorite{margin-left:auto;color:var(--soft);font-size:14px}
+#favorite.saved{color:var(--gold)}
+#favorite .icon{font-size:20px}
+h1{font-size:23px;line-height:1.65;letter-spacing:.15px;font-weight:650;margin:24px 0 25px;overflow-wrap:anywhere}
+#num{color:var(--teal);margin-right:8px;font-family:"Segoe UI",sans-serif}
+#hint{font-weight:400;font-size:13px;color:var(--soft);display:block;margin-top:6px}
+#answers{display:grid;gap:13px}
+.option{width:100%;border:1px solid var(--line);border-radius:12px;padding:15px 19px;display:flex;gap:16px;min-height:68px;align-items:center;text-align:left;white-space:normal;justify-content:flex-start;font-size:16px;line-height:1.72;overflow-wrap:anywhere}
+.letter{background:var(--wash);width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--soft);font:600 16px "Segoe UI",sans-serif}
+.multi .letter{border-radius:9px}
+.option .icon{margin-left:auto;font-size:20px}
+.option[aria-disabled=true]{cursor:default}
+@media(hover:hover){.option:not([aria-disabled=true]):hover{border-color:var(--border);background:var(--wash);color:var(--ink)}}
+.option.picked,.option.right{border-color:var(--border);background:var(--tint)}
+.option.picked .letter,.option.right .letter{background:#008979;color:white}
+.option.right .icon{color:var(--teal)}
+.option.wrong{border-color:#eea7a0;background:var(--rose)}
+.option.wrong .letter{background:#d05951;color:#fff}
+.option.wrong .icon{color:var(--red)}
+.option[aria-disabled=true]:hover{color:var(--ink)}
+.result{padding:17px 20px;background:var(--tint);color:var(--teal);border-radius:12px;margin-top:20px;font-size:15px;line-height:1.8}
+.result.bad{background:var(--rose);color:var(--red)}
+.result .row{gap:12px;flex-wrap:wrap}
+#yourAnswer{font-size:14px;color:var(--soft)}
+#retry{margin-left:auto;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#explanation{color:var(--ink);font-size:14px;margin-top:8px;overflow-wrap:anywhere}
+.footer{border-top:1px solid var(--line);margin-top:30px;padding-top:24px}
+.btn{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 21px;font-size:15px;font-weight:550}
+.btn .icon{font-size:14px}
+.primary,.primary:not(:disabled):hover{background:#007f71;color:#fff;border-color:transparent}
+.primary:not(:disabled):hover{background:#00665c}
+#reveal,#bottomLine{font-size:14px;color:var(--soft)}
+#reveal:hover{color:var(--teal)}
+#bottomLine{padding:18px 4px;gap:15px}
+#position{font-size:16px;color:var(--ink);font-weight:650}
+#total{color:var(--faint)}
+aside{display:grid;gap:18px}
+.summary,.map{padding:23px 24px}
+h2{font-size:17px;font-weight:650}
+#reset{font-size:13px;color:var(--faint)}
+#reset .icon{font-size:14px}
+.stats{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--tint),var(--card));border:1px solid var(--line);border-radius:13px;padding:17px 18px;margin-top:18px}
+.stats span{color:var(--soft);font-size:13px}
+.big{font-size:31px;font-weight:700;line-height:1.2;margin-bottom:4px;letter-spacing:-.8px;color:var(--teal)}
+.big small{font-size:19px;margin-left:2px}
+.plane{position:absolute;top:14px;right:20px;width:91px;height:72px;transform:rotate(8deg)}
+.plane i{position:absolute;inset:0;clip-path:polygon(3% 49%,100% 0,65% 92%,42% 67%);background:#5cc3ad}
+.plane i:nth-child(2){background:#007d70;clip-path:polygon(41% 63%,100% 0,50% 72%,35% 94%)}
+.plane i:nth-child(3){background:#24a28d;clip-path:polygon(100% 0,65% 92%,44% 68%)}
+.plane:after{content:"";position:absolute;width:66px;height:40px;right:69px;top:30px;border-bottom:2px dashed #70bbaa;border-radius:50%;transform:rotate(7deg)}
+.numbers{margin:19px 0 14px;justify-content:space-between;font-size:13px;color:var(--soft);text-align:center}
+.numbers b{display:block;font:650 23px/1.4 "Segoe UI",sans-serif;color:var(--ink)}
+.numbers div{flex:1}
+.numbers div+div{border-left:1px solid var(--line)}
+#good{color:var(--teal)}
+#bad{color:var(--red)}
+.track{display:flex;height:6px;background:var(--wash);border-radius:4px;overflow:hidden}
+.track i{background:#18a88e}
+.track #wrongBar{background:#e77a6e}
+.mapTitle{gap:8px}
+.mapTitle button{width:26px;height:28px;border-radius:7px;border:1px solid var(--line)}
+.mapTitle .icon{font-size:13px}
+.mapTitle span{font-size:13px;color:var(--soft);min-width:49px;text-align:center}
+#grid{margin:20px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+#grid button{height:37px;border-radius:8px;background:var(--wash);color:var(--soft);font:500 14px "Segoe UI",sans-serif;border:1px solid transparent}
+#grid .good{color:var(--teal);background:var(--tint)}
+#grid .bad{color:var(--red);background:var(--rose)}
+#grid button.current,#grid button:hover{border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 .5px var(--teal);font-weight:650}
+.legend{color:var(--soft);font-size:12px;justify-content:space-between}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend span:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--wash);border:1px solid var(--line)}
+.legend .ok:before{background:#b3e8d8;border-color:#b3e8d8}
+.legend .err:before{background:#f7c1bc;border-color:#f7c1bc}
+.legend .now:before{border-color:var(--teal);background:transparent}
+#jump{font-size:14px;color:var(--teal);width:100%;margin-top:20px;background:var(--tint);border-radius:9px;min-height:40px}
+#empty{text-align:center;padding:70px 20px}
+#empty p{color:var(--soft);margin:15px 0 24px}
+dialog{width:min(430px,92vw);border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:25px;box-shadow:0 20px 80px #15263222}
+dialog::backdrop{background:#15263266}
+dialog h2{font-size:20px}
+#dialogBody{margin:18px 0 22px;line-height:1.9}
+#dialogBody p{margin:8px 0}
+#dialogActions{justify-content:flex-end;gap:10px}
+kbd{display:inline-flex;min-width:30px;justify-content:center;border:1px solid var(--line);background:var(--wash);border-radius:6px;padding:0 6px;font:14px/25px "Segoe UI",sans-serif}
+#storageAlert{font-size:14px;color:var(--red);margin:12px auto 0}
+@media(max-width:1050px){
+.frame{width:calc(100% - 36px)}
+.bar{gap:35px}main{gap:16px;grid-template-columns:minmax(0,1fr) 300px}.filters{gap:10px;padding:15px}.mode button{padding:0 9px}.study{padding:24px}.summary,.map{padding:19px}nav{gap:22px}.tools{gap:12px}.mode .icon{display:none}
+}
+@media(max-width:900px){
+main{grid-template-columns:1fr;max-width:740px;padding-top:18px}aside{grid-template-columns:1fr 1fr}#keys{display:none}.bar{gap:23px}.brand{font-size:19px}nav{gap:16px}nav button{font-size:14px}
+}
+@media(max-width:675px){
+.frame{width:calc(100% - 26px)}.bar{height:auto;flex-wrap:wrap;gap:0;padding-top:12px}.brand{font-size:18px;gap:9px}.mark{zoom:.84}nav{order:3;width:100%;height:50px;justify-content:space-around;gap:8px}.tools{gap:8px}
+main{padding:13px 0 24px;gap:0}.filters{padding:13px;gap:12px;display:grid;grid-template-columns:1fr auto;margin-bottom:12px}.select select{width:100%;font-size:13px}.filters .switch{margin:0;justify-content:flex-end;font-size:13px}.mode{margin:0;justify-self:start}.mode button{padding:0 13px;font-size:13px}
+.study{padding:19px 16px}.panel{border-radius:14px}.meta{font-size:13px;gap:8px}h1{font-size:19px;margin:18px 0}.option{font-size:15px;padding:12px;gap:11px;min-height:58px}.letter{height:30px;width:30px;font-size:15px}#answers{gap:10px}
+.btn{font-size:14px;padding:0 13px;min-height:42px}.footer{gap:6px;margin-top:20px;padding-top:17px}#reveal{font-size:13px}#reveal .icon,.btn .icon{display:none}#bottomLine{padding:13px 2px;font-size:13px}
+aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margin-top:12px}.numbers{margin:12px 0}.result{padding:12px}.result .row{gap:6px}.icon{font-family:"Segoe Fluent Icons","Segoe MDL2 Assets",sans-serif}
+}
+
+.co-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap;color:var(--teal);background:var(--tint);padding:6px 12px;border-radius:10px;font-size:14px;font-weight:650}
+.co-link:hover,.co-link:focus-visible{box-shadow:0 0 0 2px var(--border)}
+@media(max-width:850px){.co-link{padding:6px 9px;font-size:13px}.co-link svg{display:none}}
+@media(max-width:675px){.co-link svg{display:block}}
+@media(max-width:355px){.co-link svg{display:none}.co-link{padding:6px}}
+
+.subject-link{color:var(--teal);text-decoration:none;font-weight:650;white-space:nowrap;padding:6px 10px;border:1px solid var(--border);border-radius:10px;line-height:1.5}
+.subject-link:hover,.subject-link:focus-visible{background:var(--tint)}
+@media(max-width:1080px){.bar{gap:20px}.tools{gap:9px}nav{gap:16px}}
+@media(min-width:676px) and (max-width:820px){.tools{gap:6px}.subject-link,.co-link{padding:6px;font-size:13px}.bar{gap:12px}nav{gap:10px}.brand{gap:6px;font-size:17px}}
+@media(max-width:675px){.bar{gap:0}.tools{gap:6px}.subject-link{font-size:13px;padding:5px 8px}}
+@media(max-width:390px){.tools .co-link svg{display:none}.brand{font-size:16px;gap:6px}.tools{gap:5px}.co-link,.subject-link{padding:5px 6px;font-size:12px}.round{height:31px;width:31px}}
+@media(max-width:350px){.mark{display:none}.brand{font-size:15px}.co-link,.subject-link{padding:5px 4px}}
+
+.select{min-width:0}.filters .select:first-child{flex:1;min-width:150px;max-width:244px}.select select{width:100%;text-overflow:ellipsis}
+#question.long h1{font-size:18px;font-weight:550;line-height:1.85;white-space:pre-line}
+#question.long #title{font-weight:500}
+#question.long #explanation{font-size:16px;line-height:1.95;white-space:pre-wrap}
+#question.long .result{scroll-margin-top:16px}
+#written label{display:flex;gap:10px;flex-wrap:wrap;font-weight:600;align-items:center}
+#written small,#assess p{color:var(--soft);font-weight:400;font-size:13px}
+#draft{display:block;width:100%;resize:vertical;margin:10px 0 14px;border:1px solid var(--line);background:var(--wash);color:var(--ink);padding:12px;border-radius:10px;font:inherit;line-height:1.8;min-height:120px}
+#draft:focus{outline:2px solid var(--border)}
+#assess{border-top:1px solid var(--border);padding-top:14px;margin-top:16px}
+#assess .row{margin-top:10px}#review{color:var(--red);background:var(--card)}
+#question.long #answers{display:none}#question.long #reveal{display:none}
+#question.long .result .row{justify-content:space-between}
+#chapterLabel{min-width:0;flex:1;line-height:1.6}
+@media(max-width:675px){.filters .select:first-child{min-width:0;max-width:none}.filters{grid-template-columns:minmax(0,1fr) auto;column-gap:8px}.select select{padding-left:8px;padding-right:25px}.select:after{right:10px}.mode button{padding:0 9px}#question.long h1,#question.long #explanation{font-size:16px}.study{padding:18px 14px}#draft{font-size:16px}.filters .switch{white-space:nowrap}.meta{align-items:flex-start}#favorite{min-width:28px}}
+@media(max-width:360px){.filters{padding:9px}.select select{font-size:12px}.mode button{padding:0 6px}.btn{padding:0 10px}.filters .switch{font-size:12px}}
+
+@media(max-width:1100px){.bar{gap:18px}.tools{gap:8px}nav{gap:16px}}
+@media(min-width:676px) and (max-width:970px){#keys{display:none}.bar{gap:12px}.brand{font-size:17px;gap:7px}nav{gap:10px}.tools{gap:6px}.subject-link,.co-link{padding:6px;font-size:13px}.co-link svg{display:none}}
+@media(max-width:675px){.bar{gap:0}.tools{gap:6px}}
+@media(max-width:460px),(min-width:676px) and (max-width:780px){.tools .link-tail,.tools .co-link svg{display:none}.subject-link,.co-link{font-size:13px;padding:6px}.brand{font-size:16px;gap:6px}.tools{gap:5px}}
+@media(max-width:365px){.tools{gap:4px}.brand{font-size:15px}.subject-link,.co-link{padding:6px 4px;font-size:12px}.mark{display:none}}
+.exam-links{display:flex;gap:18px;flex-wrap:wrap;padding:12px 0 0;font-size:14px}.exam-links a{color:var(--teal);font-weight:600;text-decoration:none}.exam-links a:hover{text-decoration:underline}@media(max-width:400px){.exam-links{gap:12px;font-size:13px}}.exam-links{gap:8px 18px}.blueprint{margin-top:10px;font-size:14px;color:var(--soft);line-height:1.85}
+.blueprint summary{cursor:pointer;color:var(--teal);font-weight:600}.blueprint p{margin:6px 0}
+.points{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.points span{background:var(--tint);color:var(--teal);padding:3px 10px;border-radius:7px}
+#origin{color:var(--soft);font-size:13px;margin:9px 0 13px;line-height:1.6}
+@media(max-width:540px){.exam-links{gap:6px 12px;font-size:13px}.exam-links a{line-height:26px}.blueprint{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="frame bar">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>软件工程</div>
+  <nav aria-label="学习范围">
+   <button data-scope="all" class="on">刷题练习</button>
+   <button data-scope="wrong">错题本 <span id="errors" class="badge">0</span></button>
+   <button data-scope="saved">我的收藏 <span id="stars" class="badge">0</span></button>
+  </nav>
+  <div class="tools">
+   <a class="subject-link" href="final-review.html">← 刷题首页</a>
+   <button id="keys"><i class="icon" aria-hidden="true">&#xe765;</i> 快捷键</button>
+   <button id="theme" class="round" aria-label="切换夜间模式" title="切换夜间模式"><i class="icon" aria-hidden="true">&#xe708;</i></button>
+  </div>
+ </div>
+</header>
+<div class="frame exam-links" aria-label="软件工程专题"><a href="#class">随堂原题 · 8</a><a href="#big">建模与测试 · 8</a><a href="exam.html#se">100 分模拟</a><a href="final-review.html#quick/se">专题自测</a></div>
+<div class="frame"><details class="blueprint"><summary>试卷结构与复习顺序 · 32 题 / 100 分</summary>
+<div class="points"><span>选择 15 × 2</span><span>判断 10 × 1</span><span>简答 4 × 5</span><span>结构化建模 1 × 10</span><span>面向对象建模 1 × 20</span><span>测试 1 × 10</span></div>
+<p>先做 8 道随堂原题，再练数据流图、盒图和 UML，最后用等价类与基本路径法查漏。画图前先找参与者或输入输出，再补箭头和分支。</p>
+<p>题型分值见复习课件第 2 页。两组随堂客观题已去重，截图未给出判分，答案按课件整理。其余为课件改编、例题整理或依据随堂解答还原。主观题分步给分供自评参考。</p></details></div>
+<p id="storageAlert" class="frame" hidden>当前浏览器禁止本地存储，学习记录只保留到关闭网页为止。</p>
+<main class="frame">
+ <div>
+  <div class="panel filters">
+   <label class="select"><select id="chapter" aria-label="选择章节"><option value="all">全部章节</option></select></label>
+   <label class="select"><select id="kind" aria-label="选择题型"><option value="all">全部题型</option><option value="single">单选题</option><option value="judge">判断题</option><option value="brief">简答题</option><option value="structured">结构化建模题</option><option value="oo">面向对象建模题</option><option value="test">测试题</option></select></label>
+   <div class="mode"><button id="order"><i class="icon" aria-hidden="true">&#xe8fd;</i>顺序</button><button id="random"><i class="icon" aria-hidden="true">&#xe8b1;</i>随机</button></div>
+   <label class="switch"><input type="checkbox" id="learn">背题模式</label>
+  </div>
+  <section class="panel study" id="question">
+   <div class="row meta"><span id="type" class="kind"></span><span id="chapterLabel"></span>
+    <button id="favorite" aria-pressed="false"></button>
+   </div>
+   <h1 id="heading"><span id="num"></span><span id="title"></span><span id="hint" hidden>选出所有符合题意的选项后提交</span></h1>
+   <div id="origin"></div><div id="written" hidden>
+    <label for="draft">我的作答 <small>仅保存在这台设备，支持先口述再对照</small></label>
+    <textarea id="draft" rows="4" placeholder="先写要点或在纸上画图，完成后对照参考答案…" maxlength="12000"></textarea>
+    <button class="btn primary" id="compare">查看参考答案</button>
+   </div>
+   <div id="answers"  role="group" aria-labelledby="heading"></div>
+   <div id="result" class="result" role="status" hidden>
+    <div class="row"><strong id="feedback"></strong><span id="yourAnswer"></span><button id="retry">重做本题</button></div>
+    <p id="explanation"></p><div id="diagram"></div>
+    <div id="assess" hidden>
+     <p>按参考答案自评，需复习的题会加入错题本。</p>
+     <div class="row"><button class="btn" id="review">需复习</button><button class="btn primary" id="mastered">已掌握</button></div>
+    </div>
+   </div>
+   <div class="footer">
+    <button class="btn" id="prev"><i class="icon" aria-hidden="true">&#xe76b;</i>上一题</button>
+    <button id="reveal"><i class="icon" aria-hidden="true">&#xe7b3;</i>查看答案</button>
+    <button class="btn primary" id="next"></button>
+   </div>
+  </section>
+  <section class="panel" id="empty" hidden><h2 id="emptyTitle"></h2><p id="emptyHint"></p><button id="backAll" class="btn primary">返回全部练习</button></section>
+  <div class="between" id="bottomLine">
+   <div><span id="position"></span><span id="total"></span></div>
+   <label class="switch"><input type="checkbox" id="auto">答对后自动下一题</label>
+  </div>
+ </div>
+ <aside>
+  <section class="panel summary">
+   <div class="between"><h2>学习进度</h2><button id="reset"><i class="icon" aria-hidden="true">&#xe72c;</i>重置</button></div>
+   <div class="stats"><div class="big"><b id="rate">0</b><small>%</small></div><span>正确率（含自评）</span>
+    <div class="plane" aria-hidden="true"><i></i><i></i><i></i></div>
+   </div>
+   <div class="numbers"><div><b id="good">0</b>答对</div><div><b id="bad">0</b>答错</div><div><b id="left">0</b>未答</div></div>
+   <div class="track"><i id="correctBar"></i><i id="wrongBar"></i></div>
+  </section>
+  <section class="panel map">
+   <div class="between"><h2>答题卡</h2>
+    <div class="row mapTitle"><button id="mapPrev" aria-label="上一页题号"><i class="icon" aria-hidden="true">&#xe76b;</i></button><span id="range"></span><button id="mapNext" aria-label="下一页题号"><i class="icon" aria-hidden="true">&#xe76c;</i></button></div>
+   </div>
+   <div id="grid"></div>
+   <div class="legend"><span class="now">当前</span><span class="ok">答对</span><span class="err">答错</span><span>未答</span></div>
+   <button id="jump">跳到下一道未答题</button>
+  </section>
+ </aside>
+</main>
+<dialog id="dialog"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><div class="row" id="dialogActions"></div></dialog>
+<script src="se-bank.js?v=1005.9"></script>
+<script>
+const bank=(window.seBank||[]).map(q=>({...q,title:q.t,options:q.o,note:q.n,reference:q.key?'':q.n,
+ kind:({单选:'single',判断:'judge',简答:'brief',结构化建模:'structured',面向对象建模:'oo',测试:'test'})[q.k]}));
+if(!bank.length)document.querySelector('main').innerHTML='<p>题库没有加载成功，请刷新页面再试。</p>';
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const icons = {star:'\ue734',solid:'\ue735',arrow:'\ue76c',sun:'\ue706',moon:'\ue708',check:'\ue73e',cross:'\ue711'};
+const fallbackIcons = {'\ue765':'⌨','\ue708':'☾','\ue706':'☀','\ue8fd':'☰','\ue8b1':'⇄','\ue734':'☆','\ue735':'★','\ue76b':'‹','\ue76c':'›','\ue7b3':'◉','\ue72c':'↻','\ue73e':'✓','\ue711':'×'};
+const windowsIcons = /Windows/.test(navigator.userAgent);
+function icon(symbol) {
+    const glyph = windowsIcons ? symbol : fallbackIcons[symbol];
+    return '<i class="icon" aria-hidden="true">' + glyph + '</i>';
+}
+if (!windowsIcons) {
+    document.querySelectorAll('.icon').forEach(item => {
+        item.textContent = fallbackIcons[item.textContent] || '';
+        item.style.fontFamily = 'sans-serif';
+    });
+}
+const chapterNames = ["","软件与软件工程","软件过程","可行性研究","结构化分析","结构化设计","面向对象方法与 UML","面向对象分析","面向对象设计","软件实现","软件测试与维护","软件工程管理"];
+const kindNames = {"single":"单选题","judge":"判断题","brief":"简答题","structured":"结构化建模题","oo":"面向对象建模题","test":"测试题"};
+const storageKey = 'se-final-v1';
+const letters = 'ABCDE';
+const pageSize = 30;
+const ids = bank.map((question,index) => index);
+let state = {
+    drafts:{}, records:{}, saved:[], wrong:[], chapter:'all', kind:'all', shuffle:false,
+    order:ids.slice(), current:0, learn:false, auto:false, dark:false
+};
+try {
+    const restored = JSON.parse(localStorage.getItem(storageKey));
+    if (restored) Object.assign(state,restored);
+} catch {
+    $('storageAlert').hidden = false;
+}
+function save() {
+    try {
+        localStorage.setItem(storageKey,JSON.stringify(state));
+    } catch {
+        $('storageAlert').hidden = false;
+    }
+}
+let scope = 'all';
+let list = [];
+let index = 0;
+let page = 0;
+let picked = [];
+let revealed = false;
+let retrying = false;
+let timer;
+let reviewIds = [];
+let reviewDrafts = {};
+let reviewed = new Set();
+let multiDrafts = {};
+let currentId = () => list[index];
+const current = () => bank[currentId()];
+const chapterText = chapter => Number(chapter)===0 ? chapterNames[0] : '第' + chapter + '章 · ' + chapterNames[chapter];
+$('chapter').add(new Option('随堂原题 · 8题','class'));
+$('chapter').add(new Option('建模与测试 · 8题','big'));
+const matches=(q,c)=>c==='all'||(c==='class'?q.src.startsWith('随堂原题'):c==='big'?!!q.fig:q.chapter===Number(c));
+for (const number of [1,2,3,4,5,6,7,8,9,10,11]) {
+    $('chapter').add(new Option(chapterText(number)+' · '+bank.filter(q=>q.chapter===number).length+'题',number));
+}
+$('chapter').options[0].textContent='全部章节 · '+bank.length+'题';
+function updateKinds() {
+    const chapter=$('chapter').value;
+    const group=bank.filter(q=>matches(q,chapter));
+    for (const option of $('kind').options) {
+        const n=option.value==='all'?group.length:group.filter(q=>q.kind===option.value).length;
+        option.textContent=(kindNames[option.value]||'全部题型')+' · '+n;
+        option.disabled=n===0;
+    }
+    if ($('kind').selectedOptions[0]?.disabled) $('kind').value='all';
+}
+$('chapter').value = state.chapter;
+$('kind').value = state.kind;
+$('learn').checked = state.learn;
+$('auto').checked = state.auto;
+function applyTheme() {
+    document.documentElement.classList.toggle('dark',state.dark);
+    $('theme').innerHTML = icon(state.dark ? icons.sun : icons.moon);
+    $('theme').title = state.dark ? '切换日间模式' : '切换夜间模式';
+    $('theme').setAttribute('aria-label',$('theme').title);
+}
+function stopAuto() {
+    clearTimeout(timer);
+}
+function updateHeader() {
+    $('errors').textContent = state.wrong.length;
+    $('stars').textContent = state.saved.length;
+    document.querySelectorAll('[data-scope]').forEach(button => {
+        const active = button.dataset.scope === scope;
+        button.classList.toggle('on',active);
+        button.setAttribute('aria-pressed',String(active));
+    });
+    for (const id of ['order','random']) {
+        const active = state.shuffle === (id === 'random');
+        $(id).classList.toggle('on',active);
+        $(id).setAttribute('aria-pressed',String(active));
+    }
+}
+function shuffleOrder() {
+    state.order = ids.slice();
+    for (let i = ids.length - 1; i > 0; i--) {
+        const other = Math.floor(Math.random() * (i + 1));
+        [state.order[i],state.order[other]] = [state.order[other],state.order[i]];
+    }
+}
+function rebuild(preferred) {
+    updateKinds();
+    const chapter = $('chapter').value;
+    const kind = $('kind').value;
+    if (scope === 'all') {
+        state.chapter = chapter;
+        state.kind = kind;
+    }
+    const source = scope === 'wrong' ? reviewIds : scope === 'saved' ? state.saved : ids;
+    list = (state.shuffle ? state.order : ids).filter(id => {
+        const question = bank[id];
+        return source.includes(id) && matches(question,chapter)
+            && (kind === 'all' || question.kind === kind);
+    });
+    const target = list.indexOf(preferred);
+    const firstBlank = list.findIndex(id => !recordFor(id));
+    goTo(target >= 0 ? target : Math.max(0,firstBlank),false);
+}
+function setScope(value) {
+    scope = value;
+    if(value!=='all'&&['#big','#class'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
+    if ((location.hash==='#wrong'||location.hash==='#saved')&&location.hash.slice(1)!==scope) {
+        try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+    }
+    if (scope === 'wrong') {
+        reviewIds = state.wrong.slice();
+        reviewed.clear();
+        reviewDrafts = {};
+    }
+    $('chapter').value = scope === 'all' ? state.chapter : 'all';
+    $('kind').value = scope === 'all' ? state.kind : 'all';
+    rebuild(scope === 'all' ? state.current : undefined);
+    window.scrollTo(0,0);
+}
+function recordFor(id) {
+    if (scope === 'wrong' && !reviewed.has(id)) return null;
+    return state.records[id];
+}
+function goTo(target,scroll = true) {
+    stopAuto();
+    index = Math.max(0,Math.min(target,list.length-1));
+    page = Math.floor(index / pageSize);
+    picked = (multiDrafts[currentId()] || []).slice();
+    revealed = false;
+    retrying = false;
+    if (scope === 'all' && list.length) state.current = currentId();
+    save();
+    render();
+    if (scroll && (window.scrollY > 145 || window.innerWidth <= 675)) {
+        const top = $('question').getBoundingClientRect().top + window.scrollY - 12;
+        window.scrollTo(0,Math.max(0,top));
+    }
+}
+function render() {
+    updateHeader();
+    $('question').hidden = !list.length;
+    $('empty').hidden = !!list.length;
+    $('bottomLine').hidden = !list.length;
+    if (!list.length) {
+        const filtered = $('kind').value !== 'all' || $('chapter').value !== 'all';
+        $('emptyTitle').textContent = filtered ? '这个范围内没有题目' : scope === 'saved' ? '还没有收藏题目' : '目前没有错题';
+        $('emptyHint').textContent = filtered ? '选择其他章节或题型，继续练习。' : scope === 'saved' ? '点击题目右上角的星标，就能在这里复习。' : '答错或标记需复习的题会加入这里，重做答对后移出。';
+        $('backAll').textContent = filtered ? '清除筛选' : '返回全部练习';
+    } else {
+        const question = current();
+        $('type').textContent = kindNames[question.kind];
+        $('chapterLabel').textContent = chapterText(question.chapter);
+        $('num').textContent = (index + 1) + '.';
+        $('title').textContent = question.title;
+        $('origin').textContent=question.src+' · '+question.pts+' 分';
+        $('position').textContent = String(index+1);
+        $('total').textContent = ' / ' + list.length + ' 题';
+        renderFavorite();
+        renderAnswers();
+    }
+    renderStats();
+    renderGrid();
+}
+function renderFavorite() {
+    const isSaved = state.saved.includes(currentId());
+    $('favorite').classList.toggle('saved',isSaved);
+    $('favorite').setAttribute('aria-pressed',String(isSaved));
+    $('favorite').innerHTML = icon(isSaved ? icons.solid : icons.star) + (isSaved ? '已收藏' : '收藏');
+}
+function renderAnswers() {
+    const question = current();
+    const record = retrying ? null : recordFor(currentId());
+    const show = Boolean(record || revealed || state.learn);
+    const multi = question.kind === 'multi';
+    const marks = record && !state.learn ? record.answer : picked.join('');
+    $('hint').hidden = !multi || show;
+    $('answers').classList.toggle('multi',multi);
+    $('answers').replaceChildren();
+    const long=Boolean(question.reference);
+    $('question').classList.toggle('long',long);
+    $('written').hidden=!long || state.learn;
+    $('assess').hidden=!long || !show || state.learn || Boolean(record);
+    $('compare').hidden=show;
+    $('draft').value=long ? ((scope==='wrong' && !reviewed.has(currentId()) ? reviewDrafts : state.drafts)[currentId()] || '') : '';
+    $('draft').readOnly=Boolean(record);
+    $('auto').closest('label').hidden=long;
+    $('title').style.fontSize=!long && question.title.length>130?'0.88em':'';
+    $('reveal').hidden=long || show;
+    question.options.forEach((text,i) => {
+        const letter = letters[i];
+        const button = document.createElement('button');
+        button.className = 'option';
+        button.setAttribute('aria-pressed',String(marks.includes(letter)));
+        button.setAttribute('aria-disabled',String(show));
+        const label = document.createElement('span');
+        label.className = 'letter';
+        label.textContent = letter;
+        const body = document.createElement('span');
+        body.textContent = text;
+        button.append(label,body);
+        if (show && question.key.includes(letter)) {
+            button.classList.add('right');
+            button.insertAdjacentHTML('beforeend',icon(icons.check));
+        } else if (marks.includes(letter)) {
+            button.classList.add(show ? 'wrong' : 'picked');
+            button.insertAdjacentHTML('beforeend',icon(show ? icons.cross : icons.check));
+        }
+        button.onclick = () => choose(i);
+        $('answers').append(button);
+    });
+    $('result').hidden = !show;
+    $('diagram').innerHTML=show && question.fig ? window.seFigures[question.fig] : '';
+    if (long && show) {
+        const graded=record && !state.learn;
+        $('result').classList.toggle('bad',Boolean(graded && !record.correct));
+        $('feedback').textContent=graded ? (record.correct?'已掌握':'需复习')+' · 参考答案' : '参考答案';
+        $('yourAnswer').textContent='';
+        $('explanation').hidden=false;
+        $('explanation').textContent=question.reference;
+        $('retry').hidden=state.learn;
+        $('retry').textContent=graded?'重新作答':'收起答案';
+    } else if (show) {
+        $('retry').textContent='重做本题';
+        const graded = record && !state.learn;
+        const prefix = graded ? (record.correct ? '回答正确' : '回答错误') + '　' : '';
+        $('result').classList.toggle('bad',Boolean(graded && !record.correct));
+        $('feedback').textContent = prefix + '正确答案  ' + formatAnswer(question,question.key);
+        $('yourAnswer').textContent = graded && !record.correct ? '你的答案  ' + formatAnswer(question,record.answer) : '';
+        $('explanation').hidden = !question.note;
+        $('explanation').textContent = question.note ? '解析　' + question.note : '';
+        $('retry').hidden = state.learn;
+    }
+    $('prev').disabled = index === 0;
+
+    const submit = multi && !show && picked.length;
+    $('next').innerHTML = submit ? '提交答案' : index === list.length-1 ? '查看小结' : '下一题' + icon(icons.arrow);
+    $('auto').disabled = state.learn;
+}
+function formatAnswer(question,answer) {
+    if (question.kind === 'judge') return answer === 'A' ? '正确' : '错误';
+    return answer.split('').join('、');
+}
+function choose(i) {
+    if (!list.length || current().reference || !$('result').hidden || i < 0 || i >= current().options.length) return;
+    const letter = letters[i];
+    if (current().kind !== 'multi') {
+        grade(letter);
+        return;
+    }
+    picked = picked.includes(letter) ? picked.filter(value => value !== letter) : [...picked,letter].sort();
+    multiDrafts[currentId()] = picked.slice();
+    renderAnswers();
+}
+function grade(answer) {
+    const id = currentId();
+    const correct = current().reference ? answer==='mastered' : answer === current().key;
+    state.records[id] = {answer,correct};
+    if (scope === 'wrong') reviewed.add(id);
+    if (correct) state.wrong = state.wrong.filter(value => value !== id);
+    else if (!state.wrong.includes(id)) state.wrong.push(id);
+    delete multiDrafts[id];
+    picked = [];
+    retrying = false;
+    save();
+    render();
+    if (current().reference) {
+        $('assess').parentElement.querySelector('.row').scrollIntoView({block:'nearest'});
+        return;
+    }
+    if (!state.auto || !correct) {
+        $('result').scrollIntoView({block:'nearest'});
+    }
+    if (state.auto && correct && index < list.length-1) {
+        timer = setTimeout(() => goTo(index+1),900);
+    }
+}
+$('draft').oninput=()=>{ state.drafts[currentId()]=$('draft').value; if(scope==='wrong') reviewDrafts[currentId()]=$('draft').value; save(); $('reset').disabled=false; };
+$('compare').onclick=reveal;
+$('mastered').onclick=()=>grade('mastered');
+$('review').onclick=()=>grade('review');
+function retry() {
+    stopAuto();
+    revealed = false;
+    retrying = true;
+    picked = [];
+    delete multiDrafts[currentId()];
+    renderAnswers();
+    if(current().reference) $('draft').focus();
+}
+function getStats() {
+    let good = 0, bad = 0;
+    for (const id of list) {
+        const record = recordFor(id);
+        if (record) record.correct ? good++ : bad++;
+    }
+    const left = list.length - good - bad;
+    const rate = good + bad ? Math.round(100 * good / (good + bad)) : 0;
+    return {good,bad,left,rate};
+}
+function renderStats() {
+    const stats = getStats();
+    for (const field of ['good','bad','left','rate']) $(field).textContent = stats[field];
+    const size = list.length || 1;
+    $('correctBar').style.width = stats.good / size * 100 + '%';
+    $('wrongBar').style.width = stats.bad / size * 100 + '%';
+    $('jump').disabled = !list.length;
+    $('jump').textContent = stats.left ? '跳到下一道未答题' : '查看本组小结';
+    $('reset').disabled = !list.some(id => state.records[id] || state.drafts[id]);
+}
+function renderGrid() {
+    const pages = Math.ceil(list.length/pageSize);
+    $('mapPrev').disabled = page <= 0;
+    $('mapNext').disabled = page >= pages-1;
+    $('range').textContent = (pages ? page+1 : 0) + ' / ' + pages;
+    $('grid').replaceChildren();
+    for (let i = page*pageSize; i < Math.min((page+1)*pageSize,list.length); i++) {
+        const item = document.createElement('button');
+        const record = recordFor(list[i]);
+        if (record) item.classList.add(record.correct ? 'good' : 'bad');
+        if (i === index) {
+            item.classList.add('current');
+            item.setAttribute('aria-current','true');
+        }
+        item.textContent = i+1;
+        item.title = bank[list[i]].title;
+        item.setAttribute('aria-label','第'+(i+1)+'题，'+(record ? record.correct ? '答对' : '答错' : '未答'));
+        item.onclick = () => goTo(i);
+        $('grid').append(item);
+    }
+}
+function dialog(title,html,actions) {
+    stopAuto();
+    $('dialogTitle').textContent = title;
+    $('dialogBody').innerHTML = html;
+    $('dialogActions').replaceChildren();
+    actions.forEach(([label,action],i) => {
+        const button = document.createElement('button');
+        button.className = 'btn' + (i === actions.length - 1 ? ' primary' : '');
+        button.textContent = label;
+        button.onclick = () => {
+            $('dialog').close();
+            if (action) action();
+        };
+        $('dialogActions').append(button);
+    });
+    $('dialog').showModal();
+}
+function summary() {
+    const {good,bad,left,rate} = getStats();
+    const actions = [['关闭']];
+    if (bad || state.wrong.some(id => list.includes(id))) actions.push(['重练错题',() => setScope('wrong')]);
+    if (left) actions.push(['继续未答',jump]);
+    else actions.push(['回到首题',() => goTo(0)]);
+    dialog('本组练习小结','<p>共 ' + list.length + ' 题，已答 ' + (good+bad) + ' 题，未答 ' + left +
+        ' 题。</p><p>答对 ' + good + ' 题，答错或需复习 ' + bad + ' 题，正确率 ' + rate + '%。</p>',actions);
+}
+function jump() {
+    for (let offset=1; offset<=list.length; offset++) {
+        const target = (index+offset)%list.length;
+        if (!recordFor(list[target])) return goTo(target);
+    }
+    summary();
+}
+function next() {
+    if (!list.length) return;
+    if ($('result').hidden && current().kind === 'multi' && picked.length) {
+        grade(picked.join(''));
+    } else if (index < list.length - 1) {
+        goTo(index + 1);
+    } else {
+        summary();
+    }
+}
+function previous() {
+    if (index > 0) goTo(index-1);
+}
+function reveal() {
+    if (list.length && $('result').hidden) {
+        revealed = true;
+        picked = [];
+        delete multiDrafts[currentId()];
+        renderAnswers();
+        $('result').scrollIntoView({block:current().reference?'start':'nearest'});
+    }
+}
+function toggleFavorite() {
+    if (!list.length) return;
+    const id = currentId();
+    if (state.saved.includes(id)) state.saved = state.saved.filter(other => other !== id);
+    else state.saved.push(id);
+    save();
+    if (scope === 'saved') rebuild(list[index+1] ?? list[index-1]);
+    else {
+        updateHeader();
+        renderFavorite();
+    }
+}
+function showKeys() {
+    dialog('键盘快捷键',[
+        ['A – D / 1 – 4','选择答案'],['Enter','下一题'],
+        ['← / →','上一题或下一题'],['空格','查看答案'],['F','收藏或取消收藏'],['R','重做本题']
+    ].map(([key,action]) => '<p class="between"><span>' + action + '</span><kbd>' + key + '</kbd></p>').join(''),[['知道了']]);
+}
+$('keys').onclick = showKeys;
+$('theme').onclick = () => {
+    state.dark = !state.dark;
+    applyTheme();
+    save();
+};
+$('prev').onclick = previous;
+$('next').onclick = next;
+$('jump').onclick = jump;
+$('retry').onclick = retry;
+$('reveal').onclick = reveal;
+$('favorite').onclick = toggleFavorite;
+$('mapPrev').onclick = () => {stopAuto();page--;renderGrid();};
+$('mapNext').onclick = () => {stopAuto();page++;renderGrid();};
+$('chapter').onchange = $('kind').onchange = event => {
+    event.target.blur();
+    if(['#class','#big'].includes(location.hash)&&$('chapter').value!==location.hash.slice(1))history.replaceState(null,'',location.pathname+location.search);
+    rebuild();
+};
+$('order').onclick = () => {state.shuffle = false;rebuild();};
+$('random').onclick = () => {state.shuffle = true;shuffleOrder();rebuild();};
+$('random').title = '每次点击重新打乱题目';
+$('learn').onchange = () => {
+    state.learn = $('learn').checked;
+    $('learn').blur();
+    goTo(index,false);
+};
+$('auto').onchange = () => {
+    stopAuto();
+    state.auto = $('auto').checked;
+    $('auto').blur();
+    save();
+};
+$('backAll').onclick = () => {
+    if ($('chapter').value !== 'all' || $('kind').value !== 'all') {
+        $('chapter').value = $('kind').value = 'all';
+        rebuild();
+    } else setScope('all');
+};
+$('reset').onclick = () => {
+    dialog('重置本组进度？','清除当前范围内 ' + list.length + ' 道题的作答记录及草稿，保留错题和收藏。',[
+        ['取消'],['确认重置',() => {
+            for (const id of list) {
+                delete state.records[id];
+                delete state.drafts[id];
+                delete reviewDrafts[id];
+                delete multiDrafts[id];
+                reviewed.delete(id);
+            }
+            goTo(0);
+        }]
+    ]);
+};
+document.querySelectorAll('[data-scope]').forEach(button => {
+    button.onclick = () => setScope(button.dataset.scope);
+});
+document.addEventListener('keydown',event => {
+    if (event.repeat || event.altKey || event.metaKey || event.ctrlKey || $('dialog').open || !list.length) return;
+    const tag = event.target.tagName;
+    if (tag === 'A' || tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const key = event.key.toUpperCase();
+    if (tag === 'BUTTON' && /^[1-5A-E]$/.test(key)) event.target.blur();
+    if (tag === 'BUTTON' && (key === 'ENTER' || key === ' ') && event.target.matches(':focus-visible')) return;
+    if (/^[1-5]$/.test(key)) choose(Number(key)-1);
+    else if (/^[A-E]$/.test(key)) choose(letters.indexOf(key));
+    else if (key === 'ARROWLEFT') previous();
+    else if (key === 'ARROWRIGHT') index < list.length-1 ? goTo(index+1) : summary();
+    else if (key === 'ENTER') next();
+    else if (key === ' ') reveal();
+    else if (key === 'F') toggleFavorite();
+    else if (key === 'R' && !state.learn && !$('result').hidden) retry();
+    else return;
+    event.preventDefault();
+});
+applyTheme();
+function enterScope(){
+    const requested=location.hash.slice(1);
+    if (requested==='wrong'||requested==='saved') setScope(requested);
+    else if(requested==='class'||requested==='big'){
+        state.chapter=requested;state.kind='all';setScope('all');
+    }else{
+        if(!requested&&['class','big'].includes(state.chapter)){state.chapter='all';state.kind='all'}
+        setScope('all')
+    }
+}
+for(const link of document.querySelectorAll('.exam-links a[href^="#"]')){
+    link.onclick=()=>{if(link.hash===location.hash)enterScope()};
+}
+window.addEventListener('hashchange',enterScope);
+enterScope();
+
+</script>
+</body>
+</html>
