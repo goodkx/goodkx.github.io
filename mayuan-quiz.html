@@ -192,7 +192,69 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
 @media(max-width:675px){.bar{gap:0}.tools{gap:6px}}
 @media(max-width:460px),(min-width:676px) and (max-width:780px){.tools .link-tail,.tools .co-link svg{display:none}.subject-link,.co-link{font-size:13px;padding:6px}.brand{font-size:16px;gap:6px}.tools{gap:5px}}
 @media(max-width:365px){.tools{gap:4px}.brand{font-size:15px}.subject-link,.co-link{padding:6px 4px;font-size:12px}.mark{display:none}}
-.exam-links{display:flex;gap:18px;flex-wrap:wrap;padding:12px 0 0;font-size:14px}.exam-links a{color:var(--teal);font-weight:600;text-decoration:none}.exam-links a:hover{text-decoration:underline}@media(max-width:400px){.exam-links{gap:12px;font-size:13px}}</style>
+.exam-links{display:flex;gap:18px;flex-wrap:wrap;padding:12px 0 0;font-size:14px}.exam-links a{color:var(--teal);font-weight:600;text-decoration:none}.exam-links a:hover{text-decoration:underline}@media(max-width:400px){.exam-links{gap:12px;font-size:13px}}
+.ma-fold{font-size:14px;font-weight:400;line-height:1.75;margin:9px 0 0;overflow-wrap:anywhere}
+.ma-fold summary{font-weight:600;color:var(--teal,#006e65);cursor:pointer;list-style-position:inside;padding:4px 0}
+.ma-fold summary:focus-visible{outline:2px solid currentColor}
+.ma-ask{font-size:17px;font-weight:600;line-height:1.85}
+.ma-points{font-size:15px;line-height:1.8;margin:9px 0 0;text-align:left;overflow-wrap:anywhere}
+.ma-points .ma-cue{border-left:3px solid var(--teal,#08776a);padding:7px 12px;background:var(--card,#f0f8f6);border-radius:0 8px 8px 0;color:var(--teal,#09675d);font-size:16px;font-weight:700}
+.ma-points ol{padding-left:1.6em;margin:12px 0 14px}
+.ma-points li{margin:6px 0;color:var(--ink,#163448)}
+.ma-points ol.ma-parts{list-style:none;padding:0}
+.ma-parts li{padding-left:3.5em;position:relative}
+.ma-parts li b{position:absolute;left:0;top:2px;font-size:13px;color:var(--teal,#07695e)}
+.ma-points li::marker{color:var(--teal,#07695e);font-weight:700}
+.ma-points .ma-fold{margin:4px 0 0}
+.ma-points+.ma-fold{margin-top:5px}
+
+.ma-paths{display:flex;flex-wrap:wrap;gap:8px;margin:17px auto 4px}
+.ma-paths a{color:var(--soft);font-weight:600;padding:8px 15px;text-align:center;background:var(--card);border-radius:10px;border:1px solid var(--line);text-decoration:none}
+.ma-paths a[aria-current]{color:var(--card);background:var(--teal);border-color:var(--teal)}
+.ma-paths a:hover{border-color:var(--teal)}
+.ma-paths a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#roundPanel{padding:18px 23px;margin:0 0 14px}
+#roundPanel .between{gap:10px;flex-wrap:wrap}
+#roundPanel h2{font-size:17px}
+#roundPanel small{display:block;font-size:13px;color:var(--soft);line-height:1.7;margin-top:7px}
+#roundMap{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#roundMap button{font-size:14px;line-height:1.4;color:var(--soft);padding:8px 10px;border:1px solid transparent;background:var(--wash);border-radius:9px}
+#roundMap button[aria-current]{border-color:var(--teal);background:var(--tint);color:var(--teal);font-weight:700}
+#roundMap button[data-grade=no]{color:var(--red)}#roundMap button[data-grade=yes]{color:var(--teal)}
+#roundPanel .againOnly{margin-top:12px;color:var(--teal);font-weight:650;font-size:14px}
+#rawQuestion{margin-bottom:14px}#rawQuestion:empty{display:none}
+#answerBrief:not(:empty){margin-top:12px}
+#question.long #compare{display:flex;width:100%;padding:11px 12px;min-height:44px}
+#question.long #draft{min-height:80px;height:90px}
+#question.long #heading{margin-bottom:4px}#question.long #title{font-weight:600}
+#question.long #written{margin-top:10px}#question.long #assess{padding-top:10px}
+#question.long #assess p{font-size:13px}
+#question.long #result{scroll-margin-top:12px}
+#question.long #feedback{font-size:15px}
+#question.long #chapterLabel{line-height:1.65}
+@media(min-width:820px){.ma-paths{margin-top:20px}.exam-links{padding-top:6px}}
+@media(max-width:380px){#question.long .meta{font-size:13px;gap:7px}#question.long .kind{padding-inline:7px}}
+#draftBox{margin-bottom:14px}
+#draftBox summary{cursor:pointer;font-size:14px;color:var(--soft);padding:6px 0}
+#draftBox summary:focus-visible{outline:2px solid var(--teal)}
+#draftBox label{font-size:13px;color:var(--soft)}
+#draftBox summary span{color:var(--teal)}
+#roundPanel label{font-size:14px}
+#question .ma-points .ma-fold div{color:var(--ink)}
+@media(max-width:675px){
+.ma-paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px auto 0}
+.ma-paths a{padding:9px 0;font-size:13px}
+#roundPanel{padding:14px;margin-bottom:12px}
+#roundPanel h2{font-size:16px}
+#roundMap{gap:5px;margin-top:9px}
+#roundMap button{font-size:12px;padding:6px 7px}
+#question.long #heading{font-size:17px}
+#question.long .ma-points{line-height:1.7}
+#roundPanel small{font-size:12px}
+}
+@media(max-width:355px){.ma-paths a{font-size:12px}#roundMap button{font-size:12px;padding:5px}#roundPanel h2{font-size:15px}}
+
+</style>
 </head>
 <body>
 <header>
@@ -210,30 +272,39 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
   </div>
  </div>
 </header>
+<div class="frame ma-paths" id="maTabs" aria-label="复习范围" hidden>
+ <a href="#core">先练 5 题</a><a href="#next5">再练 5 题</a><a href="#range">范围 25 题</a><a href="#all">完整题库</a>
+</div>
 <div class="frame exam-links"><a href="final-review.html#quick/ma">专题自测</a><a href="exam.html#ma">纸笔模拟</a><a href="exam.html#ma/write">闭卷默写</a></div>
 <p id="storageAlert" class="frame" hidden>当前浏览器禁止本地存储，学习记录只保留到关闭网页为止。</p>
 <main class="frame">
  <div>
-  <div class="panel filters">
+  <section id="roundPanel" class="panel" hidden>
+   <div class="between"><h2 id="roundTitle"></h2><div id="roundSwitch"></div></div>
+   <div id="roundMap"></div><small id="roundHint"></small><button class="againOnly" id="againOnly" hidden></button>
+  </section>
+  <div class="panel filters" id="legacyFilters">
    <label class="select"><select id="chapter" aria-label="选择章节"><option value="all">全部章节</option></select></label>
    <label class="select"><select id="kind" aria-label="选择题型"><option value="all">全部题型</option><option value="single">单选题</option><option value="multi">多选题</option><option value="judge">判断题</option><option value="material">材料分析题</option><option value="essay">论述题</option></select></label>
    <div class="mode"><button id="order"><i class="icon" aria-hidden="true">&#xe8fd;</i>顺序</button><button id="random"><i class="icon" aria-hidden="true">&#xe8b1;</i>随机</button></div>
-   <label class="switch"><input type="checkbox" id="learn">背题模式</label>
+   <div id="learnSlot"><label class="switch" id="learnSwitch"><input type="checkbox" id="learn">背题模式</label></div>
   </div>
   <section class="panel study" id="question">
    <div class="row meta"><span id="type" class="kind"></span><span id="chapterLabel"></span>
     <button id="favorite" aria-pressed="false"></button>
    </div>
    <h1 id="heading"><span id="num"></span><span id="title"></span><span id="hint" hidden>选出所有符合题意的选项后提交</span></h1>
+   <div id="rawQuestion"></div>
    <div id="written" hidden>
+    <details id="draftBox"><summary>写下要点（可选）<span id="hasDraft"></span></summary>
     <label for="draft">我的作答 <small>仅保存在这台设备，支持先口述再对照</small></label>
     <textarea id="draft" rows="4" placeholder="先写出原理和要点，再结合材料展开…" maxlength="12000"></textarea>
-    <button class="btn primary" id="compare">查看参考答案</button>
+    </details><button class="btn primary" id="compare">对照答案</button>
    </div>
    <div id="answers"  role="group" aria-labelledby="heading"></div>
    <div id="result" class="result" role="status" hidden>
     <div class="row"><strong id="feedback"></strong><span id="yourAnswer"></span><button id="retry">重做本题</button></div>
-    <p id="explanation"></p>
+    <p id="explanation"></p><div id="answerBrief"></div>
     <div id="assess" hidden>
      <p>按参考答案自评，需复习的题会加入错题本。</p>
      <div class="row"><button class="btn" id="review">需复习</button><button class="btn primary" id="mastered">已掌握</button></div>
@@ -271,6 +342,7 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
  </aside>
 </main>
 <dialog id="dialog"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><div class="row" id="dialogActions"></div></dialog>
+<script src="mayuan-brief.js?v=1005.9"></script>
 <script>
 const bank = [{"chapter":1,"kind":"single","title":"全部哲学特别是近代哲学的重大基本问题是（　）","options":["人与世界的关系问题","思维与存在的关系问题","实践与认识的关系问题","辩证法与形而上学的关系问题"],"key":"B"},
 {"chapter":1,"kind":"single","title":"划分唯物主义与唯心主义的唯一标准是（　）","options":["是否承认世界可知","对思维与存在何者为第一性的不同回答","是否承认意识能动作用","是否承认社会发展规律"],"key":"B"},
@@ -631,13 +703,82 @@ for (const number of [1,2,3,4,5,0]) {
     $('chapter').add(new Option(chapterText(number)+' · '+bank.filter(q=>q.chapter===number).length+'题',number));
 }
 $('chapter').options[0].textContent='全部章节 · '+bank.length+'题';
+const ma=window.maReview;
+const routes=ma?.groups||{};
+const isRound=()=>Object.hasOwn(routes,scope);
+const shortRound=()=>scope==='core'||scope==='next5';
+let retryList=null;
+const intro={
+ core:['首轮 · 每章只练一道','先口述，再对照三点。优先练能用于多道题的原理。'],
+ next5:['补练 · 每章再练一道','首轮记住后再练这一组，补上矛盾观、真理标准、人民群众、剩余价值和全球化。'],
+ range:['主观题范围 · 25 题','按《2026主观题》保留 10 道材料分析、15 道论述。可按章或题型查找。']
+};
+function drawRound(){
+    const on=isRound();
+    $('roundPanel').hidden=!on;
+    $('legacyFilters').hidden=shortRound();
+    $('maTabs').hidden=!ma;
+    const active=on?scope:scope==='all'?'all':'';
+    for(const a of $('maTabs').querySelectorAll('a')){
+        if(a.hash==='#'+active)a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current')
+    }
+    if(!shortRound()&&$('learnSwitch').parentElement!==$('learnSlot'))$('learnSlot').append($('learnSwitch'));
+    if(!on)return;
+    const group=routes[scope];
+    const misses=group.filter(id=>state.wrong.includes(id));
+    const good=group.filter(id=>state.records[id]?.correct).length;
+    const [title,tip]=intro[scope];
+    $('roundTitle').textContent=retryList?'重练本组错题 · '+retryList.length+' 题':title;
+    $('roundHint').textContent=good===group.length?'本组已经全部掌握，可以停在这里。':tip;
+    $('roundMap').replaceChildren();
+    if(shortRound()){
+        if($('learnSwitch').parentElement!==$('roundSwitch'))$('roundSwitch').append($('learnSwitch'));
+        list.forEach((id,i)=>{
+            const b=document.createElement('button'),record=recordFor(id);
+            b.textContent=(record?record.correct?'✓ ':'↻ ':bank[id].chapter+' · ')+ma.lookup(id).name;
+            if(i===index)b.setAttribute('aria-current','step');
+            if(record)b.dataset.grade=record.correct?'yes':'no';
+            b.onclick=()=>goTo(i);
+            $('roundMap').append(b)
+        })
+    }
+    $('roundMap').hidden=!shortRound();
+    $('againOnly').hidden=!misses.length&&!retryList;
+    $('againOnly').textContent=retryList?'返回本组':'只重练本组错题 · '+misses.length+' 题';
+    $('againOnly').onclick=()=>{if(retryList)setScope(scope);else reviewRound()};
+}
+function reviewRound(){
+    const ids=routes[scope].filter(id=>state.wrong.includes(id));
+    if(!ids.length)return;
+    retryList=ids;reviewed.clear();reviewDrafts={};
+    $('chapter').value=$('kind').value='all';
+    rebuild();window.scrollTo(0,0)
+}
+function displayQuestion(){
+    $('rawQuestion').replaceChildren();
+    if(!list.length)return;
+    const q=current(),brief=ma?.lookup(currentId());
+    $('title').textContent=brief?.ask||q.title;
+    if(brief)$('rawQuestion').innerHTML=ma.fold('展开完整题目',q.title);
+}
+function routeTo(value){
+    if(location.hash==='#'+value)setScope(value);
+    else location.hash=value;
+}
+
 function updateKinds() {
     const chapter=$('chapter').value;
-    const group=bank.filter(q=>chapter==='all'||q.chapter===Number(chapter));
+    const group=bank.filter((q,id)=>(!isRound()||(retryList||routes[scope]).includes(id))&&(chapter==='all'||q.chapter===Number(chapter)));
+    for(const opt of $('chapter').options){
+        const n=bank.filter((q,id)=>(!isRound()||(retryList||routes[scope]).includes(id))&&(opt.value==='all'||q.chapter===Number(opt.value))).length;
+        opt.textContent=(opt.value==='all'?'全部章节':chapterText(opt.value))+' · '+n+'题';
+        opt.disabled=!n;
+    }
     for (const option of $('kind').options) {
         const n=option.value==='all'?group.length:group.filter(q=>q.kind===option.value).length;
         option.textContent=(kindNames[option.value]||'全部题型')+' · '+n;
-        option.disabled=n===0;
+        option.disabled=n===0;option.hidden=isRound()&&n===0&&option.value!=='all';
     }
     if ($('kind').selectedOptions[0]?.disabled) $('kind').value='all';
 }
@@ -658,7 +799,7 @@ function updateHeader() {
     $('errors').textContent = state.wrong.length;
     $('stars').textContent = state.saved.length;
     document.querySelectorAll('[data-scope]').forEach(button => {
-        const active = button.dataset.scope === scope;
+        const active = button.dataset.scope === (isRound()?'all':scope);
         button.classList.toggle('on',active);
         button.setAttribute('aria-pressed',String(active));
     });
@@ -683,8 +824,8 @@ function rebuild(preferred) {
         state.chapter = chapter;
         state.kind = kind;
     }
-    const source = scope === 'wrong' ? reviewIds : scope === 'saved' ? state.saved : ids;
-    list = (state.shuffle ? state.order : ids).filter(id => {
+    const source = isRound() ? (retryList||routes[scope]) : scope === 'wrong' ? reviewIds : scope === 'saved' ? state.saved : ids;
+    list = (shortRound()?source:state.shuffle ? state.order : ids).filter(id => {
         const question = bank[id];
         return source.includes(id) && (chapter === 'all' || question.chapter === Number(chapter))
             && (kind === 'all' || question.kind === kind);
@@ -695,6 +836,8 @@ function rebuild(preferred) {
 }
 function setScope(value) {
     scope = value;
+    retryList=null;
+    if(isRound()){reviewed.clear();reviewDrafts={}}
     if ((location.hash==='#wrong'||location.hash==='#saved')&&location.hash.slice(1)!==scope) {
         try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     }
@@ -705,11 +848,12 @@ function setScope(value) {
     }
     $('chapter').value = scope === 'all' ? state.chapter : 'all';
     $('kind').value = scope === 'all' ? state.kind : 'all';
-    rebuild(scope === 'all' ? state.current : undefined);
+    const prior=state.roundLast?.[scope];
+    rebuild(scope==='all'?state.current:isRound()&&!state.records[prior]?prior:undefined);
     window.scrollTo(0,0);
 }
 function recordFor(id) {
-    if (scope === 'wrong' && !reviewed.has(id)) return null;
+    if ((scope === 'wrong'||retryList) && !reviewed.has(id)) return null;
     return state.records[id];
 }
 function goTo(target,scroll = true) {
@@ -720,6 +864,8 @@ function goTo(target,scroll = true) {
     revealed = false;
     retrying = false;
     if (scope === 'all' && list.length) state.current = currentId();
+    if(isRound()&&list.length&&!retryList)(state.roundLast??={})[scope]=currentId();
+    $('draftBox').open=false;
     save();
     render();
     if (scroll && (window.scrollY > 145 || window.innerWidth <= 675)) {
@@ -729,6 +875,7 @@ function goTo(target,scroll = true) {
 }
 function render() {
     updateHeader();
+    drawRound();
     $('question').hidden = !list.length;
     $('empty').hidden = !!list.length;
     $('bottomLine').hidden = !list.length;
@@ -740,9 +887,9 @@ function render() {
     } else {
         const question = current();
         $('type').textContent = kindNames[question.kind];
-        $('chapterLabel').textContent = chapterText(question.chapter);
+        $('chapterLabel').textContent = ma?.lookup(currentId())?'第 '+question.chapter+' 章 · '+ma.lookup(currentId()).name:chapterText(question.chapter);
         $('num').textContent = (index + 1) + '.';
-        $('title').textContent = question.title;
+        displayQuestion();
         $('position').textContent = String(index+1);
         $('total').textContent = ' / ' + list.length + ' 题';
         renderFavorite();
@@ -767,12 +914,16 @@ function renderAnswers() {
     $('answers').classList.toggle('multi',multi);
     $('answers').replaceChildren();
     const long=Boolean(question.reference);
+    const brief=long&&ma?.lookup(currentId());
+    $('answerBrief').replaceChildren();
+    $('compare').textContent=brief?'看一句话和三个要点':'对照答案';
     $('question').classList.toggle('long',long);
     $('written').hidden=!long || state.learn;
     $('assess').hidden=!long || !show || state.learn || Boolean(record);
     $('compare').hidden=show;
-    $('draft').value=long ? ((scope==='wrong' && !reviewed.has(currentId()) ? reviewDrafts : state.drafts)[currentId()] || '') : '';
+    $('draft').value=long ? (((scope==='wrong'||retryList) && !reviewed.has(currentId()) ? reviewDrafts : state.drafts)[currentId()] || '') : '';
     $('draft').readOnly=Boolean(record);
+    $('hasDraft').textContent=$('draft').value?' · 有草稿':'';
     $('auto').closest('label').hidden=long;
     $('title').style.fontSize=!long && question.title.length>130?'0.88em':'';
     $('reveal').hidden=long || show;
@@ -805,7 +956,10 @@ function renderAnswers() {
         $('feedback').textContent=graded ? (record.correct?'已掌握':'需复习')+' · 参考答案' : '参考答案';
         $('yourAnswer').textContent='';
         $('explanation').hidden=false;
-        $('explanation').textContent=question.reference;
+        if(brief){
+            $('explanation').hidden=true;
+            $('answerBrief').innerHTML=ma.answer(currentId(),question.reference);
+        }else $('explanation').textContent=question.reference;
         $('retry').hidden=state.learn;
         $('retry').textContent=graded?'重新作答':'收起答案';
     } else if (show) {
@@ -844,7 +998,7 @@ function grade(answer) {
     const id = currentId();
     const correct = current().reference ? answer==='mastered' : answer === current().key;
     state.records[id] = {answer,correct};
-    if (scope === 'wrong') reviewed.add(id);
+    if (scope === 'wrong'||retryList) reviewed.add(id);
     if (correct) state.wrong = state.wrong.filter(value => value !== id);
     else if (!state.wrong.includes(id)) state.wrong.push(id);
     delete multiDrafts[id];
@@ -863,7 +1017,7 @@ function grade(answer) {
         timer = setTimeout(() => goTo(index+1),900);
     }
 }
-$('draft').oninput=()=>{ state.drafts[currentId()]=$('draft').value; if(scope==='wrong') reviewDrafts[currentId()]=$('draft').value; save(); $('reset').disabled=false; };
+$('draft').oninput=()=>{ state.drafts[currentId()]=$('draft').value; if(scope==='wrong'||retryList)reviewDrafts[currentId()]=$('draft').value; $('hasDraft').textContent=$('draft').value?' · 有草稿':''; save(); $('reset').disabled=false; };
 $('compare').onclick=reveal;
 $('mastered').onclick=()=>grade('mastered');
 $('review').onclick=()=>grade('review');
@@ -874,7 +1028,7 @@ function retry() {
     picked = [];
     delete multiDrafts[currentId()];
     renderAnswers();
-    if(current().reference) $('draft').focus();
+    if(current().reference){if($('draftBox').open)$('draft').focus();else $('compare').focus()}
 }
 function getStats() {
     let good = 0, bad = 0;
@@ -937,7 +1091,10 @@ function dialog(title,html,actions) {
 function summary() {
     const {good,bad,left,rate} = getStats();
     const actions = [['关闭']];
-    if (bad || state.wrong.some(id => list.includes(id))) actions.push(['重练错题',() => setScope('wrong')]);
+    if (isRound()){
+        if(routes[scope].some(id=>state.wrong.includes(id)))actions.push(['本组错题',reviewRound]);
+        if(scope==='core'&&!bad&&!left&&!retryList)actions.push(['再练 5 题',()=>routeTo('next5')]);
+    }else if (bad || state.wrong.some(id => list.includes(id))) actions.push(['重练错题',() => routeTo('wrong')]);
     if (left) actions.push(['继续未答',jump]);
     else actions.push(['回到首题',() => goTo(0)]);
     dialog('本组练习小结','<p>共 ' + list.length + ' 题，已答 ' + (good+bad) + ' 题，未答 ' + left +
@@ -1026,7 +1183,7 @@ $('backAll').onclick = () => {
     if ($('chapter').value !== 'all' || $('kind').value !== 'all') {
         $('chapter').value = $('kind').value = 'all';
         rebuild();
-    } else setScope('all');
+    } else routeTo('all');
 };
 $('reset').onclick = () => {
     dialog('重置本组进度？','清除当前范围内 ' + list.length + ' 道题的作答记录及草稿，保留错题和收藏。',[
@@ -1043,12 +1200,12 @@ $('reset').onclick = () => {
     ]);
 };
 document.querySelectorAll('[data-scope]').forEach(button => {
-    button.onclick = () => setScope(button.dataset.scope);
+    button.onclick = () => routeTo(button.dataset.scope==='all'&&isRound()?scope:button.dataset.scope);
 });
 document.addEventListener('keydown',event => {
     if (event.repeat || event.altKey || event.metaKey || event.ctrlKey || $('dialog').open || !list.length) return;
     const tag = event.target.tagName;
-    if (tag === 'A' || tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (tag === 'A' || tag === 'SUMMARY' || tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
     const key = event.key.toUpperCase();
     if (tag === 'BUTTON' && /^[1-5A-E]$/.test(key)) event.target.blur();
     if (tag === 'BUTTON' && (key === 'ENTER' || key === ' ') && event.target.matches(':focus-visible')) return;
@@ -1066,9 +1223,10 @@ document.addEventListener('keydown',event => {
 applyTheme();
 function enterScope(){
     const requested=location.hash.slice(1);
-    if (requested==='wrong'||requested==='saved') setScope(requested);
-    else setScope('all');
+    if(requested==='wrong'||requested==='saved'||requested==='all'||Object.hasOwn(routes,requested))setScope(requested);
+    else setScope(ma?'core':'all');
 }
+for(const a of $('maTabs').querySelectorAll('a'))a.onclick=()=>{if(a.hash===location.hash)enterScope()};
 window.addEventListener('hashchange',enterScope);
 enterScope();
 
