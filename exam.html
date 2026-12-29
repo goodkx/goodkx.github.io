@@ -31,7 +31,8 @@
 
 </style></head><body>
 <header><nav class="wrap"><strong>期末模拟考</strong><a class="online" href="final-review.html">← 刷题首页</a><button id="home" class="compact">选科</button></nav></header>
-<div class="wrap" id="notice" role="status"></div><main id="v" class="wrap"></main><footer class="wrap muted">软件工程整卷按分值批改，其余练习按题计数。记录保存在当前浏览器，网页不执行 SQL。</footer><div id="print"></div><script src="co-focus.js?v=1005.9"></script>
+<div class="wrap" id="notice" role="status"></div><main id="v" class="wrap"></main><footer class="wrap muted">计组和软件工程整卷按分值批改，其余练习按题计数。记录保存在当前浏览器，网页不执行 SQL。</footer><div id="print"></div><script src="co-focus.js?v=1005.9"></script>
+<script src="co-mock.js?v=1005.9"></script>
 <script src="se-bank.js?v=1005.9"></script>
 <script src="mayuan-brief.js?v=1005.9"></script>
 <script>
@@ -39,7 +40,7 @@ const originalBank=[{"id":"network0","s":"net","t":"计算机网络的定义是�
 const $=id=>document.getElementById(id),v=$('v'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),letters='ABCDE';
 const subjects={net:'计算机网络',co:'计算机组成原理',ma:'马原',sql:'MySQL',se:'软件工程'},papers=['模拟 1 · 学生选课','模拟 2 · 校友捐赠','讨论模拟 · 阅读记录','综合 1 · 教师授课','综合 2 · 选课管理'];
 // Keep old papers readable without putting superseded exercises in new papers.
-const bank=originalBank.filter(q=>q.s!=='co').concat(window.coFocus||[],window.seBank||[]);
+const bank=originalBank.filter(q=>q.s!=='co').concat(window.coPractice||window.coFocus||[],window.seBank||[]);
 const db=Object.fromEntries([...originalBank,...bank].map(q=>[q.id,q])),offline=location.protocol==='file:';
 if(offline)document.querySelectorAll('.online').forEach(a=>a.hidden=true);
 const url={net:'network-quiz.html',ma:'mayuan-quiz.html#all',co:'co-review.html',sql:'mysql-lab.html',se:'se-quiz.html'};
@@ -55,7 +56,7 @@ function rawRun(s){
  catch{return undefined}
 }
 function loadRun(s){
- if(s==='se'&&!window.seBank)return;
+ if((s==='se'&&!window.seBank)||(s==='co'&&!window.coMock))return;
  const raw=rawRun(s),old=st.runs[s];
  if(raw===undefined||old&&(unsaved.has(old)||snapshots.get(old)===raw))return old;
  if(raw===null){delete st.runs[s];return undefined}
@@ -103,6 +104,16 @@ const tpl=[
 ['存储过程','DELIMITER //\nCREATE PROCEDURE 过程名(IN p INT, OUT n INT)\nBEGIN\n  IF p=1 THEN\n    SELECT COUNT(*) INTO n FROM 表名;\n  ELSE\n    SET n=0;\n  END IF;\nEND//\nDELIMITER ;\nCALL 过程名(1,@n);\nSELECT @n;'],
 ['触发器 · 插入用 NEW，删除用 OLD','CREATE TRIGGER 触发器名 AFTER INSERT ON 明细表\nFOR EACH ROW UPDATE 主表 SET 人数=人数+1 WHERE id=NEW.id;\n\nCREATE TRIGGER 触发器名二 AFTER DELETE ON 明细表\nFOR EACH ROW UPDATE 主表 SET 人数=人数-1 WHERE id=OLD.id;'],
 ['授权 · 仅默写','GRANT SELECT ON 库名.表名 TO 用户;\nREVOKE SELECT ON 库名.表名 FROM 用户;']];
+const weighted=x=>x.m==='se100'||x.m==='co100';
+function coExam(){
+ if(!window.coMock)return '<p>计组录音卷加载失败，请刷新后再试。</p>';
+ const dist=['单选','判断','多选','简答','综合'].map(k=>{
+  const rows=coMock.filter(q=>q.k===k);
+  return '<div><b>'+k+'</b><small>'+rows.length+' × '+rows[0].pts+' 分</small></div>'
+ }).join('');
+ return '<section class="panel"><h2>录音对照卷 · 100 分</h2><div class="se-dist">'+dist+'</div>'+
+ '<form id="co-form"><label>限时（分钟，可调整）<input id="co-mins" type="number" min="1" max="240" required value="90"></label><p class="hint">按期末模拟卷题型和课堂录音固定选题，实际 A、B 卷未确定。前 30 题自动判分，多选须全对。后 7 题可在纸上作答，交卷后按参考步骤自评。离开后仍会计时。</p><button id="co-start" type="submit" class="primary">开始 37 题模拟</button></form></section>'
+}
 function seExam(){
  const spec=Object.entries(window.sePaper||{});
  if(!spec.length)return '<p>题库未加载，请刷新页面。</p>';
@@ -115,13 +126,14 @@ function home(s=sub,m='exam'){
  let a=pool(),last=loadRun(sub),sql=!paper();
  if(last&&!last.done&&last.end&&Date.now()>=last.end&&!grade(last,true))last=loadRun(sub);
  let bad=weak(sub);
- v.innerHTML='<div class="subjects">'+Object.entries(subjects).map(([k,t])=>'<button data-s="'+k+'" class="'+(k===sub?'dark':'')+'"><b>'+t+'</b><small>'+(k==='sql'?'上机 · 5 套卷':'纸笔 · '+bank.filter(q=>q.s===k).length+' 题')+'</small></button>').join('')+'</div>'+
+ v.innerHTML='<div class="subjects">'+Object.entries(subjects).map(([k,t])=>'<button data-s="'+k+'" class="'+(k===sub?'dark':'')+'"><b>'+t+'</b><small>'+(k==='sql'?'上机 · 5 套卷':k==='co'?'纸笔 · 37 题卷':'纸笔 · '+bank.filter(q=>q.s===k).length+' 题')+'</small></button>').join('')+'</div>'+
  '<div class="cols gap"><div><section class="hero"><div class="badge">'+(sql?'上机考试　/　DataGrip':sub==='se'?'纸笔练习　/　画图与简答':'纸笔考试　/　闭卷练习')+'</div><h1>'+subjects[sub]+'</h1><p>'+tip[sub]+'</p></section>'+
- (sub==='co'?'<div class="hint"><a href="co-quiz.html">计组重点刷题 · 逐题回听 →</a><br>只从录音和课程材料互相印证的 24 题组卷。'+(last&&last.ids.some(id=>/^co[0-9]/.test(id))?'下方是旧版答卷，可接着完成。':'')+'</div>':'')+
+ (sub==='co'?'<div class="hint"><a href="co-quiz.html">计组重点刷题 · 逐题回听 →</a><br><a href="co-quiz.html#big">先练 7 道大题 · 50 分 →</a>　<a href="co-quiz.html#extra">补练另一种问法 →</a>'+(last&&last.ids.some(id=>/^co[0-9]/.test(id))?'下方是旧版答卷，可接着完成。':'')+'</div>':'')+
  (last?'<section class="panel gap spread"><div><b>'+esc(last.label)+'</b><br><small>'+(last.done?score(last):'已作答 '+answered(last)+' / '+last.ids.length+(last.end?' · 计时继续中':''))+'</small></div>'+button('resume',last.done?'查看批改':'继续作答','active')+'</section>':'')+
  '<div class="modes">'+Object.entries(modes()).map(([k,[t,d]])=>'<button data-m="'+k+'" class="'+(mode===k?'active':'')+'"><b>'+t+'</b><small>'+d+'</small></button>').join('')+'</div>'+
+ (sub==='co'&&mode==='exam'?coExam():'')+
  (sub==='se'&&mode==='exam'?seExam():'')+
- '<section class="panel '+(sub==='se'&&mode==='exam'?'gap':'')+'"><h2>'+({exam:sql?'选择试卷':sub==='se'?'自选范围练习':'随机组卷',card:'遮住答案，主动回忆',fill:'补全 SQL 语句',write:sql?'独立写出完整 SQL':'写出答案，再对照要点'})[mode]+'</h2>'+
+ '<section class="panel '+(['se','co'].includes(sub)&&mode==='exam'?'gap':'')+'"><h2>'+({exam:sql?'选择试卷':['se','co'].includes(sub)?'自选范围练习':'随机组卷',card:'遮住答案，主动回忆',fill:'补全 SQL 语句',write:sql?'独立写出完整 SQL':'写出答案，再对照要点'})[mode]+'</h2>'+
  '<form id="settings"><div class="fields"><label class="wide">'+(sql?'试卷':'考点范围')+'<select id="topic">'+options(sql?papers.map((t,i)=>[i,t+'（'+a.filter(q=>q.p===i).length+' 题）']):[['','全部考点'],...[...new Set(a.map(q=>q.topic))].map(t=>[t,t])])+'</select></label>'+
  (mode==='exam'&&sql?'':'<label class="wide">题型<select id="kind"></select></label><label>练习题量<input type="number" min="1" id="count" required></label>')+
  (mode==='exam'?'<label>限时（分钟）<input id="mins" type="number" min="1" max="240" required value="'+(sql?90:30)+'"></label>':'')+'</div><div class="hint" id="desc"></div><button type="submit" id="start" class="primary">开始练习</button></form></section>'+
@@ -148,6 +160,11 @@ function home(s=sub,m='exam'){
  $('settings').onsubmit=e=>{e.preventDefault();let list=chosen(),n=$('count')?+$('count').value:list.length;
  if(!(sql&&mode==='exam')){let byType={};list=shuffle(list);if(sub==='ma'&&mode==='exam'&&list.some(q=>q.key)){let count={};list=list.filter(q=>q.key||(count[q.k]=(count[q.k]||0)+1)<=Math.max(1,Math.ceil(n/20))||false);if(list.length<n)list=shuffle(chosen())}for(let q of list)(byType[q.k]??=[]).push(q);list=[];while(list.length<n)for(let arr of Object.values(byType))if(arr.length&&list.length<n)list.push(arr.pop());if(mode==='exam')list.sort((a,b)=>Number(!a.key)-Number(!b.key)||a.k.localeCompare(b.k,'zh'))}
  begin(list,mode,(sql?papers[+$('topic').value]+' · ':'')+modes()[mode][0],+$('mins')?.value||0)};
+ if($('co-form'))$('co-form').onsubmit=e=>{
+  e.preventDefault();
+  if(coMock.length!==37||coMock.reduce((n,q)=>n+q.pts,0)!==100){$('notice').textContent='录音卷题库不完整，请刷新。';return}
+  begin(coMock,'co100','录音对照卷',+$('co-mins').value)
+ };
  if($('se-form'))$('se-form').onsubmit=e=>{
   e.preventDefault();
   const list=Object.entries(window.sePaper).flatMap(([k,[n]])=>shuffle(a.filter(q=>q.k===k)).slice(0,n));
@@ -173,7 +190,7 @@ function begin(list,m,label,mins){
 }
 function credit(x,id){return x.partial?.[id]??(x.points[id]?db[id].pts:0)}
 function score(x){
- if(x.m==='se100'){
+ if(weighted(x)){
   const pending=x.ids.filter(id=>x.points[id]==null).length;
   return (pending?'已评得分 ':'总分 ')+x.ids.reduce((n,id)=>n+credit(x,id),0)+' / 100 分'+(pending?' · 待自评 '+pending+' 题':'')
  }
@@ -222,6 +239,11 @@ function solution(q,x){
  return '<pre>'+code+'</pre><div class="muted">'+esc(q.tip)+'</div>'
  }
  if(q.s==='ma'&&window.maReview?.lookup(q.id))return maReview.answer(q.id,q.n);
+ if(q.s==='co'&&q.time){
+  const [m,s]=q.time.split(':').map(Number);
+  return '<div class="box">'+esc(text)+'</div><small>'+esc(q.src)+'<br>'+esc(q.proof)+'</small>'+
+   '<div class="buttons"><button data-listen="'+(m*60+s)+'">回听 '+q.time+'</button></div>'
+ }
  if(q.s==='se')return '<div class="box">'+esc(text)+'</div>'+(q.fig?window.seFigures[q.fig]:'')+'<small>'+esc(q.src)+'</small>';
  return '<div class="box">'+esc(text)+'</div>'+(q.src?'<small>'+esc(q.src)+' · 录音 '+esc(q.time)+'</small>':'')
 }
@@ -236,7 +258,8 @@ function show(){
  screen='run';window.scrollTo(0,0);
  const id=r.ids[r.idx],q=db[id],card=r.m==='card',choice=q.key&&!card&&r.m!=='write',last=r.idx===r.ids.length-1,sql=q.s==='sql';
  let title=esc(q.t),info=q.k+' · '+(sql?papers[q.p]+' · 原卷第 '+q.num+' 题':q.topic);
- if(r.m==='se100')info+=' · '+q.pts+' 分';
+ if(q.s==='co'&&q.key)info=q.k;
+ if(weighted(r))info+=' · '+q.pts+' 分';
  const showBrief=q.s==='ma'&&['write','card'].includes(r.m)&&window.maReview?.lookup(id);
  if(showBrief)title=esc(showBrief.ask);
  let area='';
@@ -275,7 +298,7 @@ function show(){
 }
 function printBlank(){
  $('print').innerHTML='<h2>'+subjects[sub]+' · 模拟练习　姓名 __________</h2>'+r.ids.map((id,i)=>{
- let q=db[id];return '<section><b>'+(i+1)+'．'+esc(q.k)+(r.m==='se100'?' · '+q.pts+' 分':'')+'</b>　'+esc(q.t)+(q.key?'<br>'+q.o.map((t,j)=>letters[j]+'．'+esc(t)).join('<br>')+'<br>答案 ______':'<div class="lines"></div>')+'</section>'}).join('');
+ let q=db[id];return '<section><b>'+(i+1)+'．'+esc(q.k)+(weighted(r)?' · '+q.pts+' 分':'')+'</b>　'+esc(q.t)+(q.key?'<br>'+q.o.map((t,j)=>letters[j]+'．'+esc(t)).join('<br>')+'<br>答案 ______':'<div class="lines"></div>')+'</section>'}).join('');
  window.print()
 }
 function gradeBox(q){
@@ -287,17 +310,17 @@ function summary(filter='all'){
  const wrong=()=>r.ids.filter(id=>r.points[id]===false),pending=()=>r.ids.filter(id=>r.points[id]==null);
  const auto=r.ids.filter(id=>db[id].key&&!['card','write'].includes(r.m));
  v.innerHTML='<section class="hero"><div class="badge">'+subjects[sub]+'　/　'+esc(r.label)+'　·　'+(r.auto?'时间到，自动交卷':'本轮完成')+'</div><h1 id="score"></h1><p>用时 '+Math.floor((r.finish-r.started)/60000)+' 分 '+Math.floor((r.finish-r.started)/1000)%60+' 秒'+(auto.length?'　·　客观题正确 '+auto.filter(id=>r.points[id]).length+' / '+auto.length:'')+'</p></section>'+
- '<section class="panel gap"><div class="spread"><h2>答卷核对</h2>'+button('back','回到选科')+'</div><p class="muted">'+(r.m==='se100'?'主观题请按参考要点选择得分，未答按 0 分计，未满分的题加入复习。':'按题计数，未答记为需复习。自评时可根据实际书写内容修正结果。')+'</p><div class="buttons">'+button('all','全部')+button('pending','待自评')+button('failed','需复习')+button('retry','重练错题','primary')+(r.m==='fill'?button('writeSet','同组独立默写','dark'):'')+'</div></section><div id="rows"></div>';
+ '<section class="panel gap"><div class="spread"><h2>答卷核对</h2>'+button('back','回到选科')+'</div><p class="muted">'+(weighted(r)?'主观题请按参考要点选择得分，未答按 0 分计，未满分的题加入复习。':'按题计数，未答记为需复习。自评时可根据实际书写内容修正结果。')+'</p><div class="buttons">'+button('all','全部')+button('pending','待自评')+button('failed','需复习')+button('retry','重练错题','primary')+(r.m==='fill'?button('writeSet','同组独立默写','dark'):'')+'</div></section><div id="rows"></div>';
  function stats(){$('score').textContent=score(r);$('pending').textContent='待自评 '+pending().length;$('failed').textContent='需复习 '+wrong().length;$('retry').disabled=!wrong().length||!!pending().length;$('retry').title=pending().length?'请先完成自评':''}
  function rows(f){
  filter=f;for(let id of ['all','pending','failed'])$(id).classList.toggle('active',id===f);
  let ids=f==='all'?r.ids:f==='failed'?wrong():pending();
  $('rows').innerHTML=ids.map(id=>{
  const q=db[id],a=r.answers[id],choice=auto.includes(id),mine=choice&&a?a+'　'+[...a].map(x=>q.o[letters.indexOf(x)]).join('、'):a||(r.external[id]?'请对照纸上或本机的回答':r.m==='card'?'口头回忆':'未作答');
- return '<section class="panel gap"><div class="spread"><b>第 '+(r.ids.indexOf(id)+1)+' 题 · '+q.k+'</b><span id="mark'+id+'"></span></div><p class="text gap">'+esc(q.t)+'</p><div class="compare"><div><h3>我的作答</h3><div class="box '+(isSQL(q)?'mono':'')+'">'+esc(mine)+'</div></div><div><h3>参考答案</h3>'+solution(q,r)+'</div></div>'+(!choice&&r.m==='se100'?gradeBox(q):!choice?'<div class="buttons">'+button('no'+id,'需复习')+button('yes'+id,'已掌握')+'</div>':'')+'</section>'
+ return '<section class="panel gap"><div class="spread"><b>第 '+(r.ids.indexOf(id)+1)+' 题 · '+q.k+'</b><span id="mark'+id+'"></span></div><p class="text gap">'+esc(q.t)+'</p><div class="compare"><div><h3>我的作答</h3><div class="box '+(isSQL(q)?'mono':'')+'">'+esc(mine)+'</div></div><div><h3>参考答案</h3>'+solution(q,r)+'</div></div>'+(!choice&&weighted(r)?gradeBox(q):!choice?'<div class="buttons">'+button('no'+id,'需复习')+button('yes'+id,'已掌握')+'</div>':'')+'</section>'
  }).join('')||'<p class="hint">这个分类中没有题目。</p>';
  function paint(id){let ok=r.points[id],m=$('mark'+id);m.className=ok==null?'muted':ok?'tag':'tag bad';m.textContent=ok==null?'待自评':ok?'已掌握':'需复习';
- if(r.m==='se100'&&ok!=null)m.textContent=credit(r,id)+' / '+db[id].pts+' 分 · '+m.textContent;
+ if(weighted(r)&&ok!=null)m.textContent=credit(r,id)+' / '+db[id].pts+' 分 · '+m.textContent;
  if($('yes'+id)){$('yes'+id).className=ok===true?'active':'';$('no'+id).className=ok===false?'bad':''}}
  ids.forEach(id=>{paint(id);function mark(ok){setMark(r,id,ok);if(!save())return home(sub,mode);stats();paint(id);if(filter!=='all')rows(filter)}
  const picker=$('points'+id);
@@ -309,6 +332,23 @@ function summary(filter='all'){
  }
  stats();rows(filter);on('writeSet',()=>begin(r.ids.map(id=>db[id]),'write','同组独立默写',0));for(let id of ['all','pending','failed'])on(id,()=>rows(id));on('back',()=>home());on('retry',()=>begin(wrong().map(id=>db[id]),'retry','本轮错题',0))
 }
+let player;
+v.addEventListener('click',e=>{
+ const b=e.target.closest('[data-listen]');
+ if(!b)return;
+ if(!player){
+  player=document.createElement('div');
+  player.className='row gap';
+  player.innerHTML='<audio style="max-width:100%;width:220px;height:38px" preload="none" controls src="co-review.mp3?v=1"></audio><button>1×</button>';
+  const rate=player.querySelector('button'),a=player.querySelector('audio');
+  rate.onclick=()=>{a.playbackRate=a.playbackRate>=2?1:a.playbackRate+.25;rate.textContent=a.playbackRate+'×'}
+ }
+ b.parentElement.after(player);
+ const a=player.querySelector('audio');
+ a.currentTime=Number(b.dataset.listen);
+ a.play().catch(err=>{if(err.name!=='AbortError')b.textContent='重试回听'})
+});
+new MutationObserver(()=>{if(player&&!player.isConnected)player.querySelector('audio').pause()}).observe(v,{childList:true,subtree:true});
 function route(){
  const [s,action]=location.hash.slice(1).split('/');
  const course=Object.hasOwn(subjects,s)?s:'net';
