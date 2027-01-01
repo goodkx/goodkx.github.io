@@ -118,6 +118,12 @@ a.jump,button.jump{color:#096e63;white-space:nowrap}
 .ma-points+.ma-fold{margin-top:5px}
 
 @media(max-width:460px),(min-width:716px) and (max-width:888px){.tile[data-sub=ma] .tools-row{justify-content:space-between;gap:0}.tile[data-sub=ma] .tools-row a{padding-inline:5px;font-size:13px}.tile[data-sub=ma] .tools-row .ico{display:none}}
+[data-sub=sql] .launch{grid-template-columns:1fr 1fr 1.12fr}
+@media(max-width:440px),(min-width:716px) and (max-width:940px){
+ [data-sub=sql] .launch{gap:6px}
+ [data-sub=sql] .launch .action{font-size:14px}
+ [data-sub=sql] .launch .ico{display:none}
+}
 </style>
 <main>
 <header>
@@ -238,7 +244,7 @@ function subjectCard(c){
  return `<article class="tile" data-sub="${c.id}" style="--accent:${c.accent}">
  ${title(c,c.co?'随堂测验试卷 · 37 题 · 100 分':c.sql?(c.labDone?'上机已练 '+c.labDone+' / 120 题（去重）':'DataGrip · 5 套上机卷'):c.id==='net'?'选择判断 48 道 · 参考大题 12 道':'客观题 · 简答与材料题')}
  ${progress(c.complete,c.ids.length,c.sql?'单选已练':'题库已练')}
- <div class="launch">${act(c.url,c.label,'pen',true)}${c.sql?act('mysql-lab.html','上机练习','pc'):act(exam,c.co?'100 分模拟':'纸笔模拟','clock')}</div>
+ <div class="launch">${act(c.url,c.label,'pen',true)}${c.sql?act('mysql-lab.html','上机练习','pc')+act('mysql-hour.html','一小时练习','clock'):act(exam,c.co?'100 分模拟':'纸笔模拟','clock')}</div>
  <div class="tools-row">${extra}${links}</div></article>`;
 }
 function practice(list){
