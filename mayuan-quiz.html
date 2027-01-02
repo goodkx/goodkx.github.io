@@ -254,6 +254,8 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
 }
 @media(max-width:355px){.ma-paths a{font-size:12px}#roundMap button{font-size:12px;padding:5px}#roundPanel h2{font-size:15px}}
 
+#maTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#maTabs a{padding-inline:2px}
+@media(max-width:675px){.filters.by-kind .select:first-child{grid-column:1/-1}}
 #explanation{white-space:pre-line}.exam-links a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
@@ -274,6 +276,7 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
  </div>
 </header>
 <div class="frame ma-paths" id="maTabs" aria-label="复习范围" hidden>
+ <a href="#single">单选题</a><a href="#multi">多选题</a><a href="#judge">判断题</a>
  <a href="#focus">选择首练 25</a><a href="#more">选择补练 15</a><a href="#all">精简题库</a>
  <a href="#core">主观首练 5</a><a href="#next5">主观补练 5</a><a href="#range">主观范围 25</a>
 </div>
@@ -706,9 +709,14 @@ for (const number of [1,2,3,4,5,0]) {
 }
 $('chapter').options[0].textContent='全部章节 · '+bank.length+'题';
 const ma=window.maReview;
-const routes=ma?.groups||{};
+const byKind={};
+for(const kind of ['single','multi','judge']){
+    byKind[kind]=ids.filter(i=>bank[i].kind===kind);
+    document.querySelector('#maTabs a[href="#'+kind+'"]').textContent=kindNames[kind].slice(0,-1)+' '+byKind[kind].length+' 题';
+}
+const routes={...ma?.groups,...byKind};
 const activeIds=new Set(ids.filter(i=>!['single','multi'].includes(bank[i].kind)||ma?.choiceNote(i)));
-const inScope=i=>scope==='archive'||activeIds.has(i);
+const inScope=i=>Object.hasOwn(byKind,scope)?bank[i].kind===scope:scope==='archive'||activeIds.has(i);
 const inGroup=i=>isRound()?(retryList||routes[scope]).includes(i):inScope(i);
 for(const i of activeIds)if(ma?.choiceNote(i))bank[i].note=ma.choiceNote(i);
 
@@ -729,7 +737,10 @@ function drawRound(){
     $('archiveHint').hidden=scope!=='archive';
     $('roundPanel').hidden=!on;
     $('legacyFilters').hidden=shortRound();
-    $('maTabs').hidden=!ma;
+    $('maTabs').hidden=false;
+    const typed=Object.hasOwn(byKind,scope);
+    $('kind').parentElement.hidden=typed;
+    $('legacyFilters').classList.toggle('by-kind',typed);
     const active=on?scope:scope==='all'?'all':'';
     for(const a of $('maTabs').querySelectorAll('a')){
         if(a.hash==='#'+active)a.setAttribute('aria-current','page');
@@ -740,7 +751,9 @@ function drawRound(){
     const group=routes[scope];
     const misses=group.filter(id=>state.wrong.includes(id));
     const good=group.filter(id=>state.records[id]?.correct).length;
-    const [title,tip]=intro[scope];
+    const [title,tip]=typed
+        ? [kindNames[scope]+' · 原题库 '+group.length+' 题','已按原题库筛选，可按章节练习。答错后可在这里重练本组错题。']
+        : intro[scope];
     $('roundTitle').textContent=retryList?'重练本组错题 · '+retryList.length+' 题':title;
     $('roundHint').textContent=good===group.length?'本组已经全部掌握，可以停在这里。':tip;
     $('roundMap').replaceChildren();

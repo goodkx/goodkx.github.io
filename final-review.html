@@ -116,6 +116,7 @@ a.jump,button.jump{color:#096e63;white-space:nowrap}
 .ma-points .ma-fold{margin:4px 0 0}
 .ma-points+.ma-fold{margin-top:5px}
 
+.ma-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px}.ma-kinds .action{font-size:clamp(13px,2vw,15px);padding-inline:1px;color:var(--accent);background:#f7f4ff;border-color:#e4dbf6}.ma-kinds .action:hover{background:#ede6ff;border-color:var(--accent)}
 .tile[data-sub=ma] .tools-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:460px),(min-width:716px) and (max-width:888px){.tile[data-sub=ma] .tools-row{gap:0}.tile[data-sub=ma] .tools-row a{padding-inline:5px;font-size:13px}.tile[data-sub=ma] .tools-row .ico{display:none}}
 </style>
@@ -219,8 +220,9 @@ function subjectCard(c){
     const records=readLocal(c.storage).records||{},ids=maReview.groups.focus;
     const n=ids.filter(i=>records[i]?.correct).length;
     return `<article class="tile" data-sub="ma" style="--accent:${c.accent}">
-    ${title(c,'选择 40 题 · 判断 60 题 · 主观 25 题')}
-    ${progress(n,ids.length,'选择首练已掌握')}
+    ${title(c,'原题库 300 题 · 精简版 125 题')}
+    ${progress(n,ids.length,'精简首练已掌握')}
+    <div class="ma-kinds" role="group" aria-label="原题库分题型练习"><a class="action" href="${c.url}#single">单选 140 题</a><a class="action" href="${c.url}#multi">多选 75 题</a><a class="action" href="${c.url}#judge">判断 60 题</a></div>
     <div class="launch">${act(c.url+'#focus','选择首练 25','pen',true)}${act(c.url+'#more','选择补练 15','stack')}</div>
     <div class="tools-row">${tool(c.url+'#core','主观首练','pen')+tool(c.url+'#all','精简题库','stack')+tool(c.url+'#archive','原题库 300 题','stack')}${tool('exam.html#ma','模拟考','clock')}${tool(wrongUrl(c),'错题 '+c.wrong,'wrong')}${tool(c.url+'#saved','收藏 '+c.saved,'star')}</div>
     </article>`;
