@@ -229,7 +229,7 @@ function subjectCard(c){
  }
  if(c.id==='se')return `<article class="tile engineering" data-sub="se" style="--accent:${c.accent}">
  <div>${title(c,'11 章 · 选择、判断、简答与图解')}${progress(c.complete,c.ids.length)}</div>
- <div><a class="action" style="color:var(--accent);background:#fff4f2;border-color:#f1d3cf;margin-bottom:9px" href="se-quiz.html?set=focus">随堂与建模专项 · 32 题</a>
+ <div><a class="action" style="color:var(--accent);background:#fff4f2;border-color:#f1d3cf;margin-bottom:9px" href="se-quiz.html?set=focus">课件重点与随堂练习 · 32 题</a>
  <div class="launch">${act(c.url,c.label,'pen',true)}${act('exam.html#se','100 分模拟','clock')}</div>
  <div class="tools-row">${tool(c.url+'#class','随堂原题','stack')}${tool(c.url+'#big','建模与测试','pen')}${tool(wrongUrl(c),'错题 '+c.wrong,'wrong')}${tool(c.url+'#saved','收藏 '+c.saved,'star')}</div></div></article>`;
  const exam='exam.html#'+c.id,extra=c.co?tool(c.url+'#objective','客观题 30 道','stack'):

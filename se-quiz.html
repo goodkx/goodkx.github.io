@@ -197,6 +197,9 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
 .points{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.points span{background:var(--tint);color:var(--teal);padding:3px 10px;border-radius:7px}
 #origin{color:var(--soft);font-size:13px;margin:9px 0 13px;line-height:1.6}
 @media(max-width:540px){.exam-links{gap:6px 12px;font-size:13px}.exam-links a{line-height:26px}.blueprint{font-size:13px}}
+#example{margin-top:13px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;line-height:1.7}
+#example summary{cursor:pointer;font-weight:650;color:var(--teal)}
+#example p{margin:9px 0 0}#example div{white-space:pre-line}
 #practiceInfo{margin-top:12px;padding:13px 17px;background:var(--tint);border-left:3px solid var(--teal);border-radius:10px}
 #practiceInfo h2{font-size:17px}#practiceInfo small{font-size:13px;color:var(--teal);margin-left:7px}
 #practiceInfo p{font-size:14px;color:var(--soft);line-height:1.6;margin:3px 0 0}
@@ -220,11 +223,11 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
   </div>
  </div>
 </header>
-<div class="frame exam-links" aria-label="软件工程专题"><a href="se-quiz.html?set=focus">随堂与建模专项 · 32</a><a href="#class">随堂原题 · 8</a><a href="#big">建模与测试 · 8</a><a href="exam.html#se">100 分模拟</a><a href="final-review.html#quick/se">专题自测</a></div>
+<div class="frame exam-links" aria-label="软件工程专题"><a href="se-quiz.html?set=focus">课件重点与随堂练习 · 32</a><a href="#class">随堂原题 · 8</a><a href="#big">建模与测试 · 8</a><a href="exam.html#se">100 分模拟</a><a href="final-review.html#quick/se">专题自测</a></div>
 <section id="practiceInfo" class="frame" hidden>
-  <h2>随堂与建模专项 <small>32 题 · 100 分</small></h2>
-  <p>8 道随堂原题、2 道按答案还原的大题，搭配 22 道课件练习与变式。问卷只用于选题，未确认期末考题。</p>
-  <p>先独立作答，再对照图解。客观题自动判分，主观题按要点自评。专项记录单独保存。</p>
+  <h2>课件重点与随堂练习 <small>32 题 · 100 分</small></h2>
+  <p>四张图合计 10 题，含 8 道去重原题和 2 道按答案还原的大题。其余 22 题按复习课件考点编排。</p>
+  <p>客观题自动判分，主观题对照要点自评。顺序练习第 11、12、15、28 题答完可展开课件图例。</p>
 </section>
 <div class="frame"><details class="blueprint"><summary>试卷结构与复习顺序 · 32 题 / 100 分</summary>
 <div class="points"><span>选择 15 × 2</span><span>判断 10 × 1</span><span>简答 4 × 5</span><span>结构化建模 1 × 10</span><span>面向对象建模 1 × 20</span><span>测试 1 × 10</span></div>
@@ -253,6 +256,7 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
    <div id="result" class="result" role="status" hidden>
     <div class="row"><strong id="feedback"></strong><span id="yourAnswer"></span><button id="retry">重做本题</button></div>
     <p id="explanation"></p><div id="diagram"></div>
+    <details id="example" hidden><summary></summary><p></p><div></div></details>
     <div id="assess" hidden>
      <p>按参考答案自评，需复习的题会加入错题本。</p>
      <div class="row"><button class="btn" id="review">需复习</button><button class="btn primary" id="mastered">已掌握</button></div>
@@ -300,23 +304,23 @@ function focusPaper(original){
         const q=lookup.get('se'+id);
         if(id<8){
             const ref=['图 1 第 1 题、图 4 第 1 题','图 1 第 2 题','图 1 第 3 题、图 4 第 3 题','图 1 第 4 题','图 4 第 2 题','图 4 第 4 题','图 4 第 5 题','图 4 第 6 题'];
-            return {...q,src:'随堂原题 · '+ref[id]+' · 老师未给答案，按课件整理'};
+            return {...q,photo:true,src:'随堂原题 · '+ref[id]+' · 老师未给答案，参考'+q.src.split(' · ').pop()};
         }
-        if(id===65||id===70)return {...q,src:(id===65?'图 3':'图 2')+' · 依据随堂答案还原题干 · 图示重绘'};
+        if(id===65||id===70)return {...q,photo:true,src:(id===65?'图 3':'图 2')+' · 依据随堂答案还原题干 · '+q.src.split(' · ').pop()};
+        if(id===24||id===44)return {...q,src:q.src+' · 第 6 章用例图 PPT 第 30–34 页'};
+        const example={26:69,27:68,33:71,57:64}[id];
+        if(example)return {...q,example:lookup.get('se'+example)};
         return q;
     }
     const add=(chapter,k,t,o,key,n,src)=>({chapter,k,t,o,key,n,src,pts:window.sePaper[k][1]});
     const choose=(ch,t,o,key,n,src)=>add(ch,'单选',t,o,key,n,src);
     const judge=(ch,t,key,n,src)=>add(ch,'判断',t,['对','错'],key,n,src);
-    const brief=(ch,t,n,src)=>add(ch,'简答',t,[],'',n,src);
-    const management='随堂变式 · 项目管理',prime='图 3 变式 · 结构化设计',tests='图 2 变式 · 白盒测试';
+    const prime='图 3 变式 · 课件第 42 页',tests='图 2 变式 · 课件第 83–86 页';
     // 专项进度按此卷的顺序保存。题号 1–15、16–25、26–29、30–32 对应四组练习。
     return [
         take(0),take(1),take(3),take(5),
-        choose(11,'需求分析 A 需 2 天。A 完成后，界面设计 B 需 3 天，接口设计 C 需 5 天，二者可并行。B、C 都完成后联调 D 需 2 天。最短工期及关键路径是（　）。',
-            ['7 天，A → B → D','12 天，A → B → C → D','9 天，A → C → D','5 天，C'],
-            'C','联调要等两项设计都完成。A → B → D 需 7 天，A → C → D 需 9 天，较长的一条决定工期。B 有 2 天机动时间。',management),
-        take(12),take(13),take(18),take(20),take(24),take(26),take(27),
+        take(35),
+        take(12),take(13),take(18),take(19),take(24),take(26),take(27),
         choose(5,'用试除法判断 n 是否为素数，已知 n > 1，初始 i = 2、isPrime = 1。发现因子就令 isPrime = 0，否则 i 加 1。哪个前测循环条件既能提前结束，又不会把 2 判错？',
             ['i ≤ n 且 isPrime = 1','i < n 且 isPrime = 1','i < n 或 isPrime = 1','i < n 且 isPrime = 0'],
             'B','试除从 2 到 n−1，不能除以 n 自身。n = 2 时跳过循环。找到因子后标志变为 0，下一次判断立即退出。',prime),
@@ -325,14 +329,10 @@ function focusPaper(original){
             'D','0 走非正数分支，3 走正奇数分支，4 走正偶数分支。负数和 0 走同一条路径。',tests),
         take(33),
         take(2),take(4),take(6),take(7),take(41),take(44),take(49),
-        judge(11,'文档纳入基线后仍可修改，但要按变更控制流程评估影响、获得批准并记录变更。','A','基线让团队能追溯修改前后的版本。批准后可变更，不能自行覆盖已批准的版本。',management),
+        take(48),
         judge(5,'设 n = 9。试除从 i = 2 开始，若整除就把 isPrime 置 0，否则令 i 加 1。当循环条件为 i < n 且 isPrime = 1 时，循环体共执行两次。','A','第一次试除 2，余数为 1，i 变为 3。第二次试除 3，余数为 0，标志清零。再次检查条件时退出。',prime),
         judge(10,'对单入口单出口的平面控制流图，若有 2 个封闭区域，按区域数求环路复杂度时还要计入外部区域，结果为 3。','A','封闭区域 2 个，外部区域 1 个。也可用边数减节点数再加 2 交叉检查。',tests),
-        take(55),take(58),
-        brief(4,'校园借阅系统有三项建模任务。① 表示借书申请如何经审核并写入借阅记录。② 表示读者和管理员分别能做什么。③ 表示一本书从可借到借出再到归还的变化。各选一种图并说明理由，再举例说明第一种图的父子图平衡。',
-            '选图 3 分，每项 1 分\n① 数据流图（DFD）描绘数据在加工和存储之间的流动。\n② 用例图展示参与者和系统功能的关系。\n③ 状态图跟踪一本书随借出、归还事件发生的状态变化。\n父子图平衡 2 分\n若父图的“办理借书”接收借书申请并输出办理结果，子图可增加内部审核、写记录的流程，但对外仍须保留等价的输入和输出。','问卷第 3、4 项延伸 · 建模选型'),
-        brief(11,'某小组已经通过需求评审。临近交付，用户提出增加导出功能，组员打算直接改基线并跳过测试。请写出五个处理要点，说明如何兼顾质量和进度。',
-            '每项 1 分\n① 登记变更，明确导出范围和验收标准。\n② 评估对需求、代码、测试和成本的影响，重新估算工期。\n③ 检查关键路径，协商调整范围、资源或交付时间。\n④ 获批后按版本管理流程修改并更新基线，保留可追溯记录。\n⑤ 评审修改，测试导出功能并回归已有功能，按标准验收。','问卷第 2、6、10 项延伸 · 变更与质量'),
+        take(55),take(58),take(57),take(63),
         take(65),take(67),take(70)
     ];
 }
@@ -359,11 +359,11 @@ if (!windowsIcons) {
 }
 const chapterNames = ["","软件与软件工程","软件过程","可行性研究","结构化分析","结构化设计","面向对象方法与 UML","面向对象分析","面向对象设计","软件实现","软件测试与维护","软件工程管理"];
 const kindNames = {"single":"单选题","judge":"判断题","brief":"简答题","structured":"结构化建模题","oo":"面向对象建模题","test":"测试题"};
-const storageKey = focused?'se-focus-v1':'se-final-v1';
+const storageKey = focused?'se-focus-ppt-v2':'se-final-v1';
 if(focused){
-    document.title='随堂与建模专项 · 软件工程';
+    document.title='课件重点与随堂练习 · 软件工程';
     $('practiceInfo').hidden=false;
-    document.querySelector('.exam-links').innerHTML='<a href="#paper">整套练习 · 32</a><a href="#class">随堂原题 · 8</a><a href="#big">图解大题 · 3</a><a href="se-quiz.html">返回章节题库</a>';
+    document.querySelector('.exam-links').innerHTML='<a href="#paper">整套练习 · 32</a><a href="#photos">四图合练 · 10</a><a href="#class">随堂原题 · 8</a><a href="#big">图解大题 · 3</a><a href="se-quiz.html">返回章节题库</a>';
     const tips=document.querySelectorAll('.blueprint p');
     tips[0].textContent='顺序练习时，1～15 为单选，16～25 为判断，26～29 为简答。最后三题依次练素数 N-S 盒图、外卖平台用例图和基本路径测试。';
     tips[1].textContent='分值按复习课件第 2 页安排。随堂客观题未显示老师判分，答案按课件整理。两道还原题的自评分值仅供练习。';
@@ -376,7 +376,19 @@ let state = {
     order:ids.slice(), current:0, learn:false, auto:false, dark:false
 };
 try {
-    const restored = JSON.parse(localStorage.getItem(storageKey));
+    let restored = JSON.parse(localStorage.getItem(storageKey));
+    if(focused&&!restored){
+        restored=JSON.parse(localStorage.getItem('se-focus-v1'));
+        if(restored){
+            // 第 5、9、23、28、29 题已更换。其他题的作答、草稿及收藏可沿用。
+            const replaced=[4,8,22,27,28];
+            for(const id of replaced){
+                delete restored.records?.[id];
+                delete restored.drafts?.[id];
+            }
+            for(const key of ['saved','wrong'])restored[key]=(restored[key]||[]).filter(id=>!replaced.includes(id));
+        }
+    }
     if (restored) Object.assign(state,restored);
 } catch {
     $('storageAlert').hidden = false;
@@ -403,9 +415,10 @@ let multiDrafts = {};
 let currentId = () => list[index];
 const current = () => bank[currentId()];
 const chapterText = chapter => Number(chapter)===0 ? chapterNames[0] : '第' + chapter + '章 · ' + chapterNames[chapter];
+if(focused)$('chapter').add(new Option('四图合练 · 10题','photos'));
 $('chapter').add(new Option('随堂原题 · 8题','class'));
 $('chapter').add(new Option(focused?'图解大题 · 3题':'建模与测试 · 8题','big'));
-const matches=(q,c)=>c==='all'||(c==='class'?q.src.startsWith('随堂原题'):c==='big'?!!q.fig:q.chapter===Number(c));
+const matches=(q,c)=>c==='all'||(c==='photos'?q.photo:c==='class'?q.src.startsWith('随堂原题'):c==='big'?!!q.fig:q.chapter===Number(c));
 for (const number of [1,2,3,4,5,6,7,8,9,10,11]) {
     const count=bank.filter(q=>q.chapter===number).length;
     if(count)$('chapter').add(new Option(chapterText(number)+' · '+count+'题',number));
@@ -482,7 +495,7 @@ function rebuild(preferred) {
 }
 function setScope(value) {
     scope = value;
-    if(value!=='all'&&['#big','#class','#paper'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
+    if(value!=='all'&&['#big','#class','#paper','#photos'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
     if ((location.hash==='#wrong'||location.hash==='#saved')&&location.hash.slice(1)!==scope) {
         try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     }
@@ -589,6 +602,17 @@ function renderAnswers() {
     });
     $('result').hidden = !show;
     $('diagram').innerHTML=show && question.fig ? window.seFigures[question.fig] : '';
+    const example=$('example'), extra=question.example;
+    example.hidden=!show||!extra;
+    example.open=false;
+    if(!example.hidden){
+        const name={state:'订单状态图',sequence:'提交订单顺序图',equiv:'成绩等价类划分',dfd:'科研项目费用数据流图'}[extra.fig];
+        example.querySelector('summary').textContent='课件图例 · '+name;
+        example.querySelector('p').textContent=extra.src+'。'+extra.t;
+        const body=example.querySelector('div');
+        body.innerHTML=window.seFigures[extra.fig];
+        body.append(document.createTextNode(extra.n));
+    }
     if (long && show) {
         const graded=record && !state.learn;
         $('result').classList.toggle('bad',Boolean(graded && !record.correct));
@@ -802,7 +826,7 @@ $('mapPrev').onclick = () => {stopAuto();page--;renderGrid();};
 $('mapNext').onclick = () => {stopAuto();page++;renderGrid();};
 $('chapter').onchange = $('kind').onchange = event => {
     event.target.blur();
-    if(['#class','#big','#paper'].includes(location.hash)&&$('chapter').value!==location.hash.slice(1))history.replaceState(null,'',location.pathname+location.search);
+    if(['#class','#big','#paper','#photos'].includes(location.hash)&&$('chapter').value!==location.hash.slice(1))history.replaceState(null,'',location.pathname+location.search);
     rebuild();
 };
 $('order').onclick = () => {state.shuffle = false;rebuild();};
@@ -845,7 +869,7 @@ document.querySelectorAll('[data-scope]').forEach(button => {
 document.addEventListener('keydown',event => {
     if (event.repeat || event.altKey || event.metaKey || event.ctrlKey || $('dialog').open || !list.length) return;
     const tag = event.target.tagName;
-    if (tag === 'A' || tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (tag === 'A' || tag === 'SUMMARY' || tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
     const key = event.key.toUpperCase();
     if (tag === 'BUTTON' && /^[1-5A-E]$/.test(key)) event.target.blur();
     if (tag === 'BUTTON' && (key === 'ENTER' || key === ' ') && event.target.matches(':focus-visible')) return;
@@ -866,10 +890,10 @@ function enterScope(){
     if (requested==='wrong'||requested==='saved') setScope(requested);
     else if(focused&&requested==='paper'){
         state.chapter='all';state.kind='all';setScope('all');
-    }else if(requested==='class'||requested==='big'){
+    }else if(requested==='class'||requested==='big'||(focused&&requested==='photos')){
         state.chapter=requested;state.kind='all';setScope('all');
     }else{
-        if(!requested&&['class','big'].includes(state.chapter)){state.chapter='all';state.kind='all'}
+        if(!requested&&['class','big','photos'].includes(state.chapter)){state.chapter='all';state.kind='all'}
         setScope('all')
     }
 }
