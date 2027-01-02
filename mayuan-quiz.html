@@ -254,7 +254,7 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
 }
 @media(max-width:355px){.ma-paths a{font-size:12px}#roundMap button{font-size:12px;padding:5px}#roundPanel h2{font-size:15px}}
 
-#explanation{white-space:pre-line}#archive{color:var(--soft)}
+#explanation{white-space:pre-line}.exam-links a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -277,11 +277,11 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
  <a href="#focus">选择首练 25</a><a href="#more">选择补练 15</a><a href="#all">精简题库</a>
  <a href="#core">主观首练 5</a><a href="#next5">主观补练 5</a><a href="#range">主观范围 25</a>
 </div>
-<div class="frame exam-links"><a href="final-review.html#quick/ma">专题自测</a><a href="exam.html#ma">纸笔模拟</a><a href="exam.html#ma/write">闭卷默写</a><a id="archive" href="#archive" hidden>原题库 300 题</a></div>
+<div class="frame exam-links"><a id="archiveLink" href="#archive">原题库 300 题</a><a href="final-review.html#quick/ma">专题自测</a><a href="exam.html#ma">纸笔模拟</a><a href="exam.html#ma/write">闭卷默写</a></div>
 <p id="storageAlert" class="frame" hidden>当前浏览器禁止本地存储，学习记录只保留到关闭网页为止。</p>
 <main class="frame">
  <div>
-  <p class="panel" id="archiveHint" style="padding:12px 16px;margin:0 0 12px" hidden>原题库含范围外的选择题。错题本和收藏只显示精简范围内的题。<a href="#focus">返回选择首练</a></p><section id="roundPanel" class="panel" hidden>
+  <p class="panel" id="archiveHint" style="padding:12px 16px;margin:0 0 12px" hidden>原题库共 300 题，含精简范围外的选择题。错题本和收藏只显示精简范围内的题。<a href="#focus">返回选择首练</a></p><section id="roundPanel" class="panel" hidden>
    <div class="between"><h2 id="roundTitle"></h2><div id="roundSwitch"></div></div>
    <div id="roundMap"></div><small id="roundHint"></small><button class="againOnly" id="againOnly" hidden></button>
   </section>
@@ -724,7 +724,8 @@ const intro={
 };
 function drawRound(){
     const on=isRound();
-    $('archive').hidden=scope!=='all';
+    if(scope==='archive')$('archiveLink').setAttribute('aria-current','page');
+    else $('archiveLink').removeAttribute('aria-current');
     $('archiveHint').hidden=scope!=='archive';
     $('roundPanel').hidden=!on;
     $('legacyFilters').hidden=shortRound();
@@ -810,7 +811,7 @@ function updateHeader() {
     $('errors').textContent = state.wrong.filter(i=>activeIds.has(i)).length;
     $('stars').textContent = state.saved.filter(i=>activeIds.has(i)).length;
     document.querySelectorAll('[data-scope]').forEach(button => {
-        const active = button.dataset.scope === (isRound()?'all':scope);
+        const active = button.dataset.scope === (isRound()||scope==='archive'?'all':scope);
         button.classList.toggle('on',active);
         button.setAttribute('aria-pressed',String(active));
     });
@@ -1212,7 +1213,7 @@ $('reset').onclick = () => {
     ]);
 };
 document.querySelectorAll('[data-scope]').forEach(button => {
-    button.onclick = () => routeTo(button.dataset.scope==='all'&&isRound()?scope:button.dataset.scope);
+    button.onclick = () => routeTo(button.dataset.scope==='all'&&(isRound()||scope==='archive')?scope:button.dataset.scope);
 });
 document.addEventListener('keydown',event => {
     if (event.repeat || event.altKey || event.metaKey || event.ctrlKey || $('dialog').open || !list.length) return;
@@ -1238,7 +1239,7 @@ function enterScope(){
     if(requested==='archive'||requested==='wrong'||requested==='saved'||requested==='all'||Object.hasOwn(routes,requested))setScope(requested);
     else setScope(ma?.groups.focus?'focus':'all');
 }
-for(const a of $('maTabs').querySelectorAll('a'))a.onclick=()=>{if(a.hash===location.hash)enterScope()};
+for(const a of document.querySelectorAll('#maTabs a, #archiveLink'))a.onclick=()=>{if(a.hash===location.hash)enterScope()};
 window.addEventListener('hashchange',enterScope);
 enterScope();
 

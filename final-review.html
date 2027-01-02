@@ -116,7 +116,8 @@ a.jump,button.jump{color:#096e63;white-space:nowrap}
 .ma-points .ma-fold{margin:4px 0 0}
 .ma-points+.ma-fold{margin-top:5px}
 
-@media(max-width:460px),(min-width:716px) and (max-width:888px){.tile[data-sub=ma] .tools-row{justify-content:space-between;gap:0}.tile[data-sub=ma] .tools-row a{padding-inline:5px;font-size:13px}.tile[data-sub=ma] .tools-row .ico{display:none}}
+.tile[data-sub=ma] .tools-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:460px),(min-width:716px) and (max-width:888px){.tile[data-sub=ma] .tools-row{gap:0}.tile[data-sub=ma] .tools-row a{padding-inline:5px;font-size:13px}.tile[data-sub=ma] .tools-row .ico{display:none}}
 </style>
 <main>
 <header>
@@ -221,7 +222,7 @@ function subjectCard(c){
     ${title(c,'选择 40 题 · 判断 60 题 · 主观 25 题')}
     ${progress(n,ids.length,'选择首练已掌握')}
     <div class="launch">${act(c.url+'#focus','选择首练 25','pen',true)}${act(c.url+'#more','选择补练 15','stack')}</div>
-    <div class="tools-row">${tool(c.url+'#core','主观首练','pen')+tool(c.url+'#all','精简题库','stack')}${tool('exam.html#ma','模拟考','clock')}${tool(wrongUrl(c),'错题 '+c.wrong,'wrong')}${tool(c.url+'#saved','收藏 '+c.saved,'star')}</div>
+    <div class="tools-row">${tool(c.url+'#core','主观首练','pen')+tool(c.url+'#all','精简题库','stack')+tool(c.url+'#archive','原题库 300 题','stack')}${tool('exam.html#ma','模拟考','clock')}${tool(wrongUrl(c),'错题 '+c.wrong,'wrong')}${tool(c.url+'#saved','收藏 '+c.saved,'star')}</div>
     </article>`;
  }
  if(c.id==='se')return `<article class="tile engineering" data-sub="se" style="--accent:${c.accent}">
