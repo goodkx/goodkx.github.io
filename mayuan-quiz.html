@@ -260,6 +260,8 @@ aside{grid-template-columns:1fr;gap:12px}.summary,.map{padding:18px}.stats{margi
 </style>
 </head>
 <body>
+<p id="reviewLoading" role="status" style="text-align:center;margin:20vh 1em;color:#426473">正在加载刷题入口…<noscript>请启用 JavaScript 后刷新。</noscript></p>
+<template id="reviewContent">
 <header>
  <div class="frame bar">
   <div class="brand"><span class="mark" aria-hidden="true"></span>马原刷题</div>
@@ -1257,5 +1259,7 @@ window.addEventListener('hashchange',enterScope);
 enterScope();
 
 </script>
+</template>
+<script src="review-entry.js?v=1005.10"></script>
 </body>
 </html>

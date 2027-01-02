@@ -17,6 +17,8 @@ header{background:#fff;border-bottom:1px solid #dce6f0}.wrap{max-width:1120px;ma
 @media(max-width:630px){.tools{display:grid;grid-template-columns:1fr 1fr}.tools select{grid-column:1/-1}.tools #paper,.tools #key{display:none}.wrap:has(#ref[aria-pressed=true]) .tools #paper,.wrap:has(#ref[aria-pressed=true]) .tools #key{display:block}}
 </style></head>
 <body>
+<p id="reviewLoading" role="status" style="text-align:center;margin:20vh 1em;color:#426473">正在加载刷题入口…<noscript>请启用 JavaScript 后刷新。</noscript></p>
+<template id="reviewContent">
 <header><nav class="wrap"><b><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#175598" rx="9"/><g stroke="white" stroke-width="1.5" fill="none"><path d="M16 9 8 23h16Z"/><g fill="#175598"><circle cx="16" cy="9" r="3"/><circle cx="8" cy="23" r="3"/><circle cx="24" cy="23" r="3"/></g></g></svg>计算机网络</b><div class="navs online"><a href="final-review.html">刷题首页</a><a href="exam.html#net">限时练习 →</a></div></nav></header>
 <div class="wrap"><div class="row split hero"><div><h1>期末重点</h1><p class="muted">第 1～5 章 · 选择判断自动批改，大题对照步骤自评</p></div><div><div id="progress"></div><div class="bar"><div id="fill"></div></div></div></div>
 <div class="tabs"><button id="obj">选择判断 · 48</button><button id="ref">参考大题 · 12</button></div><div class="tools"><select id="filter" aria-label="选择范围"></select><button id="missing">老师未给答案 · 2</button><button id="jump">题号导航</button><button id="paper">打印大题</button><button id="key">打印大题解析</button><a class="button online" href="final-review.html#quick/net">专题自测</a></div>
@@ -150,4 +152,6 @@ function printAll(answers){
 $('paper').onclick=()=>printAll(false);$('key').onclick=()=>printAll(true);
 window.addEventListener('hashchange',enter);
 if(bank.length===60)enter();else{$('notice').textContent='题库未完整加载，请刷新页面。';$('content').hidden=true}
-</script></body></html>
+</script></template>
+<script src="review-entry.js?v=1005.10"></script>
+</body></html>

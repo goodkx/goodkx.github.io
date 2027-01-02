@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none'"><title>期末刷题 · 刷题首页</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none'"><title>期末刷题 · 刷题首页</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#163349;font:16px/1.7 'Microsoft YaHei',sans-serif}main{max-width:880px;margin:auto;padding:20px 18px 60px}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:22px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:28px}h2{font-size:21px}h3{font-size:17px}small,.dim{color:#566e80;font-size:14px}b{color:#007169}button,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid #cfdee5;background:white;border-radius:10px;padding:9px 15px;max-width:100%}button:hover:not(:disabled){border-color:#00796c}button:disabled{opacity:.52;cursor:default}.primary{background:#00756a;color:#fff;border-color:#00756a;font-weight:bold}.panel{border-radius:18px;border:1px solid #dee6ec;background:white;padding:25px;margin-bottom:18px}.meter{margin:12px 0;background:#e4edf1;height:7px;border-radius:6px;overflow:hidden}.meter i{display:block;background:#069881;height:100%}.split{justify-content:space-between}.opt{display:flex;gap:14px;text-align:left;width:100%;padding:13px 15px;margin:10px 0;overflow-wrap:anywhere}.opt[aria-pressed=true]{border-color:#008a7e;background:#eaf9f5}.opt.ok,.answer{background:#e4f6f0;border-color:#4ab5a1}.opt.bad,.bad{background:#fff0ea;color:#983918;border-color:#d89574}.opt:disabled{opacity:1}textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #c8d6dc;resize:vertical;min-height:145px}.pre{white-space:pre-wrap;overflow-wrap:anywhere}.answer{padding:16px;border-radius:12px;margin:15px 0}.tag{background:#e4f5ef;padding:3px 10px;border-radius:6px;color:#096e60;font-weight:bold;font-size:14px}.line{border-top:1px solid #dce6e9;padding:12px 0}.row button{flex-shrink:0}button:focus-visible{outline:3px solid #409ea5}#timer{font-variant-numeric:tabular-nums}.tools{margin-top:20px}.err{color:#aa3d18}
 @media(max-width:580px){main{padding:12px}.panel{padding:17px}h1{font-size:23px}h2{font-size:18px}.row{gap:8px}button,select{padding:9px 11px}small,.dim{font-size:13px}}
@@ -119,10 +119,15 @@ a.jump,button.jump{color:#096e63;white-space:nowrap}
 .ma-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px}.ma-kinds .action{font-size:clamp(13px,2vw,15px);padding-inline:1px;color:var(--accent);background:#f7f4ff;border-color:#e4dbf6}.ma-kinds .action:hover{background:#ede6ff;border-color:var(--accent)}
 .tile[data-sub=ma] .tools-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:460px),(min-width:716px) and (max-width:888px){.tile[data-sub=ma] .tools-row{gap:0}.tile[data-sub=ma] .tools-row a{padding-inline:5px;font-size:13px}.tile[data-sub=ma] .tools-row .ico{display:none}}
-</style>
+#reviewLock{color:#3a5c67;font-size:14px;padding:6px 12px;display:flex;align-items:center;gap:5px}
+@media(min-width:716px){#reviewLock{order:2}}
+</style></head><body>
+<p id="reviewLoading" role="status" style="text-align:center;margin:20vh 1em;color:#426473">正在加载刷题入口…<noscript>请启用 JavaScript 后刷新。</noscript></p>
+<template id="reviewContent">
 <main>
 <header>
 <a class="brand" href="#practice" aria-label="期末刷题首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q6 3 2 5v15q5-2 10 1 5-3 10-1V5q-4-2-10 1v15"/><path d="m5 12 1.5 1.5L9 10m6 0h4m-4 4h3"/></svg>期末刷题</a>
+<button id="reviewLock" type="button" title="锁定本标签页的期末刷题区"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>锁定</button>
 <nav aria-label="练习方式"><a href="#practice">科目练习</a><a href="#quick">专题自测</a><a href="#exams">模拟考</a><a href="#wrong">错题本</a></nav>
 <span hidden id="timer"></span><button hidden id="home">刷题首页</button>
 </header>
@@ -383,4 +388,6 @@ function summary(){
  get('rep').disabled=!bad.length;get('rep').onclick=()=>run(shuffle(bad));get('return').onclick=home
 }
 routeHub()
-</script></html>
+</script></template>
+<script src="review-entry.js?v=1005.10"></script>
+</body></html>

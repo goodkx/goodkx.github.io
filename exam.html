@@ -30,6 +30,8 @@
 .ma-points+.ma-fold{margin-top:5px}
 
 </style></head><body>
+<p id="reviewLoading" role="status" style="text-align:center;margin:20vh 1em;color:#426473">正在加载刷题入口…<noscript>请启用 JavaScript 后刷新。</noscript></p>
+<template id="reviewContent">
 <header><nav class="wrap"><strong>期末模拟考</strong><a class="online" href="final-review.html">← 刷题首页</a><button id="home" class="compact">选科</button></nav></header>
 <div class="wrap" id="notice" role="status"></div><main id="v" class="wrap"></main><footer class="wrap muted">计组和软件工程整卷按分值批改，其余练习按题计数。记录保存在当前浏览器。</footer><div id="print"></div><script src="network-ref.js?v=scope48-12.2"></script>
 <script src="co-mock.js?v=class37.1"></script>
@@ -331,4 +333,6 @@ function route(){
  }
 }
 on('home',()=>home());window.addEventListener('hashchange',route);route()
-</script></body></html>
+</script></template>
+<script src="review-entry.js?v=1005.10"></script>
+</body></html>
